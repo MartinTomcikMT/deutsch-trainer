@@ -1,9 +1,8 @@
-# Deutsch Trainer – plán po verzii 1.9.4
+# Deutsch Trainer – prehľad hlavných etáp
 
-- **2.0** – Nemčina ↔ angličtina, lokalizácia rozhrania a prekladov, anglická verzia popri slovenskej. Bez cloudu.
-- **3.0** – Cloudová databáza Supabase, Google OAuth, bezpečné používateľské profily a synchronizácia.
-- **4.0** – Viac jazykov a výber zdrojového a cieľového jazyka: nemčina, angličtina, slovenčina, maďarčina, rumunčina. Samostatné kurzy z JSON.
-- **5.0** – Špecializované gramatické cvičenia: Perfekt, Präteritum, skloňovanie, modálne slovesá atď.
-- **6.0 a ďalej** – Vysvetľovanie gramatiky, vetná stavba, slovosled, pozícia slovesa a jazykové závislosti.
-
-Verzia 1.9.4 zostáva **lokálna**: IndexedDB, bez cloudového účtu. Zálohy vytvára používateľ cez Import a zálohy.
+- **2.x (aktuálne 2.1.2)**: Dvojjazyčné rozhranie SK/EN, učenie nemčiny zo slovenčiny alebo angličtiny, anglické slovníkové dáta. Vyvíja sa postupne ako 2.1, 2.1.1, 2.1.2, 2.2, 2.2.1 atď.
+- **3.0**: Cloudová databáza Supabase, Google OAuth a synchronizácia.
+- **4.0**: Jazyky SK, EN, DE, HU, RO a vlastné kurzy z JSON.
+- **4.5**: Spracovanie PDF / ďalších učebných materiálov na kontrolovateľné AI návrhy kurzov.
+- **5.0**: Špecializované gramatické tréningy.
+- **6.0+**: Gramatické výklady, slovosled, tvorba viet.

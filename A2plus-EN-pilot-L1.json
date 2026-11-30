@@ -1,0 +1,3929 @@
+{
+  "format": "deutsch-trainer",
+  "version": 1,
+  "entries": [
+    {
+      "type": "verb",
+      "de": "heißen",
+      "sk": "volať sa",
+      "preterite": "hieß",
+      "perfect": "hat geheißen",
+      "auxiliary": "haben",
+      "exampleDe": "Er heißt Tobias.",
+      "exampleSk": "Volá sa Tobias.",
+      "tags": [
+        "Begegnungen A2+",
+        "Lekcia 1",
+        "Slovesá – A1/A2",
+        "Časť A",
+        "Osobné údaje a predstavovanie",
+        "Jadro A2+ L1",
+        "Jadro A2+"
+      ],
+      "level": "A1",
+      "lesson": "Begegnungen A2+ (3. vydanie) – Lekcia 1",
+      "notes": "Zdroj: učebnica, str. 8.",
+      "lessons": [
+        "Begegnungen A2+ (3. vydanie) – Lekcia 1"
+      ],
+      "en": "to be called"
+    },
+    {
+      "type": "verb",
+      "de": "kommen",
+      "sk": "prísť; pochádzať",
+      "preterite": "kam",
+      "perfect": "ist gekommen",
+      "auxiliary": "sein",
+      "exampleDe": "Sie kommt aus Polen.",
+      "exampleSk": "Pochádza z Poľska.",
+      "tags": [
+        "Begegnungen A2+",
+        "Lekcia 1",
+        "Slovesá – A1/A2",
+        "Časť A",
+        "Osobné údaje a predstavovanie",
+        "Jadro A2+ L1",
+        "Jadro A2+"
+      ],
+      "level": "A1",
+      "lesson": "Begegnungen A2+ (3. vydanie) – Lekcia 1",
+      "notes": "Zdroj: učebnica, str. 8.",
+      "lessons": [
+        "Begegnungen A2+ (3. vydanie) – Lekcia 1"
+      ],
+      "en": "to come; to be from"
+    },
+    {
+      "type": "verb",
+      "de": "sprechen",
+      "sk": "hovoriť; rozprávať",
+      "preterite": "sprach",
+      "perfect": "hat gesprochen",
+      "auxiliary": "haben",
+      "exampleDe": "Er spricht Deutsch.",
+      "exampleSk": "Hovorí po nemecky.",
+      "notes": "er spricht Zdroj: učebnica, str. 8.",
+      "tags": [
+        "Begegnungen A2+",
+        "Lekcia 1",
+        "Slovesá – A1/A2",
+        "Časť A",
+        "Osobné údaje a predstavovanie",
+        "Lekcia 4",
+        "Zamestnanie a pracovný deň",
+        "Jadro A2+ L1",
+        "Jadro A2+ L4",
+        "Jadro A2+"
+      ],
+      "level": "A1",
+      "lesson": "Begegnungen A2+ (3. vydanie) – Lekcia 1",
+      "lessons": [
+        "Begegnungen A2+ (3. vydanie) – Lekcia 1",
+        "Begegnungen A2+ (3. vydanie) – Lekcia 4"
+      ],
+      "en": "to speak; to talk"
+    },
+    {
+      "type": "verb",
+      "de": "gehen",
+      "sk": "ísť; chodiť pešo",
+      "preterite": "ging",
+      "perfect": "ist gegangen",
+      "auxiliary": "sein",
+      "exampleDe": "Er geht zur Schule.",
+      "exampleSk": "Chodí do školy.",
+      "tags": [
+        "Begegnungen A2+",
+        "Lekcia 1",
+        "Slovesá – A1/A2",
+        "Časť A",
+        "Osobné údaje a predstavovanie",
+        "Jadro A2+ L1",
+        "Jadro A2+"
+      ],
+      "level": "A1",
+      "lesson": "Begegnungen A2+ (3. vydanie) – Lekcia 1",
+      "notes": "Zdroj: učebnica, str. 8.",
+      "lessons": [
+        "Begegnungen A2+ (3. vydanie) – Lekcia 1"
+      ],
+      "en": "to go; to walk"
+    },
+    {
+      "type": "verb",
+      "de": "abschließen",
+      "sk": "ukončiť; dokončiť; zamknúť",
+      "preterite": "schloss ab",
+      "perfect": "hat abgeschlossen",
+      "auxiliary": "haben",
+      "exampleDe": "Sie hat die Ausbildung abgeschlossen.",
+      "exampleSk": "Ukončila odborné vzdelávanie.",
+      "notes": "Odlučiteľná predpona. Zdroj: učebnica, str. 8.",
+      "tags": [
+        "Begegnungen A2+",
+        "Lekcia 1",
+        "Slovesá – A1/A2",
+        "Časť A",
+        "Osobné údaje a predstavovanie",
+        "Jadro A2+ L1",
+        "Jadro A2+"
+      ],
+      "level": "A2",
+      "lesson": "Begegnungen A2+ (3. vydanie) – Lekcia 1",
+      "lessons": [
+        "Begegnungen A2+ (3. vydanie) – Lekcia 1"
+      ],
+      "en": "to finish; to complete; to lock"
+    },
+    {
+      "type": "verb",
+      "de": "bekommen",
+      "sk": "dostať",
+      "preterite": "bekam",
+      "perfect": "hat bekommen",
+      "auxiliary": "haben",
+      "exampleDe": "Sie hat eine Stelle bekommen.",
+      "exampleSk": "Dostala pracovné miesto.",
+      "tags": [
+        "Begegnungen A2+",
+        "Lekcia 1",
+        "Slovesá – A1/A2",
+        "Časť A",
+        "Osobné údaje a predstavovanie",
+        "Lekcia 2",
+        "Hudba",
+        "Jadro A2+ L1",
+        "Jadro A2+"
+      ],
+      "level": "A2",
+      "lesson": "Begegnungen A2+ (3. vydanie) – Lekcia 1",
+      "notes": "Zdroj: učebnica, str. 8.",
+      "lessons": [
+        "Begegnungen A2+ (3. vydanie) – Lekcia 1",
+        "Begegnungen A2+ (3. vydanie) – Lekcia 2"
+      ],
+      "en": "to get; to receive"
+    },
+    {
+      "type": "verb",
+      "de": "umziehen",
+      "sk": "presťahovať sa",
+      "preterite": "zog um",
+      "perfect": "ist umgezogen",
+      "auxiliary": "sein",
+      "exampleDe": "Er ist nach Berlin umgezogen.",
+      "exampleSk": "Presťahoval sa do Berlína.",
+      "notes": "Presťahovať sa, nie prezliecť sa. Zdroj: učebnica, str. 8.",
+      "tags": [
+        "Begegnungen A2+",
+        "Lekcia 1",
+        "Slovesá – A1/A2",
+        "Časť A",
+        "Osobné údaje a predstavovanie",
+        "Lekcia 7",
+        "Domácnosť a bývanie",
+        "Jadro A2+ L1",
+        "Jadro A2+ L7",
+        "Jadro A2+"
+      ],
+      "level": "A2",
+      "lesson": "Begegnungen A2+ (3. vydanie) – Lekcia 1",
+      "lessons": [
+        "Begegnungen A2+ (3. vydanie) – Lekcia 1",
+        "Begegnungen A2+ (3. vydanie) – Lekcia 7"
+      ],
+      "en": "to move house; to change clothes"
+    },
+    {
+      "type": "verb",
+      "de": "lesen",
+      "sk": "čítať",
+      "preterite": "las",
+      "perfect": "hat gelesen",
+      "auxiliary": "haben",
+      "exampleDe": "Er liest jeden Abend.",
+      "exampleSk": "Číta každý večer.",
+      "notes": "er liest Zdroj: učebnica, str. 8.",
+      "tags": [
+        "Begegnungen A2+",
+        "Lekcia 1",
+        "Slovesá – A1/A2",
+        "Časť A",
+        "Osobné údaje a predstavovanie",
+        "Lekcia 2",
+        "Voľný čas",
+        "Lekcia 4",
+        "Zamestnanie a pracovný deň",
+        "Jadro A2+ L1",
+        "Jadro A2+ L4",
+        "Jadro A2+"
+      ],
+      "level": "A1",
+      "lesson": "Begegnungen A2+ (3. vydanie) – Lekcia 1",
+      "lessons": [
+        "Begegnungen A2+ (3. vydanie) – Lekcia 1",
+        "Begegnungen A2+ (3. vydanie) – Lekcia 2",
+        "Begegnungen A2+ (3. vydanie) – Lekcia 4"
+      ],
+      "en": "to read"
+    },
+    {
+      "type": "verb",
+      "de": "schreiben",
+      "sk": "písať",
+      "preterite": "schrieb",
+      "perfect": "hat geschrieben",
+      "auxiliary": "haben",
+      "exampleDe": "Ich schreibe einen Brief.",
+      "exampleSk": "Píšem list.",
+      "tags": [
+        "Begegnungen A2+",
+        "Lekcia 1",
+        "Slovesá – A1/A2",
+        "Časť A",
+        "Osobné údaje a predstavovanie",
+        "Lekcia 2",
+        "Hudba",
+        "Lekcia 3",
+        "Časť C",
+        "Gramatika a cvičenia",
+        "Lekcia 4",
+        "Zamestnanie a pracovný deň",
+        "Jadro A2+ L1",
+        "Jadro A2+ L4",
+        "Jadro A2+"
+      ],
+      "level": "A1",
+      "lesson": "Begegnungen A2+ (3. vydanie) – Lekcia 1",
+      "notes": "Zdroj: učebnica, str. 8.",
+      "lessons": [
+        "Begegnungen A2+ (3. vydanie) – Lekcia 1",
+        "Begegnungen A2+ (3. vydanie) – Lekcia 2",
+        "Begegnungen A2+ (3. vydanie) – Lekcia 3",
+        "Begegnungen A2+ (3. vydanie) – Lekcia 4"
+      ],
+      "en": "to write"
+    },
+    {
+      "type": "verb",
+      "de": "kennen",
+      "sk": "poznať",
+      "preterite": "kannte",
+      "perfect": "hat gekannt",
+      "auxiliary": "haben",
+      "exampleDe": "Kennst du Leipzig?",
+      "exampleSk": "Poznáš Lipsko?",
+      "tags": [
+        "Begegnungen A2+",
+        "Lekcia 1",
+        "Slovesá – A1/A2",
+        "Časť A",
+        "Osobné údaje a predstavovanie",
+        "Lekcia 6",
+        "Opis a odporúčania",
+        "Jadro A2+ L1",
+        "Jadro A2+ L6",
+        "Jadro A2+"
+      ],
+      "level": "A2",
+      "lesson": "Begegnungen A2+ (3. vydanie) – Lekcia 1",
+      "notes": "Zdroj: učebnica, str. 8.",
+      "lessons": [
+        "Begegnungen A2+ (3. vydanie) – Lekcia 1",
+        "Begegnungen A2+ (3. vydanie) – Lekcia 6"
+      ],
+      "en": "to know; to be familiar with"
+    },
+    {
+      "type": "verb",
+      "de": "schießen",
+      "sk": "streliť; strieľať",
+      "preterite": "schoss",
+      "perfect": "hat geschossen",
+      "auxiliary": "haben",
+      "exampleDe": "Er schießt ein Tor.",
+      "exampleSk": "Strelí gól.",
+      "tags": [
+        "Begegnungen A2+",
+        "Lekcia 1",
+        "Slovesá – A1/A2",
+        "Časť A",
+        "Povolania a činnosti",
+        "Jadro A2+ L1",
+        "Jadro A2+"
+      ],
+      "level": "A2",
+      "lesson": "Begegnungen A2+ (3. vydanie) – Lekcia 1",
+      "notes": "Zdroj: učebnica, str. 10.",
+      "lessons": [
+        "Begegnungen A2+ (3. vydanie) – Lekcia 1"
+      ],
+      "en": "to shoot"
+    },
+    {
+      "type": "verb",
+      "de": "führen",
+      "sk": "viesť; viesť rozhovor",
+      "preterite": "führte",
+      "perfect": "hat geführt",
+      "auxiliary": "haben",
+      "exampleDe": "Die Ärztin führt ein Gespräch.",
+      "exampleSk": "Lekárka vedie rozhovor.",
+      "tags": [
+        "Begegnungen A2+",
+        "Lekcia 1",
+        "Slovesá – A1/A2",
+        "Časť A",
+        "Povolania a činnosti",
+        "Lekcia 2",
+        "Časť C",
+        "Gramatika a cvičenia",
+        "Lekcia 3",
+        "Lotto, sny a želania",
+        "Jadro A2+ L1",
+        "Jadro A2+ L2",
+        "Jadro A2+ L3",
+        "Jadro A2+"
+      ],
+      "level": "A2",
+      "lesson": "Begegnungen A2+ (3. vydanie) – Lekcia 1",
+      "notes": "Zdroj: učebnica, str. 10.",
+      "lessons": [
+        "Begegnungen A2+ (3. vydanie) – Lekcia 1",
+        "Begegnungen A2+ (3. vydanie) – Lekcia 2",
+        "Begegnungen A2+ (3. vydanie) – Lekcia 3"
+      ],
+      "en": "to lead; to conduct"
+    },
+    {
+      "type": "verb",
+      "de": "lösen",
+      "sk": "vyriešiť",
+      "preterite": "löste",
+      "perfect": "hat gelöst",
+      "auxiliary": "haben",
+      "exampleDe": "Er löst das Problem.",
+      "exampleSk": "Rieši problém.",
+      "tags": [
+        "Begegnungen A2+",
+        "Lekcia 1",
+        "Slovesá – A1/A2",
+        "Časť A",
+        "Povolania a činnosti",
+        "Jadro A2+ L1",
+        "Jadro A2+"
+      ],
+      "level": "A2",
+      "lesson": "Begegnungen A2+ (3. vydanie) – Lekcia 1",
+      "notes": "Zdroj: učebnica, str. 10.",
+      "lessons": [
+        "Begegnungen A2+ (3. vydanie) – Lekcia 1"
+      ],
+      "en": "to solve"
+    },
+    {
+      "type": "verb",
+      "de": "helfen",
+      "sk": "pomôcť; pomáhať",
+      "preterite": "half",
+      "perfect": "hat geholfen",
+      "auxiliary": "haben",
+      "exampleDe": "Die Ärztin hilft dem Patienten.",
+      "exampleSk": "Lekárka pomáha pacientovi.",
+      "notes": "helfen + Dativ Zdroj: učebnica, str. 10.",
+      "tags": [
+        "Begegnungen A2+",
+        "Lekcia 1",
+        "Slovesá – A1/A2",
+        "Časť A",
+        "Povolania a činnosti",
+        "Lekcia 3",
+        "Obchody a nakupovanie",
+        "Lekcia 6",
+        "Zvieratá a zdravie",
+        "Jadro A2+ L1",
+        "Jadro A2+ L6",
+        "Jadro A2+"
+      ],
+      "level": "A1",
+      "lesson": "Begegnungen A2+ (3. vydanie) – Lekcia 1",
+      "lessons": [
+        "Begegnungen A2+ (3. vydanie) – Lekcia 1",
+        "Begegnungen A2+ (3. vydanie) – Lekcia 3",
+        "Begegnungen A2+ (3. vydanie) – Lekcia 6"
+      ],
+      "en": "to help"
+    },
+    {
+      "type": "verb",
+      "de": "sein",
+      "sk": "byť",
+      "preterite": "war",
+      "perfect": "ist gewesen",
+      "auxiliary": "sein",
+      "exampleDe": "Sie war gestern zu Hause.",
+      "exampleSk": "Včera bola doma.",
+      "notes": "V minulosti často Präteritum: war. Zdroj: učebnica, str. 11.",
+      "tags": [
+        "Begegnungen A2+",
+        "Lekcia 1",
+        "Slovesá – A1/A2",
+        "Časť A",
+        "Povolania a činnosti",
+        "Jadro A2+ L1",
+        "Jadro A2+"
+      ],
+      "level": "A1",
+      "lesson": "Begegnungen A2+ (3. vydanie) – Lekcia 1",
+      "lessons": [
+        "Begegnungen A2+ (3. vydanie) – Lekcia 1"
+      ],
+      "en": "to be"
+    },
+    {
+      "type": "verb",
+      "de": "fahren",
+      "sk": "ísť; cestovať dopravným prostriedkom",
+      "preterite": "fuhr",
+      "perfect": "ist gefahren",
+      "auxiliary": "sein",
+      "exampleDe": "Er fährt mit dem Zug.",
+      "exampleSk": "Cestuje vlakom.",
+      "notes": "Pri presune: sein; pri riadení vozidla môže byť haben. Zdroj: učebnica, str. 11.",
+      "tags": [
+        "Begegnungen A2+",
+        "Lekcia 1",
+        "Slovesá – A1/A2",
+        "Časť A",
+        "Povolania a činnosti",
+        "Lekcia 2",
+        "Voľný čas",
+        "Lekcia 5",
+        "Dovolenka a doprava",
+        "Jadro A2+ L1",
+        "Jadro A2+ L5",
+        "Jadro A2+"
+      ],
+      "level": "A1",
+      "lesson": "Begegnungen A2+ (3. vydanie) – Lekcia 1",
+      "lessons": [
+        "Begegnungen A2+ (3. vydanie) – Lekcia 1",
+        "Begegnungen A2+ (3. vydanie) – Lekcia 2",
+        "Begegnungen A2+ (3. vydanie) – Lekcia 5"
+      ],
+      "en": "to drive; to travel by vehicle"
+    },
+    {
+      "type": "verb",
+      "de": "stehen",
+      "sk": "stáť",
+      "preterite": "stand",
+      "perfect": "hat gestanden",
+      "auxiliary": "haben",
+      "exampleDe": "Sie steht im Stau.",
+      "exampleSk": "Stojí v dopravnej zápche.",
+      "tags": [
+        "Begegnungen A2+",
+        "Lekcia 1",
+        "Slovesá – A1/A2",
+        "Časť A",
+        "Povolania a činnosti",
+        "Lekcia 2",
+        "Voľný čas",
+        "Jadro A2+ L1",
+        "Jadro A2+ L2",
+        "Jadro A2+"
+      ],
+      "level": "A2",
+      "lesson": "Begegnungen A2+ (3. vydanie) – Lekcia 1",
+      "notes": "Zdroj: učebnica, str. 11.",
+      "lessons": [
+        "Begegnungen A2+ (3. vydanie) – Lekcia 1",
+        "Begegnungen A2+ (3. vydanie) – Lekcia 2"
+      ],
+      "en": "to stand"
+    },
+    {
+      "type": "verb",
+      "de": "essen",
+      "sk": "jesť",
+      "preterite": "aß",
+      "perfect": "hat gegessen",
+      "auxiliary": "haben",
+      "exampleDe": "Sie isst jetzt Mittag.",
+      "exampleSk": "Teraz obeduje.",
+      "notes": "er isst Zdroj: učebnica, str. 11.",
+      "tags": [
+        "Begegnungen A2+",
+        "Lekcia 1",
+        "Slovesá – A1/A2",
+        "Časť A",
+        "Povolania a činnosti",
+        "Lekcia 7",
+        "Varenie a stravovanie",
+        "Jadro A2+ L1",
+        "Jadro A2+ L7",
+        "Jadro A2+"
+      ],
+      "level": "A1",
+      "lesson": "Begegnungen A2+ (3. vydanie) – Lekcia 1",
+      "lessons": [
+        "Begegnungen A2+ (3. vydanie) – Lekcia 1",
+        "Begegnungen A2+ (3. vydanie) – Lekcia 7"
+      ],
+      "en": "to eat"
+    },
+    {
+      "type": "verb",
+      "de": "trinken",
+      "sk": "piť",
+      "preterite": "trank",
+      "perfect": "hat getrunken",
+      "auxiliary": "haben",
+      "exampleDe": "Er trinkt Wasser.",
+      "exampleSk": "Pije vodu.",
+      "tags": [
+        "Begegnungen A2+",
+        "Lekcia 1",
+        "Slovesá – A1/A2",
+        "Časť A",
+        "Povolania a činnosti",
+        "Lekcia 7",
+        "Varenie a stravovanie",
+        "Jadro A2+ L1",
+        "Jadro A2+ L7",
+        "Jadro A2+"
+      ],
+      "level": "A1",
+      "lesson": "Begegnungen A2+ (3. vydanie) – Lekcia 1",
+      "notes": "Zdroj: učebnica, str. 11.",
+      "lessons": [
+        "Begegnungen A2+ (3. vydanie) – Lekcia 1",
+        "Begegnungen A2+ (3. vydanie) – Lekcia 7"
+      ],
+      "en": "to drink"
+    },
+    {
+      "type": "verb",
+      "de": "beginnen",
+      "sk": "začať",
+      "preterite": "begann",
+      "perfect": "hat begonnen",
+      "auxiliary": "haben",
+      "exampleDe": "Die Schule beginnt um acht.",
+      "exampleSk": "Škola sa začína o ôsmej.",
+      "tags": [
+        "Begegnungen A2+",
+        "Lekcia 1",
+        "Slovesá – A1/A2",
+        "Časť A",
+        "Perfekt a minulé deje",
+        "Jadro A2+ L1",
+        "Jadro A2+"
+      ],
+      "level": "A2",
+      "lesson": "Begegnungen A2+ (3. vydanie) – Lekcia 1",
+      "notes": "Zdroj: učebnica, str. 12.",
+      "lessons": [
+        "Begegnungen A2+ (3. vydanie) – Lekcia 1"
+      ],
+      "en": "to begin"
+    },
+    {
+      "type": "verb",
+      "de": "backen",
+      "sk": "piecť",
+      "preterite": "backte",
+      "perfect": "hat gebacken",
+      "auxiliary": "haben",
+      "exampleDe": "Sie backt Brot.",
+      "exampleSk": "Pečie chlieb.",
+      "notes": "Alternatívne Präteritum buky: backte alebo buk; v knihe backte. Zdroj: učebnica, str. 12.",
+      "tags": [
+        "Begegnungen A2+",
+        "Lekcia 1",
+        "Slovesá – A1/A2",
+        "Časť A",
+        "Perfekt a minulé deje",
+        "Lekcia 7",
+        "Varenie a stravovanie",
+        "Jadro A2+ L1",
+        "Jadro A2+ L7",
+        "Jadro A2+"
+      ],
+      "level": "A2",
+      "lesson": "Begegnungen A2+ (3. vydanie) – Lekcia 1",
+      "lessons": [
+        "Begegnungen A2+ (3. vydanie) – Lekcia 1",
+        "Begegnungen A2+ (3. vydanie) – Lekcia 7"
+      ],
+      "en": "to bake"
+    },
+    {
+      "type": "verb",
+      "de": "fliegen",
+      "sk": "letieť",
+      "preterite": "flog",
+      "perfect": "ist geflogen",
+      "auxiliary": "sein",
+      "exampleDe": "Wir fliegen nach Wien.",
+      "exampleSk": "Letíme do Viedne.",
+      "tags": [
+        "Begegnungen A2+",
+        "Lekcia 1",
+        "Slovesá – A1/A2",
+        "Časť A",
+        "Perfekt a minulé deje",
+        "Lekcia 5",
+        "Dovolenka a doprava",
+        "Jadro A2+ L1",
+        "Jadro A2+ L5",
+        "Jadro A2+"
+      ],
+      "level": "A2",
+      "lesson": "Begegnungen A2+ (3. vydanie) – Lekcia 1",
+      "notes": "Zdroj: učebnica, str. 12.",
+      "lessons": [
+        "Begegnungen A2+ (3. vydanie) – Lekcia 1",
+        "Begegnungen A2+ (3. vydanie) – Lekcia 5"
+      ],
+      "en": "to fly"
+    },
+    {
+      "type": "verb",
+      "de": "gewinnen",
+      "sk": "vyhrať; získať",
+      "preterite": "gewann",
+      "perfect": "hat gewonnen",
+      "auxiliary": "haben",
+      "exampleDe": "Er gewinnt eine Medaille.",
+      "exampleSk": "Vyhráva medailu.",
+      "tags": [
+        "Begegnungen A2+",
+        "Lekcia 1",
+        "Slovesá – A1/A2",
+        "Časť A",
+        "Perfekt a minulé deje",
+        "Lekcia 2",
+        "Hudba",
+        "Lekcia 3",
+        "Lotto, sny a želania",
+        "Lekcia 8",
+        "Správy, politika a spoločnosť",
+        "Jadro A2+ L1",
+        "Jadro A2+ L3",
+        "Jadro A2+ L8",
+        "Jadro A2+"
+      ],
+      "level": "A2",
+      "lesson": "Begegnungen A2+ (3. vydanie) – Lekcia 1",
+      "notes": "Zdroj: učebnica, str. 12.",
+      "lessons": [
+        "Begegnungen A2+ (3. vydanie) – Lekcia 1",
+        "Begegnungen A2+ (3. vydanie) – Lekcia 2",
+        "Begegnungen A2+ (3. vydanie) – Lekcia 3",
+        "Begegnungen A2+ (3. vydanie) – Lekcia 8"
+      ],
+      "en": "to win"
+    },
+    {
+      "type": "verb",
+      "de": "aufstehen",
+      "sk": "vstať; vstávať",
+      "preterite": "stand auf",
+      "perfect": "ist aufgestanden",
+      "auxiliary": "sein",
+      "exampleDe": "Er steht früh auf.",
+      "exampleSk": "Vstáva skoro.",
+      "tags": [
+        "Begegnungen A2+",
+        "Lekcia 1",
+        "Slovesá – A1/A2",
+        "Časť A",
+        "Perfekt a minulé deje",
+        "Jadro A2+ L1",
+        "Jadro A2+"
+      ],
+      "level": "A1",
+      "lesson": "Begegnungen A2+ (3. vydanie) – Lekcia 1",
+      "notes": "Zdroj: učebnica, str. 12.",
+      "lessons": [
+        "Begegnungen A2+ (3. vydanie) – Lekcia 1"
+      ],
+      "en": "to get up"
+    },
+    {
+      "type": "verb",
+      "de": "anfangen",
+      "sk": "začať",
+      "preterite": "fing an",
+      "perfect": "hat angefangen",
+      "auxiliary": "haben",
+      "exampleDe": "Der Unterricht fängt um acht an.",
+      "exampleSk": "Vyučovanie sa začína o ôsmej.",
+      "notes": "Odlučiteľné sloveso. Zdroj: učebnica, str. 13.",
+      "tags": [
+        "Begegnungen A2+",
+        "Lekcia 1",
+        "Slovesá – A1/A2",
+        "Časť A",
+        "Škola a vzdelávanie",
+        "Jadro A2+ L1",
+        "Jadro A2+"
+      ],
+      "level": "A2",
+      "lesson": "Begegnungen A2+ (3. vydanie) – Lekcia 1",
+      "lessons": [
+        "Begegnungen A2+ (3. vydanie) – Lekcia 1"
+      ],
+      "en": "to start; to begin"
+    },
+    {
+      "type": "verb",
+      "de": "geben",
+      "sk": "dať; poskytovať",
+      "preterite": "gab",
+      "perfect": "hat gegeben",
+      "auxiliary": "haben",
+      "exampleDe": "Er gibt Deutschunterricht.",
+      "exampleSk": "Vyučuje nemčinu.",
+      "notes": "er gibt Zdroj: učebnica, str. 13.",
+      "tags": [
+        "Begegnungen A2+",
+        "Lekcia 1",
+        "Slovesá – A1/A2",
+        "Časť A",
+        "Škola a vzdelávanie",
+        "Lekcia 2",
+        "Hudba",
+        "Lekcia 3",
+        "Časť B",
+        "Sprepitné a drahé mestá (voliteľné)",
+        "Jadro A2+ L1",
+        "Jadro A2+"
+      ],
+      "level": "A1",
+      "lesson": "Begegnungen A2+ (3. vydanie) – Lekcia 1",
+      "lessons": [
+        "Begegnungen A2+ (3. vydanie) – Lekcia 1",
+        "Begegnungen A2+ (3. vydanie) – Lekcia 2",
+        "Begegnungen A2+ (3. vydanie) – Lekcia 3"
+      ],
+      "en": "to give"
+    },
+    {
+      "type": "verb",
+      "de": "mögen",
+      "sk": "mať rád",
+      "preterite": "mochte",
+      "perfect": "hat gemocht",
+      "auxiliary": "haben",
+      "exampleDe": "Er mag seinen Lehrer.",
+      "exampleSk": "Má rád svojho učiteľa.",
+      "tags": [
+        "Begegnungen A2+",
+        "Lekcia 1",
+        "Slovesá – A1/A2",
+        "Časť A",
+        "Škola a vzdelávanie",
+        "Lekcia 2",
+        "Hudba",
+        "Lekcia 6",
+        "Zvieratá a zdravie",
+        "Jadro A2+ L1",
+        "Jadro A2+ L2",
+        "Jadro A2+ L6",
+        "Jadro A2+"
+      ],
+      "level": "A2",
+      "lesson": "Begegnungen A2+ (3. vydanie) – Lekcia 1",
+      "notes": "Zdroj: učebnica, str. 14.",
+      "lessons": [
+        "Begegnungen A2+ (3. vydanie) – Lekcia 1",
+        "Begegnungen A2+ (3. vydanie) – Lekcia 2",
+        "Begegnungen A2+ (3. vydanie) – Lekcia 6"
+      ],
+      "en": "to like"
+    },
+    {
+      "type": "verb",
+      "de": "dauern",
+      "sk": "trvať",
+      "preterite": "dauerte",
+      "perfect": "hat gedauert",
+      "auxiliary": "haben",
+      "exampleDe": "Die Stunde dauert 45 Minuten.",
+      "exampleSk": "Hodina trvá 45 minút.",
+      "tags": [
+        "Begegnungen A2+",
+        "Lekcia 1",
+        "Slovesá – A1/A2",
+        "Časť A",
+        "Škola a vzdelávanie",
+        "Jadro A2+ L1",
+        "Jadro A2+"
+      ],
+      "level": "A2",
+      "lesson": "Begegnungen A2+ (3. vydanie) – Lekcia 1",
+      "notes": "Zdroj: učebnica, str. 15.",
+      "lessons": [
+        "Begegnungen A2+ (3. vydanie) – Lekcia 1"
+      ],
+      "en": "to last; to take (time)"
+    },
+    {
+      "type": "verb",
+      "de": "sich anziehen",
+      "sk": "obliecť sa",
+      "preterite": "zog sich an",
+      "perfect": "hat sich angezogen",
+      "auxiliary": "haben",
+      "exampleDe": "Er zieht sich schnell an.",
+      "exampleSk": "Rýchlo sa oblieka.",
+      "notes": "Odlučiteľné sloveso. Zdroj: učebnica, str. 19.",
+      "tags": [
+        "Begegnungen A2+",
+        "Lekcia 1",
+        "Slovesá – A1/A2",
+        "Časť A",
+        "Zvratné slovesá",
+        "Jadro A2+ L1",
+        "Jadro A2+"
+      ],
+      "level": "A2",
+      "lesson": "Begegnungen A2+ (3. vydanie) – Lekcia 1",
+      "lessons": [
+        "Begegnungen A2+ (3. vydanie) – Lekcia 1"
+      ],
+      "en": "to get dressed"
+    },
+    {
+      "type": "verb",
+      "de": "sich ärgern",
+      "sk": "hnevať sa; rozčuľovať sa",
+      "preterite": "ärgerte sich",
+      "perfect": "hat sich geärgert",
+      "auxiliary": "haben",
+      "exampleDe": "Sie ärgert sich über den Fehler.",
+      "exampleSk": "Hnevá sa pre chybu.",
+      "notes": "über + Akkusativ Zdroj: učebnica, str. 19.",
+      "tags": [
+        "Begegnungen A2+",
+        "Lekcia 1",
+        "Slovesá – A1/A2",
+        "Časť A",
+        "Zvratné slovesá",
+        "Lekcia 6",
+        "Ľudia a vzťahy",
+        "Jadro A2+ L1",
+        "Jadro A2+ L6",
+        "Jadro A2+"
+      ],
+      "level": "A2",
+      "lesson": "Begegnungen A2+ (3. vydanie) – Lekcia 1",
+      "lessons": [
+        "Begegnungen A2+ (3. vydanie) – Lekcia 1",
+        "Begegnungen A2+ (3. vydanie) – Lekcia 6"
+      ],
+      "en": "to get annoyed; to be angry"
+    },
+    {
+      "type": "verb",
+      "de": "sich bedanken",
+      "sk": "poďakovať sa",
+      "preterite": "bedankte sich",
+      "perfect": "hat sich bedankt",
+      "auxiliary": "haben",
+      "exampleDe": "Er bedankt sich für die Blumen.",
+      "exampleSk": "Ďakuje za kvety.",
+      "notes": "für + Akkusativ; bei + Dativ Zdroj: učebnica, str. 19.",
+      "tags": [
+        "Begegnungen A2+",
+        "Lekcia 1",
+        "Slovesá – A1/A2",
+        "Časť A",
+        "Zvratné slovesá",
+        "Jadro A2+ L1",
+        "Jadro A2+"
+      ],
+      "level": "A2",
+      "lesson": "Begegnungen A2+ (3. vydanie) – Lekcia 1",
+      "lessons": [
+        "Begegnungen A2+ (3. vydanie) – Lekcia 1"
+      ],
+      "en": "to thank"
+    },
+    {
+      "type": "verb",
+      "de": "sich beschweren",
+      "sk": "sťažovať sa",
+      "preterite": "beschwerte sich",
+      "perfect": "hat sich beschwert",
+      "auxiliary": "haben",
+      "exampleDe": "Sie beschwert sich über das Zimmer.",
+      "exampleSk": "Sťažuje sa na izbu.",
+      "notes": "über + Akkusativ Zdroj: učebnica, str. 19.",
+      "tags": [
+        "Begegnungen A2+",
+        "Lekcia 1",
+        "Slovesá – A1/A2",
+        "Časť A",
+        "Zvratné slovesá",
+        "Lekcia 4",
+        "Zamestnanie a pracovný deň",
+        "Jadro A2+ L1",
+        "Jadro A2+ L4",
+        "Jadro A2+"
+      ],
+      "level": "A2",
+      "lesson": "Begegnungen A2+ (3. vydanie) – Lekcia 1",
+      "lessons": [
+        "Begegnungen A2+ (3. vydanie) – Lekcia 1",
+        "Begegnungen A2+ (3. vydanie) – Lekcia 4"
+      ],
+      "en": "to complain"
+    },
+    {
+      "type": "verb",
+      "de": "kosten",
+      "sk": "stáť (cena)",
+      "preterite": "kostete",
+      "perfect": "hat gekostet",
+      "auxiliary": "haben",
+      "exampleDe": "Der Pullover kostet zwanzig Euro.",
+      "exampleSk": "Pulóver stojí dvadsať eur.",
+      "tags": [
+        "Begegnungen A2+",
+        "Lekcia 1",
+        "Slovesá – A1/A2",
+        "Časť C – gramatika",
+        "Časovanie a Perfekt",
+        "Lekcia 2",
+        "Časť A",
+        "Kultúra, fotografia a kino",
+        "Lekcia 3",
+        "Peniaze a výdavky",
+        "Jadro A2+ L1",
+        "Jadro A2+ L2",
+        "Jadro A2+ L3",
+        "Jadro A2+"
+      ],
+      "level": "A2",
+      "lesson": "Begegnungen A2+ (3. vydanie) – Lekcia 1",
+      "notes": "Zdroj: učebnica, str. 25.",
+      "lessons": [
+        "Begegnungen A2+ (3. vydanie) – Lekcia 1",
+        "Begegnungen A2+ (3. vydanie) – Lekcia 2",
+        "Begegnungen A2+ (3. vydanie) – Lekcia 3"
+      ],
+      "en": "to cost"
+    },
+    {
+      "type": "verb",
+      "de": "schlafen",
+      "sk": "spať",
+      "preterite": "schlief",
+      "perfect": "hat geschlafen",
+      "auxiliary": "haben",
+      "exampleDe": "Er schläft noch.",
+      "exampleSk": "Ešte spí.",
+      "tags": [
+        "Begegnungen A2+",
+        "Lekcia 1",
+        "Slovesá – A1/A2",
+        "Časť C – gramatika",
+        "Časovanie a Perfekt",
+        "Jadro A2+ L1",
+        "Jadro A2+"
+      ],
+      "level": "A1",
+      "lesson": "Begegnungen A2+ (3. vydanie) – Lekcia 1",
+      "notes": "Zdroj: učebnica, str. 25.",
+      "lessons": [
+        "Begegnungen A2+ (3. vydanie) – Lekcia 1"
+      ],
+      "en": "to sleep"
+    },
+    {
+      "type": "verb",
+      "de": "vergessen",
+      "sk": "zabudnúť",
+      "preterite": "vergaß",
+      "perfect": "hat vergessen",
+      "auxiliary": "haben",
+      "exampleDe": "Er vergisst den Termin.",
+      "exampleSk": "Zabúda na termín.",
+      "tags": [
+        "Begegnungen A2+",
+        "Lekcia 1",
+        "Slovesá – A1/A2",
+        "Časť C – gramatika",
+        "Časovanie a Perfekt",
+        "Jadro A2+ L1",
+        "Jadro A2+"
+      ],
+      "level": "A2",
+      "lesson": "Begegnungen A2+ (3. vydanie) – Lekcia 1",
+      "notes": "Zdroj: učebnica, str. 26.",
+      "lessons": [
+        "Begegnungen A2+ (3. vydanie) – Lekcia 1"
+      ],
+      "en": "to forget"
+    },
+    {
+      "type": "verb",
+      "de": "sich beeilen",
+      "sk": "ponáhľať sa",
+      "preterite": "beeilte sich",
+      "perfect": "hat sich beeilt",
+      "auxiliary": "haben",
+      "exampleDe": "Wir beeilen uns.",
+      "exampleSk": "Ponáhľame sa.",
+      "tags": [
+        "Begegnungen A2+",
+        "Lekcia 1",
+        "Slovesá – A1/A2",
+        "Časť C – gramatika",
+        "Zvratné slovesá",
+        "Lekcia 2",
+        "Časť A",
+        "Kultúra, fotografia a kino",
+        "Jadro A2+ L1",
+        "Jadro A2+"
+      ],
+      "level": "A2",
+      "lesson": "Begegnungen A2+ (3. vydanie) – Lekcia 1",
+      "notes": "Zdroj: učebnica, str. 29.",
+      "lessons": [
+        "Begegnungen A2+ (3. vydanie) – Lekcia 1",
+        "Begegnungen A2+ (3. vydanie) – Lekcia 2"
+      ],
+      "en": "to hurry"
+    },
+    {
+      "type": "verb",
+      "de": "sich befinden",
+      "sk": "nachádzať sa",
+      "preterite": "befand sich",
+      "perfect": "hat sich befunden",
+      "auxiliary": "haben",
+      "exampleDe": "Die Schule befindet sich im Zentrum.",
+      "exampleSk": "Škola sa nachádza v centre.",
+      "tags": [
+        "Begegnungen A2+",
+        "Lekcia 1",
+        "Slovesá – A1/A2",
+        "Časť C – gramatika",
+        "Zvratné slovesá",
+        "Jadro A2+ L1",
+        "Jadro A2+"
+      ],
+      "level": "A2",
+      "lesson": "Begegnungen A2+ (3. vydanie) – Lekcia 1",
+      "notes": "Zdroj: učebnica, str. 29.",
+      "lessons": [
+        "Begegnungen A2+ (3. vydanie) – Lekcia 1"
+      ],
+      "en": "to be located"
+    },
+    {
+      "type": "verb",
+      "de": "bieten",
+      "sk": "ponúkať; poskytovať",
+      "preterite": "bot",
+      "perfect": "hat geboten",
+      "auxiliary": "haben",
+      "exampleDe": "Der Kurs bietet viele Chancen.",
+      "exampleSk": "Kurz ponúka veľa možností.",
+      "tags": [
+        "Begegnungen A2+",
+        "Lekcia 1",
+        "Slovesá – A1/A2",
+        "Časť D – opakovanie",
+        "Záverečné opakovanie",
+        "Lekcia 3",
+        "Časť A",
+        "Obchody a nakupovanie",
+        "Lekcia 5",
+        "Počasie a opis",
+        "Jadro A2+ L1",
+        "Jadro A2+ L3",
+        "Jadro A2+ L5",
+        "Jadro A2+"
+      ],
+      "level": "A2",
+      "lesson": "Begegnungen A2+ (3. vydanie) – Lekcia 1",
+      "notes": "Zdroj: učebnica, str. 32.",
+      "lessons": [
+        "Begegnungen A2+ (3. vydanie) – Lekcia 1",
+        "Begegnungen A2+ (3. vydanie) – Lekcia 3",
+        "Begegnungen A2+ (3. vydanie) – Lekcia 5"
+      ],
+      "en": "to offer"
+    },
+    {
+      "type": "verb",
+      "de": "halten",
+      "sk": "držať; viesť (prednášku)",
+      "preterite": "hielt",
+      "perfect": "hat gehalten",
+      "auxiliary": "haben",
+      "exampleDe": "Sie hält eine Vorlesung.",
+      "exampleSk": "Prednáša.",
+      "tags": [
+        "Begegnungen A2+",
+        "Lekcia 1",
+        "Slovesá – A1/A2",
+        "Časť D – opakovanie",
+        "Záverečné opakovanie",
+        "Jadro A2+ L1",
+        "Jadro A2+"
+      ],
+      "level": "A2",
+      "lesson": "Begegnungen A2+ (3. vydanie) – Lekcia 1",
+      "notes": "Zdroj: učebnica, str. 33.",
+      "lessons": [
+        "Begegnungen A2+ (3. vydanie) – Lekcia 1"
+      ],
+      "en": "to hold; to give (a lecture)"
+    },
+    {
+      "type": "verb",
+      "de": "singen",
+      "sk": "spievať",
+      "preterite": "sang",
+      "perfect": "hat gesungen",
+      "auxiliary": "haben",
+      "exampleDe": "Die Kinder singen.",
+      "exampleSk": "Deti spievajú.",
+      "tags": [
+        "Begegnungen A2+",
+        "Lekcia 1",
+        "Slovesá – A1/A2",
+        "Časť D – opakovanie",
+        "Záverečné opakovanie",
+        "Lekcia 2",
+        "Časť A",
+        "Hudba",
+        "Jadro A2+ L1",
+        "Jadro A2+ L2",
+        "Jadro A2+"
+      ],
+      "level": "A2",
+      "lesson": "Begegnungen A2+ (3. vydanie) – Lekcia 1",
+      "notes": "Zdroj: učebnica, str. 33.",
+      "lessons": [
+        "Begegnungen A2+ (3. vydanie) – Lekcia 1",
+        "Begegnungen A2+ (3. vydanie) – Lekcia 2"
+      ],
+      "en": "to sing"
+    },
+    {
+      "type": "noun",
+      "de": "Jahr",
+      "article": "das",
+      "plural": "die Jahre",
+      "sk": "rok",
+      "tags": [
+        "Begegnungen A2+",
+        "Lekcia 1",
+        "Podstatné mená – A1/A2",
+        "Časť A",
+        "Osobné údaje a predstavovanie",
+        "Lekcia 3",
+        "Peniaze a výdavky",
+        "Doplnkové k téme",
+        "Jadro A2+ L1",
+        "Jadro A2+ L3",
+        "Jadro A2+"
+      ],
+      "level": "A2",
+      "lesson": "Begegnungen A2+ (3. vydanie) – Lekcia 1",
+      "notes": "Zdroj: učebnica, str. 8.",
+      "lessons": [
+        "Begegnungen A2+ (3. vydanie) – Lekcia 1",
+        "Begegnungen A2+ (3. vydanie) – Lekcia 3"
+      ],
+      "en": "year"
+    },
+    {
+      "type": "noun",
+      "de": "Firma",
+      "article": "die",
+      "plural": "die Firmen",
+      "sk": "firma",
+      "tags": [
+        "Begegnungen A2+",
+        "Lekcia 1",
+        "Podstatné mená – A1/A2",
+        "Časť A",
+        "Osobné údaje a predstavovanie",
+        "Lekcia 4",
+        "Zamestnanie a pracovný deň",
+        "Lekcia 8",
+        "Politika a ekonomika",
+        "Jadro A2+ L1",
+        "Jadro A2+ L4",
+        "Jadro A2+ L8",
+        "Jadro A2+"
+      ],
+      "level": "A2",
+      "lesson": "Begegnungen A2+ (3. vydanie) – Lekcia 1",
+      "notes": "Zdroj: učebnica, str. 8.",
+      "lessons": [
+        "Begegnungen A2+ (3. vydanie) – Lekcia 1",
+        "Begegnungen A2+ (3. vydanie) – Lekcia 4",
+        "Begegnungen A2+ (3. vydanie) – Lekcia 8"
+      ],
+      "en": "company; firm"
+    },
+    {
+      "type": "noun",
+      "de": "Brief",
+      "article": "der",
+      "plural": "die Briefe",
+      "sk": "list",
+      "tags": [
+        "Begegnungen A2+",
+        "Lekcia 1",
+        "Podstatné mená – A1/A2",
+        "Časť A",
+        "Osobné údaje a predstavovanie",
+        "Lekcia 4",
+        "Obchodná korešpondencia",
+        "Jadro A2+ L1",
+        "Jadro A2+ L4",
+        "Jadro A2+"
+      ],
+      "level": "A2",
+      "lesson": "Begegnungen A2+ (3. vydanie) – Lekcia 1",
+      "notes": "Zdroj: učebnica, str. 8.",
+      "lessons": [
+        "Begegnungen A2+ (3. vydanie) – Lekcia 1",
+        "Begegnungen A2+ (3. vydanie) – Lekcia 4"
+      ],
+      "en": "letter"
+    },
+    {
+      "type": "noun",
+      "de": "Kunde",
+      "article": "der",
+      "plural": "die Kunden",
+      "sk": "zákazník; klient",
+      "tags": [
+        "Begegnungen A2+",
+        "Lekcia 1",
+        "Podstatné mená – A1/A2",
+        "Časť A",
+        "Osobné údaje a predstavovanie",
+        "Lekcia 3",
+        "Obchody a nakupovanie",
+        "Lekcia 4",
+        "Zamestnanie a pracovný deň",
+        "Jadro A2+ L1",
+        "Jadro A2+ L3",
+        "Jadro A2+ L4",
+        "Jadro A2+"
+      ],
+      "notes": "Slabé podstatné meno: den Kunden. Zdroj: učebnica, str. 8.",
+      "level": "A2",
+      "lesson": "Begegnungen A2+ (3. vydanie) – Lekcia 1",
+      "lessons": [
+        "Begegnungen A2+ (3. vydanie) – Lekcia 1",
+        "Begegnungen A2+ (3. vydanie) – Lekcia 3",
+        "Begegnungen A2+ (3. vydanie) – Lekcia 4"
+      ],
+      "en": "customer; client"
+    },
+    {
+      "type": "noun",
+      "de": "Miete",
+      "article": "die",
+      "plural": "die Mieten",
+      "sk": "nájomné",
+      "tags": [
+        "Begegnungen A2+",
+        "Lekcia 1",
+        "Podstatné mená – A1/A2",
+        "Časť A",
+        "Osobné údaje a predstavovanie",
+        "Lekcia 3",
+        "Peniaze a výdavky",
+        "Lekcia 7",
+        "Bývanie a okolie",
+        "Jadro A2+ L1",
+        "Jadro A2+ L3",
+        "Jadro A2+ L7",
+        "Jadro A2+"
+      ],
+      "level": "A2",
+      "lesson": "Begegnungen A2+ (3. vydanie) – Lekcia 1",
+      "notes": "Zdroj: učebnica, str. 8.",
+      "lessons": [
+        "Begegnungen A2+ (3. vydanie) – Lekcia 1",
+        "Begegnungen A2+ (3. vydanie) – Lekcia 3",
+        "Begegnungen A2+ (3. vydanie) – Lekcia 7"
+      ],
+      "en": "rent"
+    },
+    {
+      "type": "noun",
+      "de": "Ding",
+      "article": "das",
+      "plural": "die Dinge",
+      "sk": "vec",
+      "tags": [
+        "Begegnungen A2+",
+        "Lekcia 1",
+        "Podstatné mená – A1/A2",
+        "Časť A",
+        "Osobné údaje a predstavovanie",
+        "Jadro A2+ L1",
+        "Jadro A2+"
+      ],
+      "level": "A2",
+      "lesson": "Begegnungen A2+ (3. vydanie) – Lekcia 1",
+      "notes": "Zdroj: učebnica, str. 8.",
+      "lessons": [
+        "Begegnungen A2+ (3. vydanie) – Lekcia 1"
+      ],
+      "en": "thing"
+    },
+    {
+      "type": "noun",
+      "de": "Gast",
+      "article": "der",
+      "plural": "die Gäste",
+      "sk": "hosť",
+      "tags": [
+        "Begegnungen A2+",
+        "Lekcia 1",
+        "Podstatné mená – A1/A2",
+        "Časť A",
+        "Povolania a činnosti",
+        "Lekcia 2",
+        "Voľný čas",
+        "Doplnkové k téme",
+        "Lekcia 3",
+        "Časť B",
+        "Sprepitné a drahé mestá (voliteľné)",
+        "Lekcia 7",
+        "Reštaurácia a stravovanie",
+        "Jadro A2+ L1",
+        "Jadro A2+ L2",
+        "Jadro A2+ L3",
+        "Jadro A2+ L7",
+        "Jadro A2+"
+      ],
+      "level": "A2",
+      "lesson": "Begegnungen A2+ (3. vydanie) – Lekcia 1",
+      "notes": "Zdroj: učebnica, str. 10.",
+      "lessons": [
+        "Begegnungen A2+ (3. vydanie) – Lekcia 1",
+        "Begegnungen A2+ (3. vydanie) – Lekcia 2",
+        "Begegnungen A2+ (3. vydanie) – Lekcia 3",
+        "Begegnungen A2+ (3. vydanie) – Lekcia 7"
+      ],
+      "en": "guest"
+    },
+    {
+      "type": "noun",
+      "de": "Tor",
+      "article": "das",
+      "plural": "die Tore",
+      "sk": "gól; brána",
+      "tags": [
+        "Begegnungen A2+",
+        "Lekcia 1",
+        "Podstatné mená – A1/A2",
+        "Časť A",
+        "Povolania a činnosti",
+        "Jadro A2+ L1",
+        "Jadro A2+"
+      ],
+      "level": "A2",
+      "lesson": "Begegnungen A2+ (3. vydanie) – Lekcia 1",
+      "notes": "Zdroj: učebnica, str. 10.",
+      "lessons": [
+        "Begegnungen A2+ (3. vydanie) – Lekcia 1"
+      ],
+      "en": "goal; gate"
+    },
+    {
+      "type": "noun",
+      "de": "Idee",
+      "article": "die",
+      "plural": "die Ideen",
+      "sk": "nápad",
+      "tags": [
+        "Begegnungen A2+",
+        "Lekcia 1",
+        "Podstatné mená – A1/A2",
+        "Časť A",
+        "Povolania a činnosti",
+        "Jadro A2+ L1",
+        "Jadro A2+"
+      ],
+      "level": "A2",
+      "lesson": "Begegnungen A2+ (3. vydanie) – Lekcia 1",
+      "notes": "Zdroj: učebnica, str. 10.",
+      "lessons": [
+        "Begegnungen A2+ (3. vydanie) – Lekcia 1"
+      ],
+      "en": "idea"
+    },
+    {
+      "type": "noun",
+      "de": "Pilot",
+      "article": "der",
+      "plural": "die Piloten",
+      "sk": "pilot",
+      "tags": [
+        "Begegnungen A2+",
+        "Lekcia 1",
+        "Podstatné mená – A1/A2",
+        "Časť A",
+        "Povolania a činnosti",
+        "Jadro A2+ L1",
+        "Jadro A2+"
+      ],
+      "notes": "Slabé podstatné meno. Zdroj: učebnica, str. 11.",
+      "level": "A2",
+      "lesson": "Begegnungen A2+ (3. vydanie) – Lekcia 1",
+      "lessons": [
+        "Begegnungen A2+ (3. vydanie) – Lekcia 1"
+      ],
+      "en": "pilot"
+    },
+    {
+      "type": "noun",
+      "de": "Kurs",
+      "article": "der",
+      "plural": "die Kurse",
+      "sk": "kurz",
+      "tags": [
+        "Begegnungen A2+",
+        "Lekcia 1",
+        "Podstatné mená – A1/A2",
+        "Časť A",
+        "Povolania a činnosti",
+        "Lekcia 2",
+        "Voľný čas",
+        "Doplnkové k téme",
+        "Jadro A2+ L1",
+        "Jadro A2+ L2",
+        "Jadro A2+"
+      ],
+      "level": "A2",
+      "lesson": "Begegnungen A2+ (3. vydanie) – Lekcia 1",
+      "notes": "Zdroj: učebnica, str. 11.",
+      "lessons": [
+        "Begegnungen A2+ (3. vydanie) – Lekcia 1",
+        "Begegnungen A2+ (3. vydanie) – Lekcia 2"
+      ],
+      "en": "course"
+    },
+    {
+      "type": "noun",
+      "de": "Stau",
+      "article": "der",
+      "plural": "die Staus",
+      "sk": "dopravná zápcha",
+      "tags": [
+        "Begegnungen A2+",
+        "Lekcia 1",
+        "Podstatné mená – A1/A2",
+        "Časť A",
+        "Povolania a činnosti",
+        "Lekcia 5",
+        "Doprava a cestovné problémy",
+        "Jadro A2+ L1",
+        "Jadro A2+ L5",
+        "Jadro A2+"
+      ],
+      "level": "A2",
+      "lesson": "Begegnungen A2+ (3. vydanie) – Lekcia 1",
+      "notes": "Zdroj: učebnica, str. 11.",
+      "lessons": [
+        "Begegnungen A2+ (3. vydanie) – Lekcia 1",
+        "Begegnungen A2+ (3. vydanie) – Lekcia 5"
+      ],
+      "en": "traffic jam"
+    },
+    {
+      "type": "noun",
+      "de": "Menü",
+      "article": "das",
+      "plural": "die Menüs",
+      "sk": "menu",
+      "tags": [
+        "Begegnungen A2+",
+        "Lekcia 1",
+        "Podstatné mená – A1/A2",
+        "Časť A",
+        "Perfekt a minulé deje",
+        "Jadro A2+ L1",
+        "Jadro A2+"
+      ],
+      "level": "A2",
+      "lesson": "Begegnungen A2+ (3. vydanie) – Lekcia 1",
+      "notes": "Zdroj: učebnica, str. 12.",
+      "lessons": [
+        "Begegnungen A2+ (3. vydanie) – Lekcia 1"
+      ],
+      "en": "menu"
+    },
+    {
+      "type": "noun",
+      "de": "Kunst",
+      "article": "die",
+      "plural": "",
+      "sk": "umenie; výtvarná výchova",
+      "tags": [
+        "Begegnungen A2+",
+        "Lekcia 1",
+        "Podstatné mená – A1/A2",
+        "Časť A",
+        "Škola a vzdelávanie",
+        "Jadro A2+ L1",
+        "Jadro A2+"
+      ],
+      "level": "A2",
+      "lesson": "Begegnungen A2+ (3. vydanie) – Lekcia 1",
+      "notes": "Zdroj: učebnica, str. 13.",
+      "lessons": [
+        "Begegnungen A2+ (3. vydanie) – Lekcia 1"
+      ],
+      "en": "art; art class"
+    },
+    {
+      "type": "noun",
+      "de": "Fach",
+      "article": "das",
+      "plural": "die Fächer",
+      "sk": "predmet; odbor",
+      "tags": [
+        "Begegnungen A2+",
+        "Lekcia 1",
+        "Podstatné mená – A1/A2",
+        "Časť A",
+        "Škola a vzdelávanie",
+        "Jadro A2+ L1",
+        "Jadro A2+"
+      ],
+      "level": "A2",
+      "lesson": "Begegnungen A2+ (3. vydanie) – Lekcia 1",
+      "notes": "Zdroj: učebnica, str. 13.",
+      "lessons": [
+        "Begegnungen A2+ (3. vydanie) – Lekcia 1"
+      ],
+      "en": "subject; field"
+    },
+    {
+      "type": "noun",
+      "de": "Note",
+      "article": "die",
+      "plural": "die Noten",
+      "sk": "známka; nota",
+      "tags": [
+        "Begegnungen A2+",
+        "Lekcia 1",
+        "Podstatné mená – A1/A2",
+        "Časť A",
+        "Škola a vzdelávanie",
+        "Jadro A2+ L1",
+        "Jadro A2+"
+      ],
+      "level": "A2",
+      "lesson": "Begegnungen A2+ (3. vydanie) – Lekcia 1",
+      "notes": "Zdroj: učebnica, str. 13.",
+      "lessons": [
+        "Begegnungen A2+ (3. vydanie) – Lekcia 1"
+      ],
+      "en": "school grade; musical note"
+    },
+    {
+      "type": "noun",
+      "de": "Angst",
+      "article": "die",
+      "plural": "die Ängste",
+      "sk": "strach",
+      "tags": [
+        "Begegnungen A2+",
+        "Lekcia 1",
+        "Podstatné mená – A1/A2",
+        "Časť A",
+        "Škola a vzdelávanie",
+        "Lekcia 2",
+        "Kultúra, fotografia a kino",
+        "Lekcia 6",
+        "Pocity, rady a správanie",
+        "Jadro A2+ L1",
+        "Jadro A2+ L2",
+        "Jadro A2+ L6",
+        "Jadro A2+"
+      ],
+      "level": "A2",
+      "lesson": "Begegnungen A2+ (3. vydanie) – Lekcia 1",
+      "notes": "Zdroj: učebnica, str. 13.",
+      "lessons": [
+        "Begegnungen A2+ (3. vydanie) – Lekcia 1",
+        "Begegnungen A2+ (3. vydanie) – Lekcia 2",
+        "Begegnungen A2+ (3. vydanie) – Lekcia 6"
+      ],
+      "en": "fear"
+    },
+    {
+      "type": "noun",
+      "de": "Spaß",
+      "article": "der",
+      "plural": "",
+      "sk": "zábava; radosť",
+      "tags": [
+        "Begegnungen A2+",
+        "Lekcia 1",
+        "Podstatné mená – A1/A2",
+        "Časť A",
+        "Škola a vzdelávanie",
+        "Jadro A2+ L1",
+        "Jadro A2+"
+      ],
+      "level": "A2",
+      "lesson": "Begegnungen A2+ (3. vydanie) – Lekcia 1",
+      "notes": "Zdroj: učebnica, str. 14.",
+      "lessons": [
+        "Begegnungen A2+ (3. vydanie) – Lekcia 1"
+      ],
+      "en": "fun; enjoyment"
+    },
+    {
+      "type": "noun",
+      "de": "Alter",
+      "article": "das",
+      "plural": "",
+      "sk": "vek",
+      "tags": [
+        "Begegnungen A2+",
+        "Lekcia 1",
+        "Podstatné mená – A1/A2",
+        "Časť A",
+        "Škola a vzdelávanie",
+        "Jadro A2+ L1",
+        "Jadro A2+"
+      ],
+      "level": "A2",
+      "lesson": "Begegnungen A2+ (3. vydanie) – Lekcia 1",
+      "notes": "Zdroj: učebnica, str. 14.",
+      "lessons": [
+        "Begegnungen A2+ (3. vydanie) – Lekcia 1"
+      ],
+      "en": "age"
+    },
+    {
+      "type": "noun",
+      "de": "Markt",
+      "article": "der",
+      "plural": "die Märkte",
+      "sk": "trh",
+      "tags": [
+        "Begegnungen A2+",
+        "Lekcia 1",
+        "Podstatné mená – A1/A2",
+        "Časť A",
+        "Životopis a skúsenosti",
+        "Lekcia 3",
+        "Obchody a nakupovanie",
+        "Jadro A2+ L1",
+        "Jadro A2+ L3",
+        "Jadro A2+"
+      ],
+      "level": "A2",
+      "lesson": "Begegnungen A2+ (3. vydanie) – Lekcia 1",
+      "notes": "Zdroj: učebnica, str. 17.",
+      "lessons": [
+        "Begegnungen A2+ (3. vydanie) – Lekcia 1",
+        "Begegnungen A2+ (3. vydanie) – Lekcia 3"
+      ],
+      "en": "market"
+    },
+    {
+      "type": "noun",
+      "de": "Büro",
+      "article": "das",
+      "plural": "die Büros",
+      "sk": "kancelária",
+      "tags": [
+        "Begegnungen A2+",
+        "Lekcia 1",
+        "Podstatné mená – A1/A2",
+        "Časť A",
+        "Denný režim a genitív",
+        "Lekcia 4",
+        "Vybavenie kancelárie",
+        "Jadro A2+ L1",
+        "Jadro A2+ L4",
+        "Jadro A2+"
+      ],
+      "level": "A2",
+      "lesson": "Begegnungen A2+ (3. vydanie) – Lekcia 1",
+      "notes": "Zdroj: učebnica, str. 20.",
+      "lessons": [
+        "Begegnungen A2+ (3. vydanie) – Lekcia 1",
+        "Begegnungen A2+ (3. vydanie) – Lekcia 4"
+      ],
+      "en": "office"
+    },
+    {
+      "type": "noun",
+      "de": "Zahl",
+      "article": "die",
+      "plural": "die Zahlen",
+      "sk": "číslo; počet",
+      "tags": [
+        "Begegnungen A2+",
+        "Lekcia 1",
+        "Podstatné mená – A1/A2",
+        "Časť B – voliteľné",
+        "Práca a pracovný trh",
+        "Lekcia 3",
+        "Časť A",
+        "Lotto, sny a želania",
+        "Doplnkové k téme",
+        "Jadro A2+ L1",
+        "Jadro A2+ L3",
+        "Jadro A2+"
+      ],
+      "level": "A2",
+      "lesson": "Begegnungen A2+ (3. vydanie) – Lekcia 1",
+      "notes": "Zdroj: učebnica, str. 23.",
+      "lessons": [
+        "Begegnungen A2+ (3. vydanie) – Lekcia 1",
+        "Begegnungen A2+ (3. vydanie) – Lekcia 3"
+      ],
+      "en": "number; quantity"
+    },
+    {
+      "type": "noun",
+      "de": "Foto",
+      "article": "das",
+      "plural": "die Fotos",
+      "sk": "fotografia",
+      "tags": [
+        "Begegnungen A2+",
+        "Lekcia 1",
+        "Podstatné mená – A1/A2",
+        "Časť C – gramatika",
+        "Časovanie a Perfekt",
+        "Lekcia 2",
+        "Časť A",
+        "Kultúra, fotografia a kino",
+        "Doplnkové k téme",
+        "Jadro A2+ L1",
+        "Jadro A2+ L2",
+        "Jadro A2+"
+      ],
+      "level": "A2",
+      "lesson": "Begegnungen A2+ (3. vydanie) – Lekcia 1",
+      "notes": "Zdroj: učebnica, str. 28.",
+      "lessons": [
+        "Begegnungen A2+ (3. vydanie) – Lekcia 1",
+        "Begegnungen A2+ (3. vydanie) – Lekcia 2"
+      ],
+      "en": "photo"
+    },
+    {
+      "type": "noun",
+      "de": "Nudel",
+      "article": "die",
+      "plural": "die Nudeln",
+      "sk": "cestovina",
+      "tags": [
+        "Begegnungen A2+",
+        "Lekcia 1",
+        "Podstatné mená – A1/A2",
+        "Časť C – gramatika",
+        "Časovanie a Perfekt",
+        "Lekcia 7",
+        "Časť A",
+        "Jedlo a potraviny",
+        "Jadro A2+ L1",
+        "Jadro A2+ L7",
+        "Jadro A2+"
+      ],
+      "notes": "Spravidla v množnom čísle: Nudeln. Zdroj: učebnica, str. 28.",
+      "level": "A2",
+      "lesson": "Begegnungen A2+ (3. vydanie) – Lekcia 1",
+      "lessons": [
+        "Begegnungen A2+ (3. vydanie) – Lekcia 1",
+        "Begegnungen A2+ (3. vydanie) – Lekcia 7"
+      ],
+      "en": "noodle"
+    },
+    {
+      "type": "noun",
+      "de": "Party",
+      "article": "die",
+      "plural": "die Partys",
+      "sk": "oslava; párty",
+      "tags": [
+        "Begegnungen A2+",
+        "Lekcia 1",
+        "Podstatné mená – A1/A2",
+        "Časť C – gramatika",
+        "Časovanie a Perfekt",
+        "Lekcia 2",
+        "Časť A",
+        "Voľný čas",
+        "Jadro A2+ L1",
+        "Jadro A2+ L2",
+        "Jadro A2+"
+      ],
+      "level": "A2",
+      "lesson": "Begegnungen A2+ (3. vydanie) – Lekcia 1",
+      "notes": "Zdroj: učebnica, str. 28.",
+      "lessons": [
+        "Begegnungen A2+ (3. vydanie) – Lekcia 1",
+        "Begegnungen A2+ (3. vydanie) – Lekcia 2"
+      ],
+      "en": "party"
+    },
+    {
+      "type": "noun",
+      "de": "Topf",
+      "article": "der",
+      "plural": "die Töpfe",
+      "sk": "hrniec",
+      "tags": [
+        "Begegnungen A2+",
+        "Lekcia 1",
+        "Podstatné mená – A1/A2",
+        "Časť C – gramatika",
+        "Časovanie a Perfekt",
+        "Lekcia 3",
+        "Časť A",
+        "Tovary a darčeky",
+        "Doplnkové k téme",
+        "Jadro A2+ L1",
+        "Jadro A2+ L3",
+        "Jadro A2+"
+      ],
+      "level": "A2",
+      "lesson": "Begegnungen A2+ (3. vydanie) – Lekcia 1",
+      "notes": "Zdroj: učebnica, str. 28.",
+      "lessons": [
+        "Begegnungen A2+ (3. vydanie) – Lekcia 1",
+        "Begegnungen A2+ (3. vydanie) – Lekcia 3"
+      ],
+      "en": "pot"
+    },
+    {
+      "type": "noun",
+      "de": "Baum",
+      "article": "der",
+      "plural": "die Bäume",
+      "sk": "strom",
+      "tags": [
+        "Begegnungen A2+",
+        "Lekcia 1",
+        "Podstatné mená – A1/A2",
+        "Časť C – gramatika",
+        "Rod a genitív",
+        "Jadro A2+ L1",
+        "Jadro A2+"
+      ],
+      "level": "A2",
+      "lesson": "Begegnungen A2+ (3. vydanie) – Lekcia 1",
+      "notes": "Zdroj: učebnica, str. 30.",
+      "lessons": [
+        "Begegnungen A2+ (3. vydanie) – Lekcia 1"
+      ],
+      "en": "tree"
+    },
+    {
+      "type": "noun",
+      "de": "Maus",
+      "article": "die",
+      "plural": "die Mäuse",
+      "sk": "myš",
+      "tags": [
+        "Begegnungen A2+",
+        "Lekcia 1",
+        "Podstatné mená – A1/A2",
+        "Časť C – gramatika",
+        "Rod a genitív",
+        "Lekcia 4",
+        "Časť A",
+        "Vybavenie kancelárie",
+        "Lekcia 6",
+        "Zvieratá",
+        "Jadro A2+ L1",
+        "Jadro A2+ L4",
+        "Jadro A2+ L6",
+        "Jadro A2+"
+      ],
+      "level": "A2",
+      "lesson": "Begegnungen A2+ (3. vydanie) – Lekcia 1",
+      "notes": "Zdroj: učebnica, str. 30.",
+      "lessons": [
+        "Begegnungen A2+ (3. vydanie) – Lekcia 1",
+        "Begegnungen A2+ (3. vydanie) – Lekcia 4",
+        "Begegnungen A2+ (3. vydanie) – Lekcia 6"
+      ],
+      "en": "mouse"
+    },
+    {
+      "type": "noun",
+      "de": "Herz",
+      "article": "das",
+      "plural": "die Herzen",
+      "sk": "srdce",
+      "tags": [
+        "Begegnungen A2+",
+        "Lekcia 1",
+        "Podstatné mená – A1/A2",
+        "Časť C – gramatika",
+        "Rod a genitív",
+        "Jadro A2+ L1",
+        "Jadro A2+"
+      ],
+      "level": "A2",
+      "lesson": "Begegnungen A2+ (3. vydanie) – Lekcia 1",
+      "notes": "Zdroj: učebnica, str. 30.",
+      "lessons": [
+        "Begegnungen A2+ (3. vydanie) – Lekcia 1"
+      ],
+      "en": "heart"
+    },
+    {
+      "type": "noun",
+      "de": "Hotel",
+      "article": "das",
+      "plural": "die Hotels",
+      "sk": "hotel",
+      "tags": [
+        "Begegnungen A2+",
+        "Lekcia 1",
+        "Podstatné mená – A1/A2",
+        "Časť C – gramatika",
+        "Rod a genitív",
+        "Lekcia 5",
+        "Časť A",
+        "Dovolenka a ubytovanie",
+        "Jadro A2+ L1",
+        "Jadro A2+ L5",
+        "Jadro A2+"
+      ],
+      "level": "A2",
+      "lesson": "Begegnungen A2+ (3. vydanie) – Lekcia 1",
+      "notes": "Zdroj: učebnica, str. 30.",
+      "lessons": [
+        "Begegnungen A2+ (3. vydanie) – Lekcia 1",
+        "Begegnungen A2+ (3. vydanie) – Lekcia 5"
+      ],
+      "en": "hotel"
+    },
+    {
+      "type": "noun",
+      "de": "Lotto",
+      "article": "das",
+      "plural": "",
+      "sk": "lotéria; loto",
+      "tags": [
+        "Begegnungen A2+",
+        "Lekcia 1",
+        "Podstatné mená – A1/A2",
+        "Časť C – gramatika",
+        "Rod a genitív",
+        "Lekcia 3",
+        "Časť A",
+        "Lotto, sny a želania",
+        "Jadro A2+ L1",
+        "Jadro A2+ L3",
+        "Jadro A2+"
+      ],
+      "level": "A2",
+      "lesson": "Begegnungen A2+ (3. vydanie) – Lekcia 1",
+      "notes": "Zdroj: učebnica, str. 30.",
+      "lessons": [
+        "Begegnungen A2+ (3. vydanie) – Lekcia 1",
+        "Begegnungen A2+ (3. vydanie) – Lekcia 3"
+      ],
+      "en": "lottery"
+    },
+    {
+      "type": "noun",
+      "de": "Hobby",
+      "article": "das",
+      "plural": "die Hobbys",
+      "sk": "záľuba; hobby",
+      "tags": [
+        "Begegnungen A2+",
+        "Lekcia 1",
+        "Podstatné mená – A1/A2",
+        "Časť C – gramatika",
+        "Rod a genitív",
+        "Lekcia 2",
+        "Časť A",
+        "Voľný čas",
+        "Jadro A2+ L1",
+        "Jadro A2+ L2",
+        "Jadro A2+"
+      ],
+      "level": "A2",
+      "lesson": "Begegnungen A2+ (3. vydanie) – Lekcia 1",
+      "notes": "Zdroj: učebnica, str. 30.",
+      "lessons": [
+        "Begegnungen A2+ (3. vydanie) – Lekcia 1",
+        "Begegnungen A2+ (3. vydanie) – Lekcia 2"
+      ],
+      "en": "hobby"
+    },
+    {
+      "type": "noun",
+      "de": "Lesen",
+      "article": "das",
+      "plural": "",
+      "sk": "čítanie",
+      "tags": [
+        "Begegnungen A2+",
+        "Lekcia 1",
+        "Podstatné mená – A1/A2",
+        "Podstatné mená – doplnené pri kontrole",
+        "Časť C – gramatika",
+        "Rod a genitív",
+        "Jadro A2+ L1",
+        "Jadro A2+"
+      ],
+      "notes": "Slovesné podstatné meno. Zdroj: učebnica, str. 30.",
+      "level": "A2",
+      "lesson": "Begegnungen A2+ (3. vydanie) – Lekcia 1",
+      "lessons": [
+        "Begegnungen A2+ (3. vydanie) – Lekcia 1"
+      ],
+      "en": "reading"
+    },
+    {
+      "type": "noun",
+      "de": "Bluse",
+      "article": "die",
+      "plural": "die Blusen",
+      "sk": "blúzka",
+      "tags": [
+        "Begegnungen A2+",
+        "Lekcia 1",
+        "Podstatné mená – A1/A2",
+        "Časť C – gramatika",
+        "Rod a genitív",
+        "Jadro A2+ L1",
+        "Jadro A2+"
+      ],
+      "level": "A2",
+      "lesson": "Begegnungen A2+ (3. vydanie) – Lekcia 1",
+      "notes": "Zdroj: učebnica, str. 30.",
+      "lessons": [
+        "Begegnungen A2+ (3. vydanie) – Lekcia 1"
+      ],
+      "en": "blouse"
+    },
+    {
+      "type": "noun",
+      "de": "Radio",
+      "article": "das",
+      "plural": "die Radios",
+      "sk": "rádio",
+      "tags": [
+        "Begegnungen A2+",
+        "Lekcia 1",
+        "Podstatné mená – A1/A2",
+        "Časť C – gramatika",
+        "Rod a genitív",
+        "Lekcia 2",
+        "Časť A",
+        "Voľný čas",
+        "Jadro A2+ L1",
+        "Jadro A2+ L2",
+        "Jadro A2+"
+      ],
+      "level": "A2",
+      "lesson": "Begegnungen A2+ (3. vydanie) – Lekcia 1",
+      "notes": "Zdroj: učebnica, str. 30.",
+      "lessons": [
+        "Begegnungen A2+ (3. vydanie) – Lekcia 1",
+        "Begegnungen A2+ (3. vydanie) – Lekcia 2"
+      ],
+      "en": "radio"
+    },
+    {
+      "type": "noun",
+      "de": "Handy",
+      "article": "das",
+      "plural": "die Handys",
+      "sk": "mobilný telefón",
+      "tags": [
+        "Begegnungen A2+",
+        "Lekcia 1",
+        "Podstatné mená – A1/A2",
+        "Časť C – gramatika",
+        "Rod a genitív",
+        "Lekcia 8",
+        "Časť A",
+        "Vynálezy a zariadenia",
+        "Jadro A2+ L1",
+        "Jadro A2+ L8",
+        "Jadro A2+"
+      ],
+      "level": "A2",
+      "lesson": "Begegnungen A2+ (3. vydanie) – Lekcia 1",
+      "notes": "Zdroj: učebnica, str. 30.",
+      "lessons": [
+        "Begegnungen A2+ (3. vydanie) – Lekcia 1",
+        "Begegnungen A2+ (3. vydanie) – Lekcia 8"
+      ],
+      "en": "mobile phone; cell phone"
+    },
+    {
+      "type": "noun",
+      "de": "Leben",
+      "article": "das",
+      "plural": "",
+      "sk": "život",
+      "tags": [
+        "Begegnungen A2+",
+        "Lekcia 1",
+        "Podstatné mená – A1/A2",
+        "Časť C – gramatika",
+        "Rod a genitív",
+        "Lekcia 2",
+        "Časť A",
+        "Hudba",
+        "Jadro A2+ L1",
+        "Jadro A2+ L2",
+        "Jadro A2+"
+      ],
+      "level": "A2",
+      "lesson": "Begegnungen A2+ (3. vydanie) – Lekcia 1",
+      "notes": "Zdroj: učebnica, str. 30.",
+      "lessons": [
+        "Begegnungen A2+ (3. vydanie) – Lekcia 1",
+        "Begegnungen A2+ (3. vydanie) – Lekcia 2"
+      ],
+      "en": "life"
+    },
+    {
+      "type": "noun",
+      "de": "Café",
+      "article": "das",
+      "plural": "die Cafés",
+      "sk": "kaviareň",
+      "tags": [
+        "Begegnungen A2+",
+        "Lekcia 1",
+        "Podstatné mená – A1/A2",
+        "Časť C – gramatika",
+        "Rod a genitív",
+        "Jadro A2+ L1",
+        "Jadro A2+"
+      ],
+      "level": "A2",
+      "lesson": "Begegnungen A2+ (3. vydanie) – Lekcia 1",
+      "notes": "Zdroj: učebnica, str. 30.",
+      "lessons": [
+        "Begegnungen A2+ (3. vydanie) – Lekcia 1"
+      ],
+      "en": "café"
+    },
+    {
+      "type": "noun",
+      "de": "Wand",
+      "article": "die",
+      "plural": "die Wände",
+      "sk": "stena",
+      "tags": [
+        "Begegnungen A2+",
+        "Lekcia 1",
+        "Podstatné mená – A1/A2",
+        "Časť C – gramatika",
+        "Rod a genitív",
+        "Lekcia 7",
+        "Časť A",
+        "Nábytok a vybavenie domácnosti",
+        "Jadro A2+ L1",
+        "Jadro A2+ L7",
+        "Jadro A2+"
+      ],
+      "level": "A2",
+      "lesson": "Begegnungen A2+ (3. vydanie) – Lekcia 1",
+      "notes": "Zdroj: učebnica, str. 31.",
+      "lessons": [
+        "Begegnungen A2+ (3. vydanie) – Lekcia 1",
+        "Begegnungen A2+ (3. vydanie) – Lekcia 7"
+      ],
+      "en": "wall"
+    },
+    {
+      "type": "noun",
+      "de": "Sohn",
+      "article": "der",
+      "plural": "die Söhne",
+      "sk": "syn",
+      "tags": [
+        "Begegnungen A2+",
+        "Lekcia 1",
+        "Podstatné mená – A1/A2",
+        "Časť C – gramatika",
+        "Rod a genitív",
+        "Lekcia 6",
+        "Časť A",
+        "Rodina a vzťahy",
+        "Jadro A2+ L1",
+        "Jadro A2+ L6",
+        "Jadro A2+"
+      ],
+      "level": "A2",
+      "lesson": "Begegnungen A2+ (3. vydanie) – Lekcia 1",
+      "notes": "Zdroj: učebnica, str. 31.",
+      "lessons": [
+        "Begegnungen A2+ (3. vydanie) – Lekcia 1",
+        "Begegnungen A2+ (3. vydanie) – Lekcia 6"
+      ],
+      "en": "son"
+    },
+    {
+      "type": "noun",
+      "de": "Farbe",
+      "article": "die",
+      "plural": "die Farben",
+      "sk": "farba",
+      "tags": [
+        "Begegnungen A2+",
+        "Lekcia 1",
+        "Podstatné mená – A1/A2",
+        "Časť C – gramatika",
+        "Rod a genitív",
+        "Lekcia 3",
+        "Časť A",
+        "Obchody a nakupovanie",
+        "Jadro A2+ L1",
+        "Jadro A2+ L3",
+        "Jadro A2+"
+      ],
+      "level": "A2",
+      "lesson": "Begegnungen A2+ (3. vydanie) – Lekcia 1",
+      "notes": "Zdroj: učebnica, str. 31.",
+      "lessons": [
+        "Begegnungen A2+ (3. vydanie) – Lekcia 1",
+        "Begegnungen A2+ (3. vydanie) – Lekcia 3"
+      ],
+      "en": "colour; color"
+    },
+    {
+      "type": "phrase",
+      "de": "Wie heißen Sie?",
+      "sk": "Ako sa voláte?",
+      "tags": [
+        "Begegnungen A2+",
+        "Lekcia 1",
+        "Užitočné frázy a spojenia",
+        "Predstavovanie",
+        "Časť A",
+        "Osobné údaje a predstavovanie",
+        "Jadro A2+ L1",
+        "Jadro A2+"
+      ],
+      "level": "A2",
+      "lesson": "Begegnungen A2+ (3. vydanie) – Lekcia 1",
+      "notes": "Zdroj: učebnica, str. 8.",
+      "lessons": [
+        "Begegnungen A2+ (3. vydanie) – Lekcia 1"
+      ],
+      "en": "What is your name?"
+    },
+    {
+      "type": "phrase",
+      "de": "Wie ist Ihr Name?",
+      "sk": "Ako sa voláte? Aké je vaše meno?",
+      "tags": [
+        "Begegnungen A2+",
+        "Lekcia 1",
+        "Užitočné frázy a spojenia",
+        "Predstavovanie",
+        "Časť A",
+        "Osobné údaje a predstavovanie",
+        "Jadro A2+ L1",
+        "Jadro A2+"
+      ],
+      "level": "A2",
+      "lesson": "Begegnungen A2+ (3. vydanie) – Lekcia 1",
+      "notes": "Zdroj: učebnica, str. 8.",
+      "lessons": [
+        "Begegnungen A2+ (3. vydanie) – Lekcia 1"
+      ],
+      "en": "What is your name?"
+    },
+    {
+      "type": "phrase",
+      "de": "Woher kommen Sie?",
+      "sk": "Odkiaľ pochádzate?",
+      "tags": [
+        "Begegnungen A2+",
+        "Lekcia 1",
+        "Užitočné frázy a spojenia",
+        "Predstavovanie",
+        "Časť A",
+        "Osobné údaje a predstavovanie",
+        "Jadro A2+ L1",
+        "Jadro A2+"
+      ],
+      "level": "A2",
+      "lesson": "Begegnungen A2+ (3. vydanie) – Lekcia 1",
+      "notes": "Zdroj: učebnica, str. 8.",
+      "lessons": [
+        "Begegnungen A2+ (3. vydanie) – Lekcia 1"
+      ],
+      "en": "Where are you from?"
+    },
+    {
+      "type": "phrase",
+      "de": "Wo wohnen Sie?",
+      "sk": "Kde bývate?",
+      "tags": [
+        "Begegnungen A2+",
+        "Lekcia 1",
+        "Užitočné frázy a spojenia",
+        "Predstavovanie",
+        "Časť A",
+        "Osobné údaje a predstavovanie",
+        "Jadro A2+ L1",
+        "Jadro A2+"
+      ],
+      "level": "A2",
+      "lesson": "Begegnungen A2+ (3. vydanie) – Lekcia 1",
+      "notes": "Zdroj: učebnica, str. 8.",
+      "lessons": [
+        "Begegnungen A2+ (3. vydanie) – Lekcia 1"
+      ],
+      "en": "Where do you live?"
+    },
+    {
+      "type": "phrase",
+      "de": "Wo arbeiten Sie?",
+      "sk": "Kde pracujete?",
+      "tags": [
+        "Begegnungen A2+",
+        "Lekcia 1",
+        "Užitočné frázy a spojenia",
+        "Predstavovanie",
+        "Časť A",
+        "Osobné údaje a predstavovanie",
+        "Jadro A2+ L1",
+        "Jadro A2+"
+      ],
+      "level": "A2",
+      "lesson": "Begegnungen A2+ (3. vydanie) – Lekcia 1",
+      "notes": "Zdroj: učebnica, str. 8.",
+      "lessons": [
+        "Begegnungen A2+ (3. vydanie) – Lekcia 1"
+      ],
+      "en": "Where do you work?"
+    },
+    {
+      "type": "phrase",
+      "de": "Wo studieren Sie?",
+      "sk": "Kde študujete?",
+      "tags": [
+        "Begegnungen A2+",
+        "Lekcia 1",
+        "Užitočné frázy a spojenia",
+        "Predstavovanie",
+        "Časť A",
+        "Osobné údaje a predstavovanie",
+        "Jadro A2+ L1",
+        "Jadro A2+"
+      ],
+      "level": "A2",
+      "lesson": "Begegnungen A2+ (3. vydanie) – Lekcia 1",
+      "notes": "Zdroj: učebnica, str. 8.",
+      "lessons": [
+        "Begegnungen A2+ (3. vydanie) – Lekcia 1"
+      ],
+      "en": "Where do you study?"
+    },
+    {
+      "type": "phrase",
+      "de": "Können Sie kochen?",
+      "sk": "Viete variť?",
+      "tags": [
+        "Begegnungen A2+",
+        "Lekcia 1",
+        "Užitočné frázy a spojenia",
+        "Predstavovanie",
+        "Časť A",
+        "Osobné údaje a predstavovanie",
+        "Jadro A2+ L1",
+        "Jadro A2+"
+      ],
+      "level": "A2",
+      "lesson": "Begegnungen A2+ (3. vydanie) – Lekcia 1",
+      "notes": "Zdroj: učebnica, str. 8.",
+      "lessons": [
+        "Begegnungen A2+ (3. vydanie) – Lekcia 1"
+      ],
+      "en": "Can you cook?"
+    },
+    {
+      "type": "phrase",
+      "de": "Mein Name ist Anna.",
+      "sk": "Volám sa Anna.",
+      "tags": [
+        "Begegnungen A2+",
+        "Lekcia 1",
+        "Užitočné frázy a spojenia",
+        "Predstavovanie",
+        "Časť A",
+        "Osobné údaje a predstavovanie",
+        "Jadro A2+ L1",
+        "Jadro A2+"
+      ],
+      "notes": "Modelová veta z úvodnej témy. Zdroj: učebnica, str. 8.",
+      "level": "A2",
+      "lesson": "Begegnungen A2+ (3. vydanie) – Lekcia 1",
+      "lessons": [
+        "Begegnungen A2+ (3. vydanie) – Lekcia 1"
+      ],
+      "en": "My name is Anna."
+    },
+    {
+      "type": "phrase",
+      "de": "Ich bin verheiratet.",
+      "sk": "Som ženatý / vydatá.",
+      "tags": [
+        "Begegnungen A2+",
+        "Lekcia 1",
+        "Užitočné frázy a spojenia",
+        "Predstavovanie",
+        "Časť A",
+        "Osobné údaje a predstavovanie",
+        "Jadro A2+ L1",
+        "Jadro A2+"
+      ],
+      "level": "A2",
+      "lesson": "Begegnungen A2+ (3. vydanie) – Lekcia 1",
+      "notes": "Zdroj: učebnica, str. 8.",
+      "lessons": [
+        "Begegnungen A2+ (3. vydanie) – Lekcia 1"
+      ],
+      "en": "I am married."
+    },
+    {
+      "type": "phrase",
+      "de": "Ich bin ledig.",
+      "sk": "Som slobodný / slobodná (rodinný stav).",
+      "tags": [
+        "Begegnungen A2+",
+        "Lekcia 1",
+        "Užitočné frázy a spojenia",
+        "Predstavovanie",
+        "Časť A",
+        "Osobné údaje a predstavovanie",
+        "Jadro A2+ L1",
+        "Jadro A2+"
+      ],
+      "level": "A2",
+      "lesson": "Begegnungen A2+ (3. vydanie) – Lekcia 1",
+      "notes": "Zdroj: učebnica, str. 8.",
+      "lessons": [
+        "Begegnungen A2+ (3. vydanie) – Lekcia 1"
+      ],
+      "en": "I am single."
+    },
+    {
+      "type": "phrase",
+      "de": "zur Schule gehen",
+      "sk": "chodiť do školy",
+      "tags": [
+        "Begegnungen A2+",
+        "Lekcia 1",
+        "Užitočné frázy a spojenia",
+        "Vzdelanie",
+        "Časť A",
+        "Osobné údaje a predstavovanie",
+        "Jadro A2+ L1",
+        "Jadro A2+"
+      ],
+      "level": "A2",
+      "lesson": "Begegnungen A2+ (3. vydanie) – Lekcia 1",
+      "notes": "Zdroj: učebnica, str. 9.",
+      "lessons": [
+        "Begegnungen A2+ (3. vydanie) – Lekcia 1"
+      ],
+      "en": "to go to school"
+    },
+    {
+      "type": "phrase",
+      "de": "Termine vereinbaren",
+      "sk": "dohadovať termíny",
+      "tags": [
+        "Begegnungen A2+",
+        "Lekcia 1",
+        "Užitočné frázy a spojenia",
+        "Pracovné činnosti",
+        "Časť A",
+        "Osobné údaje a predstavovanie",
+        "Jadro A2+ L1",
+        "Jadro A2+"
+      ],
+      "level": "A2",
+      "lesson": "Begegnungen A2+ (3. vydanie) – Lekcia 1",
+      "notes": "Zdroj: učebnica, str. 9.",
+      "lessons": [
+        "Begegnungen A2+ (3. vydanie) – Lekcia 1"
+      ],
+      "en": "to arrange appointments"
+    },
+    {
+      "type": "phrase",
+      "de": "eine Rolle spielen",
+      "sk": "hrať úlohu (rolu)",
+      "tags": [
+        "Begegnungen A2+",
+        "Lekcia 1",
+        "Užitočné frázy a spojenia",
+        "Pracovné činnosti",
+        "Časť A",
+        "Povolania a činnosti",
+        "Jadro A2+ L1",
+        "Jadro A2+"
+      ],
+      "level": "A2",
+      "lesson": "Begegnungen A2+ (3. vydanie) – Lekcia 1",
+      "notes": "Zdroj: učebnica, str. 10.",
+      "lessons": [
+        "Begegnungen A2+ (3. vydanie) – Lekcia 1"
+      ],
+      "en": "to play a role"
+    },
+    {
+      "type": "phrase",
+      "de": "Kinder unterrichten",
+      "sk": "vyučovať deti",
+      "tags": [
+        "Begegnungen A2+",
+        "Lekcia 1",
+        "Užitočné frázy a spojenia",
+        "Pracovné činnosti",
+        "Časť A",
+        "Povolania a činnosti",
+        "Jadro A2+ L1",
+        "Jadro A2+"
+      ],
+      "level": "A2",
+      "lesson": "Begegnungen A2+ (3. vydanie) – Lekcia 1",
+      "notes": "Zdroj: učebnica, str. 10.",
+      "lessons": [
+        "Begegnungen A2+ (3. vydanie) – Lekcia 1"
+      ],
+      "en": "to teach children"
+    },
+    {
+      "type": "phrase",
+      "de": "Gäste bedienen",
+      "sk": "obsluhovať hostí",
+      "tags": [
+        "Begegnungen A2+",
+        "Lekcia 1",
+        "Užitočné frázy a spojenia",
+        "Pracovné činnosti",
+        "Časť A",
+        "Povolania a činnosti",
+        "Jadro A2+ L1",
+        "Jadro A2+"
+      ],
+      "level": "A2",
+      "lesson": "Begegnungen A2+ (3. vydanie) – Lekcia 1",
+      "notes": "Zdroj: učebnica, str. 10.",
+      "lessons": [
+        "Begegnungen A2+ (3. vydanie) – Lekcia 1"
+      ],
+      "en": "to serve guests"
+    },
+    {
+      "type": "phrase",
+      "de": "ein Tor schießen",
+      "sk": "streliť gól",
+      "tags": [
+        "Begegnungen A2+",
+        "Lekcia 1",
+        "Užitočné frázy a spojenia",
+        "Pracovné činnosti",
+        "Časť A",
+        "Povolania a činnosti",
+        "Jadro A2+ L1",
+        "Jadro A2+"
+      ],
+      "level": "A2",
+      "lesson": "Begegnungen A2+ (3. vydanie) – Lekcia 1",
+      "notes": "Zdroj: učebnica, str. 10.",
+      "lessons": [
+        "Begegnungen A2+ (3. vydanie) – Lekcia 1"
+      ],
+      "en": "to score a goal"
+    },
+    {
+      "type": "phrase",
+      "de": "Ideen präsentieren",
+      "sk": "prezentovať nápady",
+      "tags": [
+        "Begegnungen A2+",
+        "Lekcia 1",
+        "Užitočné frázy a spojenia",
+        "Pracovné činnosti",
+        "Časť A",
+        "Povolania a činnosti",
+        "Jadro A2+ L1",
+        "Jadro A2+"
+      ],
+      "level": "A2",
+      "lesson": "Begegnungen A2+ (3. vydanie) – Lekcia 1",
+      "notes": "Zdroj: učebnica, str. 10.",
+      "lessons": [
+        "Begegnungen A2+ (3. vydanie) – Lekcia 1"
+      ],
+      "en": "to present ideas"
+    },
+    {
+      "type": "phrase",
+      "de": "im Stau stehen",
+      "sk": "stáť v dopravnej zápche",
+      "tags": [
+        "Begegnungen A2+",
+        "Lekcia 1",
+        "Užitočné frázy a spojenia",
+        "Denný režim",
+        "Časť A",
+        "Povolania a činnosti",
+        "Jadro A2+ L1",
+        "Jadro A2+"
+      ],
+      "level": "A2",
+      "lesson": "Begegnungen A2+ (3. vydanie) – Lekcia 1",
+      "notes": "Zdroj: učebnica, str. 11.",
+      "lessons": [
+        "Begegnungen A2+ (3. vydanie) – Lekcia 1"
+      ],
+      "en": "to be stuck in traffic"
+    },
+    {
+      "type": "phrase",
+      "de": "einen Kurs besuchen",
+      "sk": "navštevovať kurz",
+      "tags": [
+        "Begegnungen A2+",
+        "Lekcia 1",
+        "Užitočné frázy a spojenia",
+        "Vzdelanie",
+        "Časť A",
+        "Povolania a činnosti",
+        "Jadro A2+ L1",
+        "Jadro A2+"
+      ],
+      "level": "A2",
+      "lesson": "Begegnungen A2+ (3. vydanie) – Lekcia 1",
+      "notes": "Zdroj: učebnica, str. 11.",
+      "lessons": [
+        "Begegnungen A2+ (3. vydanie) – Lekcia 1"
+      ],
+      "en": "to attend a course"
+    },
+    {
+      "type": "phrase",
+      "de": "Musik hören",
+      "sk": "počúvať hudbu",
+      "tags": [
+        "Begegnungen A2+",
+        "Lekcia 1",
+        "Užitočné frázy a spojenia",
+        "Denný režim",
+        "Časť A",
+        "Povolania a činnosti",
+        "Jadro A2+ L1",
+        "Jadro A2+"
+      ],
+      "level": "A2",
+      "lesson": "Begegnungen A2+ (3. vydanie) – Lekcia 1",
+      "notes": "Zdroj: učebnica, str. 11.",
+      "lessons": [
+        "Begegnungen A2+ (3. vydanie) – Lekcia 1"
+      ],
+      "en": "to listen to music"
+    },
+    {
+      "type": "phrase",
+      "de": "im Internet surfen",
+      "sk": "surfovať na internete",
+      "tags": [
+        "Begegnungen A2+",
+        "Lekcia 1",
+        "Užitočné frázy a spojenia",
+        "Denný režim",
+        "Časť A",
+        "Povolania a činnosti",
+        "Jadro A2+ L1",
+        "Jadro A2+"
+      ],
+      "level": "A2",
+      "lesson": "Begegnungen A2+ (3. vydanie) – Lekcia 1",
+      "notes": "Zdroj: učebnica, str. 11.",
+      "lessons": [
+        "Begegnungen A2+ (3. vydanie) – Lekcia 1"
+      ],
+      "en": "to browse the internet"
+    },
+    {
+      "type": "phrase",
+      "de": "eine E-Mail senden",
+      "sk": "poslať e-mail",
+      "tags": [
+        "Begegnungen A2+",
+        "Lekcia 1",
+        "Užitočné frázy a spojenia",
+        "Pracovné činnosti",
+        "Časť A",
+        "Perfekt a minulé deje",
+        "Jadro A2+ L1",
+        "Jadro A2+"
+      ],
+      "level": "A2",
+      "lesson": "Begegnungen A2+ (3. vydanie) – Lekcia 1",
+      "notes": "Zdroj: učebnica, str. 12.",
+      "lessons": [
+        "Begegnungen A2+ (3. vydanie) – Lekcia 1"
+      ],
+      "en": "to send an email"
+    },
+    {
+      "type": "phrase",
+      "de": "Urlaub machen",
+      "sk": "ísť na dovolenku; dovolenkovať",
+      "tags": [
+        "Begegnungen A2+",
+        "Lekcia 1",
+        "Užitočné frázy a spojenia",
+        "Cestovanie",
+        "Časť A",
+        "Perfekt a minulé deje",
+        "Jadro A2+ L1",
+        "Jadro A2+"
+      ],
+      "level": "A2",
+      "lesson": "Begegnungen A2+ (3. vydanie) – Lekcia 1",
+      "notes": "Zdroj: učebnica, str. 12.",
+      "lessons": [
+        "Begegnungen A2+ (3. vydanie) – Lekcia 1"
+      ],
+      "en": "to go on holiday; to take a vacation"
+    },
+    {
+      "type": "phrase",
+      "de": "Hausaufgaben machen",
+      "sk": "robiť domáce úlohy",
+      "tags": [
+        "Begegnungen A2+",
+        "Lekcia 1",
+        "Užitočné frázy a spojenia",
+        "Škola",
+        "Časť A",
+        "Škola a vzdelávanie",
+        "Jadro A2+ L1",
+        "Jadro A2+"
+      ],
+      "level": "A2",
+      "lesson": "Begegnungen A2+ (3. vydanie) – Lekcia 1",
+      "notes": "Zdroj: učebnica, str. 13.",
+      "lessons": [
+        "Begegnungen A2+ (3. vydanie) – Lekcia 1"
+      ],
+      "en": "to do homework"
+    },
+    {
+      "type": "phrase",
+      "de": "das Abitur machen",
+      "sk": "urobiť maturitu v Nemecku",
+      "tags": [
+        "Begegnungen A2+",
+        "Lekcia 1",
+        "Užitočné frázy a spojenia",
+        "Škola",
+        "Časť A",
+        "Škola a vzdelávanie",
+        "Jadro A2+ L1",
+        "Jadro A2+"
+      ],
+      "level": "A2",
+      "lesson": "Begegnungen A2+ (3. vydanie) – Lekcia 1",
+      "notes": "Zdroj: učebnica, str. 15.",
+      "lessons": [
+        "Begegnungen A2+ (3. vydanie) – Lekcia 1"
+      ],
+      "en": "to take the German school-leaving exam"
+    },
+    {
+      "type": "phrase",
+      "de": "einen Beruf erlernen",
+      "sk": "vyučiť sa povolaniu",
+      "tags": [
+        "Begegnungen A2+",
+        "Lekcia 1",
+        "Užitočné frázy a spojenia",
+        "Vzdelanie",
+        "Časť A",
+        "Škola a vzdelávanie",
+        "Jadro A2+ L1",
+        "Jadro A2+"
+      ],
+      "level": "A2",
+      "lesson": "Begegnungen A2+ (3. vydanie) – Lekcia 1",
+      "notes": "Zdroj: učebnica, str. 15.",
+      "lessons": [
+        "Begegnungen A2+ (3. vydanie) – Lekcia 1"
+      ],
+      "en": "to train for a profession"
+    },
+    {
+      "type": "phrase",
+      "de": "ein Praktikum machen",
+      "sk": "absolvovať stáž",
+      "tags": [
+        "Begegnungen A2+",
+        "Lekcia 1",
+        "Užitočné frázy a spojenia",
+        "Vzdelanie",
+        "Časť A",
+        "Životopis a skúsenosti",
+        "Jadro A2+ L1",
+        "Jadro A2+"
+      ],
+      "level": "A2",
+      "lesson": "Begegnungen A2+ (3. vydanie) – Lekcia 1",
+      "notes": "Zdroj: učebnica, str. 16.",
+      "lessons": [
+        "Begegnungen A2+ (3. vydanie) – Lekcia 1"
+      ],
+      "en": "to do an internship"
+    },
+    {
+      "type": "phrase",
+      "de": "von 2011 bis 2013",
+      "sk": "od roku 2011 do roku 2013",
+      "tags": [
+        "Begegnungen A2+",
+        "Lekcia 1",
+        "Užitočné frázy a spojenia",
+        "Časové údaje",
+        "Časť A",
+        "Životopis a skúsenosti",
+        "Jadro A2+ L1",
+        "Jadro A2+"
+      ],
+      "level": "A2",
+      "lesson": "Begegnungen A2+ (3. vydanie) – Lekcia 1",
+      "notes": "Zdroj: učebnica, str. 17.",
+      "lessons": [
+        "Begegnungen A2+ (3. vydanie) – Lekcia 1"
+      ],
+      "en": "from 2011 to 2013"
+    },
+    {
+      "type": "phrase",
+      "de": "seit 2016",
+      "sk": "od roku 2016 (a stále)",
+      "tags": [
+        "Begegnungen A2+",
+        "Lekcia 1",
+        "Užitočné frázy a spojenia",
+        "Časové údaje",
+        "Časť A",
+        "Životopis a skúsenosti",
+        "Jadro A2+ L1",
+        "Jadro A2+"
+      ],
+      "notes": "seit pri trvajúcom stave s prítomným časom. Zdroj: učebnica, str. 17.",
+      "level": "A2",
+      "lesson": "Begegnungen A2+ (3. vydanie) – Lekcia 1",
+      "lessons": [
+        "Begegnungen A2+ (3. vydanie) – Lekcia 1"
+      ],
+      "en": "since 2016"
+    },
+    {
+      "type": "phrase",
+      "de": "Das Zimmer des Chefs",
+      "sk": "šéfova miestnosť; izba šéfa",
+      "tags": [
+        "Begegnungen A2+",
+        "Lekcia 1",
+        "Užitočné frázy a spojenia",
+        "Genitív",
+        "Časť A",
+        "Denný režim a genitív",
+        "Jadro A2+ L1",
+        "Jadro A2+"
+      ],
+      "notes": "der Chef → des Chefs Zdroj: učebnica, str. 21.",
+      "level": "A2",
+      "lesson": "Begegnungen A2+ (3. vydanie) – Lekcia 1",
+      "lessons": [
+        "Begegnungen A2+ (3. vydanie) – Lekcia 1"
+      ],
+      "en": "the boss's room"
+    },
+    {
+      "type": "phrase",
+      "de": "Ich wasche mich.",
+      "sk": "Umývam sa.",
+      "tags": [
+        "Begegnungen A2+",
+        "Lekcia 1",
+        "Užitočné frázy a spojenia",
+        "Zvratné slovesá",
+        "Časť C – gramatika",
+        "Jadro A2+ L1",
+        "Jadro A2+"
+      ],
+      "level": "A2",
+      "lesson": "Begegnungen A2+ (3. vydanie) – Lekcia 1",
+      "notes": "Zdroj: učebnica, str. 29.",
+      "lessons": [
+        "Begegnungen A2+ (3. vydanie) – Lekcia 1"
+      ],
+      "en": "I wash myself."
+    },
+    {
+      "type": "phrase",
+      "de": "Ich ziehe mich um.",
+      "sk": "Prezliekam sa.",
+      "tags": [
+        "Begegnungen A2+",
+        "Lekcia 1",
+        "Užitočné frázy a spojenia",
+        "Zvratné slovesá",
+        "Časť C – gramatika",
+        "Jadro A2+ L1",
+        "Jadro A2+"
+      ],
+      "level": "A2",
+      "lesson": "Begegnungen A2+ (3. vydanie) – Lekcia 1",
+      "notes": "Zdroj: učebnica, str. 29.",
+      "lessons": [
+        "Begegnungen A2+ (3. vydanie) – Lekcia 1"
+      ],
+      "en": "I change my clothes."
+    },
+    {
+      "type": "phrase",
+      "de": "Er beeilt sich.",
+      "sk": "Ponáhľa sa.",
+      "tags": [
+        "Begegnungen A2+",
+        "Lekcia 1",
+        "Užitočné frázy a spojenia",
+        "Zvratné slovesá",
+        "Časť C – gramatika",
+        "Jadro A2+ L1",
+        "Jadro A2+"
+      ],
+      "level": "A2",
+      "lesson": "Begegnungen A2+ (3. vydanie) – Lekcia 1",
+      "notes": "Zdroj: učebnica, str. 29.",
+      "lessons": [
+        "Begegnungen A2+ (3. vydanie) – Lekcia 1"
+      ],
+      "en": "He is hurrying."
+    },
+    {
+      "type": "phrase",
+      "de": "Der Name des Kindes",
+      "sk": "meno dieťaťa",
+      "tags": [
+        "Begegnungen A2+",
+        "Lekcia 1",
+        "Užitočné frázy a spojenia",
+        "Genitív",
+        "Časť C – gramatika",
+        "Rod a genitív",
+        "Jadro A2+ L1",
+        "Jadro A2+"
+      ],
+      "notes": "das Kind → des Kindes Zdroj: učebnica, str. 31.",
+      "level": "A2",
+      "lesson": "Begegnungen A2+ (3. vydanie) – Lekcia 1",
+      "lessons": [
+        "Begegnungen A2+ (3. vydanie) – Lekcia 1"
+      ],
+      "en": "the child's name"
+    },
+    {
+      "type": "phrase",
+      "de": "Die Farbe der Wand",
+      "sk": "farba steny",
+      "tags": [
+        "Begegnungen A2+",
+        "Lekcia 1",
+        "Užitočné frázy a spojenia",
+        "Genitív",
+        "Časť C – gramatika",
+        "Rod a genitív",
+        "Jadro A2+ L1",
+        "Jadro A2+"
+      ],
+      "notes": "die Wand → der Wand Zdroj: učebnica, str. 31.",
+      "level": "A2",
+      "lesson": "Begegnungen A2+ (3. vydanie) – Lekcia 1",
+      "lessons": [
+        "Begegnungen A2+ (3. vydanie) – Lekcia 1"
+      ],
+      "en": "the colour of the wall"
+    },
+    {
+      "type": "other",
+      "de": "ledig",
+      "sk": "slobodný; slobodná (rodinný stav)",
+      "tags": [
+        "Begegnungen A2+",
+        "Lekcia 1",
+        "Prídavné mená, príslovky a gramatické výrazy",
+        "Rodinný stav",
+        "Časť A",
+        "Osobné údaje a predstavovanie",
+        "Jadro A2+ L1",
+        "Jadro A2+"
+      ],
+      "level": "A2",
+      "lesson": "Begegnungen A2+ (3. vydanie) – Lekcia 1",
+      "notes": "Zdroj: učebnica, str. 8.",
+      "lessons": [
+        "Begegnungen A2+ (3. vydanie) – Lekcia 1"
+      ],
+      "en": "single; unmarried"
+    },
+    {
+      "type": "other",
+      "de": "teuer",
+      "sk": "drahý",
+      "tags": [
+        "Begegnungen A2+",
+        "Lekcia 1",
+        "Prídavné mená, príslovky a gramatické výrazy",
+        "Prídavné mená",
+        "Časť A",
+        "Osobné údaje a predstavovanie",
+        "Lekcia 3",
+        "Obchody a nakupovanie",
+        "Jadro A2+ L1",
+        "Jadro A2+"
+      ],
+      "level": "A2",
+      "lesson": "Begegnungen A2+ (3. vydanie) – Lekcia 1",
+      "notes": "Zdroj: učebnica, str. 8.",
+      "lessons": [
+        "Begegnungen A2+ (3. vydanie) – Lekcia 1",
+        "Begegnungen A2+ (3. vydanie) – Lekcia 3"
+      ],
+      "en": "expensive"
+    },
+    {
+      "type": "other",
+      "de": "klein",
+      "sk": "malý",
+      "tags": [
+        "Begegnungen A2+",
+        "Lekcia 1",
+        "Prídavné mená, príslovky a gramatické výrazy",
+        "Prídavné mená",
+        "Časť A",
+        "Osobné údaje a predstavovanie",
+        "Lekcia 3",
+        "Obchody a nakupovanie",
+        "Lekcia 6",
+        "Vzhľad a povaha",
+        "Jadro A2+ L1",
+        "Jadro A2+ L6",
+        "Jadro A2+"
+      ],
+      "level": "A2",
+      "lesson": "Begegnungen A2+ (3. vydanie) – Lekcia 1",
+      "notes": "Zdroj: učebnica, str. 8.",
+      "lessons": [
+        "Begegnungen A2+ (3. vydanie) – Lekcia 1",
+        "Begegnungen A2+ (3. vydanie) – Lekcia 3",
+        "Begegnungen A2+ (3. vydanie) – Lekcia 6"
+      ],
+      "en": "small"
+    },
+    {
+      "type": "other",
+      "de": "viel",
+      "sk": "veľa",
+      "tags": [
+        "Begegnungen A2+",
+        "Lekcia 1",
+        "Prídavné mená, príslovky a gramatické výrazy",
+        "Množstvo",
+        "Časť A",
+        "Osobné údaje a predstavovanie",
+        "Jadro A2+ L1",
+        "Jadro A2+"
+      ],
+      "level": "A2",
+      "lesson": "Begegnungen A2+ (3. vydanie) – Lekcia 1",
+      "notes": "Zdroj: učebnica, str. 8.",
+      "lessons": [
+        "Begegnungen A2+ (3. vydanie) – Lekcia 1"
+      ],
+      "en": "much; a lot"
+    },
+    {
+      "type": "other",
+      "de": "noch",
+      "sk": "ešte",
+      "tags": [
+        "Begegnungen A2+",
+        "Lekcia 1",
+        "Prídavné mená, príslovky a gramatické výrazy",
+        "Príslovky",
+        "Časť A",
+        "Osobné údaje a predstavovanie",
+        "Lekcia 3",
+        "Obchody a nakupovanie",
+        "Doplnkové k téme",
+        "Jadro A2+ L1",
+        "Jadro A2+"
+      ],
+      "level": "A2",
+      "lesson": "Begegnungen A2+ (3. vydanie) – Lekcia 1",
+      "notes": "Zdroj: učebnica, str. 8.",
+      "lessons": [
+        "Begegnungen A2+ (3. vydanie) – Lekcia 1",
+        "Begegnungen A2+ (3. vydanie) – Lekcia 3"
+      ],
+      "en": "still; yet"
+    },
+    {
+      "type": "other",
+      "de": "früher",
+      "sk": "kedysi; skôr",
+      "tags": [
+        "Begegnungen A2+",
+        "Lekcia 1",
+        "Prídavné mená, príslovky a gramatické výrazy",
+        "Časové príslovky",
+        "Časť A",
+        "Osobné údaje a predstavovanie",
+        "Lekcia 2",
+        "Hudba",
+        "Jadro A2+ L1",
+        "Jadro A2+ L2",
+        "Jadro A2+"
+      ],
+      "level": "A2",
+      "lesson": "Begegnungen A2+ (3. vydanie) – Lekcia 1",
+      "notes": "Zdroj: učebnica, str. 9.",
+      "lessons": [
+        "Begegnungen A2+ (3. vydanie) – Lekcia 1",
+        "Begegnungen A2+ (3. vydanie) – Lekcia 2"
+      ],
+      "en": "formerly; earlier"
+    },
+    {
+      "type": "other",
+      "de": "oft",
+      "sk": "často",
+      "tags": [
+        "Begegnungen A2+",
+        "Lekcia 1",
+        "Prídavné mená, príslovky a gramatické výrazy",
+        "Časové príslovky",
+        "Časť A",
+        "Škola a vzdelávanie",
+        "Lekcia 2",
+        "Voľný čas",
+        "Doplnkové k téme",
+        "Lekcia 3",
+        "Obchody a nakupovanie",
+        "Jadro A2+ L1",
+        "Jadro A2+ L2",
+        "Jadro A2+ L3",
+        "Jadro A2+"
+      ],
+      "level": "A2",
+      "lesson": "Begegnungen A2+ (3. vydanie) – Lekcia 1",
+      "notes": "Zdroj: učebnica, str. 13.",
+      "lessons": [
+        "Begegnungen A2+ (3. vydanie) – Lekcia 1",
+        "Begegnungen A2+ (3. vydanie) – Lekcia 2",
+        "Begegnungen A2+ (3. vydanie) – Lekcia 3"
+      ],
+      "en": "often"
+    },
+    {
+      "type": "other",
+      "de": "gut",
+      "sk": "dobrý; dobre",
+      "tags": [
+        "Begegnungen A2+",
+        "Lekcia 1",
+        "Prídavné mená, príslovky a gramatické výrazy",
+        "Prídavné mená",
+        "Časť A",
+        "Škola a vzdelávanie",
+        "Lekcia 2",
+        "Časť B",
+        "Krimi a polícia (voliteľné)",
+        "Doplnkové k téme",
+        "Jadro A2+ L1",
+        "Jadro A2+ L2",
+        "Jadro A2+"
+      ],
+      "level": "A2",
+      "lesson": "Begegnungen A2+ (3. vydanie) – Lekcia 1",
+      "notes": "Zdroj: učebnica, str. 13.",
+      "lessons": [
+        "Begegnungen A2+ (3. vydanie) – Lekcia 1",
+        "Begegnungen A2+ (3. vydanie) – Lekcia 2"
+      ],
+      "en": "good; well"
+    },
+    {
+      "type": "other",
+      "de": "früh",
+      "sk": "skoro; včas",
+      "tags": [
+        "Begegnungen A2+",
+        "Lekcia 1",
+        "Prídavné mená, príslovky a gramatické výrazy",
+        "Časové príslovky",
+        "Časť A",
+        "Škola a vzdelávanie",
+        "Jadro A2+ L1",
+        "Jadro A2+"
+      ],
+      "level": "A2",
+      "lesson": "Begegnungen A2+ (3. vydanie) – Lekcia 1",
+      "notes": "Zdroj: učebnica, str. 14.",
+      "lessons": [
+        "Begegnungen A2+ (3. vydanie) – Lekcia 1"
+      ],
+      "en": "early"
+    },
+    {
+      "type": "other",
+      "de": "spät",
+      "sk": "neskoro",
+      "tags": [
+        "Begegnungen A2+",
+        "Lekcia 1",
+        "Prídavné mená, príslovky a gramatické výrazy",
+        "Časové príslovky",
+        "Časť A",
+        "Škola a vzdelávanie",
+        "Jadro A2+ L1",
+        "Jadro A2+"
+      ],
+      "level": "A2",
+      "lesson": "Begegnungen A2+ (3. vydanie) – Lekcia 1",
+      "notes": "Zdroj: učebnica, str. 14.",
+      "lessons": [
+        "Begegnungen A2+ (3. vydanie) – Lekcia 1"
+      ],
+      "en": "late"
+    },
+    {
+      "type": "other",
+      "de": "danach",
+      "sk": "potom; následne",
+      "tags": [
+        "Begegnungen A2+",
+        "Lekcia 1",
+        "Prídavné mená, príslovky a gramatické výrazy",
+        "Časové príslovky",
+        "Časť A",
+        "Osobné údaje a predstavovanie",
+        "Jadro A2+ L1",
+        "Jadro A2+"
+      ],
+      "level": "A2",
+      "lesson": "Begegnungen A2+ (3. vydanie) – Lekcia 1",
+      "notes": "Zdroj: učebnica, str. 8.",
+      "lessons": [
+        "Begegnungen A2+ (3. vydanie) – Lekcia 1"
+      ],
+      "en": "then; afterwards"
+    },
+    {
+      "type": "other",
+      "de": "bis",
+      "sk": "do (časová hranica)",
+      "tags": [
+        "Begegnungen A2+",
+        "Lekcia 1",
+        "Prídavné mená, príslovky a gramatické výrazy",
+        "Predložky",
+        "Časť A",
+        "Životopis a skúsenosti",
+        "Jadro A2+ L1",
+        "Jadro A2+"
+      ],
+      "level": "A2",
+      "lesson": "Begegnungen A2+ (3. vydanie) – Lekcia 1",
+      "notes": "Zdroj: učebnica, str. 17.",
+      "lessons": [
+        "Begegnungen A2+ (3. vydanie) – Lekcia 1"
+      ],
+      "en": "until"
+    },
+    {
+      "type": "other",
+      "de": "seit",
+      "sk": "od (minulosti až doteraz); s datívom",
+      "tags": [
+        "Begegnungen A2+",
+        "Lekcia 1",
+        "Prídavné mená, príslovky a gramatické výrazy",
+        "Predložky",
+        "Časť A",
+        "Životopis a skúsenosti",
+        "Jadro A2+ L1",
+        "Jadro A2+"
+      ],
+      "level": "A2",
+      "lesson": "Begegnungen A2+ (3. vydanie) – Lekcia 1",
+      "notes": "Zdroj: učebnica, str. 17.",
+      "lessons": [
+        "Begegnungen A2+ (3. vydanie) – Lekcia 1"
+      ],
+      "en": "since (from a time in the past)"
+    },
+    {
+      "type": "other",
+      "de": "gegen",
+      "sk": "okolo; približne (čas)",
+      "tags": [
+        "Begegnungen A2+",
+        "Lekcia 1",
+        "Prídavné mená, príslovky a gramatické výrazy",
+        "Predložky",
+        "Časť A",
+        "Denný režim a genitív",
+        "Jadro A2+ L1",
+        "Jadro A2+"
+      ],
+      "level": "A2",
+      "lesson": "Begegnungen A2+ (3. vydanie) – Lekcia 1",
+      "notes": "Zdroj: učebnica, str. 20.",
+      "lessons": [
+        "Begegnungen A2+ (3. vydanie) – Lekcia 1"
+      ],
+      "en": "around; approximately (time)"
+    },
+    {
+      "type": "other",
+      "de": "abends",
+      "sk": "večer; po večeroch",
+      "tags": [
+        "Begegnungen A2+",
+        "Lekcia 1",
+        "Prídavné mená, príslovky a gramatické výrazy",
+        "Časové príslovky",
+        "Časť A",
+        "Denný režim a genitív",
+        "Jadro A2+ L1",
+        "Jadro A2+"
+      ],
+      "level": "A2",
+      "lesson": "Begegnungen A2+ (3. vydanie) – Lekcia 1",
+      "notes": "Zdroj: učebnica, str. 20.",
+      "lessons": [
+        "Begegnungen A2+ (3. vydanie) – Lekcia 1"
+      ],
+      "en": "in the evenings"
+    },
+    {
+      "type": "other",
+      "de": "kurz",
+      "sk": "krátky; krátko",
+      "tags": [
+        "Begegnungen A2+",
+        "Lekcia 1",
+        "Prídavné mená, príslovky a gramatické výrazy",
+        "Prídavné mená",
+        "Časť A",
+        "Denný režim a genitív",
+        "Jadro A2+ L1",
+        "Jadro A2+"
+      ],
+      "level": "A2",
+      "lesson": "Begegnungen A2+ (3. vydanie) – Lekcia 1",
+      "notes": "Zdroj: učebnica, str. 20.",
+      "lessons": [
+        "Begegnungen A2+ (3. vydanie) – Lekcia 1"
+      ],
+      "en": "short; briefly"
+    },
+    {
+      "type": "other",
+      "de": "neben",
+      "sk": "vedľa",
+      "tags": [
+        "Begegnungen A2+",
+        "Lekcia 1",
+        "Prídavné mená, príslovky a gramatické výrazy",
+        "Predložky",
+        "Časť A",
+        "Denný režim a genitív",
+        "Jadro A2+ L1",
+        "Jadro A2+"
+      ],
+      "level": "A2",
+      "lesson": "Begegnungen A2+ (3. vydanie) – Lekcia 1",
+      "notes": "Zdroj: učebnica, str. 21.",
+      "lessons": [
+        "Begegnungen A2+ (3. vydanie) – Lekcia 1"
+      ],
+      "en": "next to"
+    },
+    {
+      "type": "other",
+      "de": "mehr",
+      "sk": "viac",
+      "tags": [
+        "Begegnungen A2+",
+        "Lekcia 1",
+        "Prídavné mená, príslovky a gramatické výrazy",
+        "Množstvo",
+        "Časť B – voliteľné",
+        "Práca a pracovný trh",
+        "Lekcia 2",
+        "Časť A",
+        "Voľný čas",
+        "Doplnkové k téme",
+        "Lekcia 3",
+        "Konzum a peniaze",
+        "Jadro A2+ L1",
+        "Jadro A2+ L2",
+        "Jadro A2+ L3",
+        "Jadro A2+"
+      ],
+      "level": "A2",
+      "lesson": "Begegnungen A2+ (3. vydanie) – Lekcia 1",
+      "notes": "Zdroj: učebnica, str. 22.",
+      "lessons": [
+        "Begegnungen A2+ (3. vydanie) – Lekcia 1",
+        "Begegnungen A2+ (3. vydanie) – Lekcia 2",
+        "Begegnungen A2+ (3. vydanie) – Lekcia 3"
+      ],
+      "en": "more"
+    },
+    {
+      "type": "other",
+      "de": "fast",
+      "sk": "takmer",
+      "tags": [
+        "Begegnungen A2+",
+        "Lekcia 1",
+        "Prídavné mená, príslovky a gramatické výrazy",
+        "Príslovky",
+        "Časť C – gramatika",
+        "Časovanie a Perfekt",
+        "Jadro A2+ L1",
+        "Jadro A2+"
+      ],
+      "level": "A2",
+      "lesson": "Begegnungen A2+ (3. vydanie) – Lekcia 1",
+      "notes": "Zdroj: učebnica, str. 28.",
+      "lessons": [
+        "Begegnungen A2+ (3. vydanie) – Lekcia 1"
+      ],
+      "en": "almost"
+    },
+    {
+      "type": "verb",
+      "de": "denken",
+      "sk": "myslieť",
+      "preterite": "dachte",
+      "perfect": "hat gedacht",
+      "auxiliary": "haben",
+      "exampleDe": "Ich denke an meine Familie.",
+      "exampleSk": "Myslím na svoju rodinu.",
+      "notes": "denken an + Akkusativ Zdroj: učebnica, str. 11.",
+      "tags": [
+        "Begegnungen A2+",
+        "Lekcia 1",
+        "Slovesá – doplnené pri kontrole",
+        "Časť A",
+        "Povolania a činnosti",
+        "Lekcia 6",
+        "Opis a odporúčania",
+        "Lekcia 8",
+        "Vyjadrovanie názoru",
+        "Jadro A2+ L1",
+        "Jadro A2+ L6",
+        "Jadro A2+ L8",
+        "Jadro A2+"
+      ],
+      "level": "A2",
+      "lesson": "Begegnungen A2+ (3. vydanie) – Lekcia 1",
+      "lessons": [
+        "Begegnungen A2+ (3. vydanie) – Lekcia 1",
+        "Begegnungen A2+ (3. vydanie) – Lekcia 6",
+        "Begegnungen A2+ (3. vydanie) – Lekcia 8"
+      ],
+      "en": "to think"
+    },
+    {
+      "type": "verb",
+      "de": "reden",
+      "sk": "rozprávať; hovoriť",
+      "preterite": "redete",
+      "perfect": "hat geredet",
+      "auxiliary": "haben",
+      "exampleDe": "Sie redet mit ihrem Kollegen.",
+      "exampleSk": "Rozpráva sa s kolegom.",
+      "notes": "mit + Dativ Zdroj: učebnica, str. 32.",
+      "tags": [
+        "Begegnungen A2+",
+        "Lekcia 1",
+        "Slovesá – doplnené pri kontrole",
+        "Časť D – opakovanie",
+        "Záverečné opakovanie",
+        "Lekcia 2",
+        "Časť A",
+        "Voľný čas",
+        "Lekcia 4",
+        "Zamestnanie a pracovný deň",
+        "Jadro A2+ L1",
+        "Jadro A2+ L2",
+        "Jadro A2+ L4",
+        "Jadro A2+"
+      ],
+      "level": "A2",
+      "lesson": "Begegnungen A2+ (3. vydanie) – Lekcia 1",
+      "lessons": [
+        "Begegnungen A2+ (3. vydanie) – Lekcia 1",
+        "Begegnungen A2+ (3. vydanie) – Lekcia 2",
+        "Begegnungen A2+ (3. vydanie) – Lekcia 4"
+      ],
+      "en": "to talk"
+    },
+    {
+      "type": "verb",
+      "de": "gelten",
+      "sk": "platiť; byť platný",
+      "preterite": "galt",
+      "perfect": "hat gegolten",
+      "auxiliary": "haben",
+      "exampleDe": "Diese Regel gilt hier.",
+      "exampleSk": "Toto pravidlo tu platí.",
+      "tags": [
+        "Begegnungen A2+",
+        "Lekcia 1",
+        "Slovesá – doplnené pri kontrole",
+        "Časť A",
+        "Škola a vzdelávanie",
+        "Jadro A2+ L1",
+        "Jadro A2+"
+      ],
+      "level": "A2",
+      "lesson": "Begegnungen A2+ (3. vydanie) – Lekcia 1",
+      "notes": "Zdroj: učebnica, str. 15.",
+      "lessons": [
+        "Begegnungen A2+ (3. vydanie) – Lekcia 1"
+      ],
+      "en": "to apply; to be valid"
+    },
+    {
+      "type": "verb",
+      "de": "nehmen",
+      "sk": "vziať; brať",
+      "preterite": "nahm",
+      "perfect": "hat genommen",
+      "auxiliary": "haben",
+      "exampleDe": "Er nimmt ein Taxi.",
+      "exampleSk": "Ide taxíkom (využije taxík).",
+      "tags": [
+        "Begegnungen A2+",
+        "Lekcia 1",
+        "Slovesá – doplnené pri kontrole",
+        "Časť C – gramatika",
+        "Časovanie a Perfekt",
+        "Lekcia 3",
+        "Časť A",
+        "Obchody a nakupovanie",
+        "Jadro A2+ L1",
+        "Jadro A2+"
+      ],
+      "level": "A1",
+      "lesson": "Begegnungen A2+ (3. vydanie) – Lekcia 1",
+      "notes": "Zdroj: učebnica, str. 26.",
+      "lessons": [
+        "Begegnungen A2+ (3. vydanie) – Lekcia 1",
+        "Begegnungen A2+ (3. vydanie) – Lekcia 3"
+      ],
+      "en": "to take"
+    },
+    {
+      "type": "other",
+      "de": "Berlin",
+      "sk": "Berlín",
+      "tags": [
+        "Begegnungen A2+",
+        "Lekcia 1",
+        "Podstatné mená – doplnené pri kontrole",
+        "Časť A",
+        "Osobné údaje a predstavovanie",
+        "Jadro A2+ L1",
+        "Jadro A2+"
+      ],
+      "notes": "Názvy miest spravidla bez člena. Zdroj: učebnica, str. 8.",
+      "level": "A2",
+      "lesson": "Begegnungen A2+ (3. vydanie) – Lekcia 1",
+      "lessons": [
+        "Begegnungen A2+ (3. vydanie) – Lekcia 1"
+      ],
+      "en": "Berlin"
+    },
+    {
+      "type": "noun",
+      "de": "Uhr",
+      "article": "die",
+      "plural": "die Uhren",
+      "sk": "hodiny; hodinky",
+      "tags": [
+        "Begegnungen A2+",
+        "Lekcia 1",
+        "Podstatné mená – doplnené pri kontrole",
+        "Časť A",
+        "Škola a vzdelávanie",
+        "Lekcia 3",
+        "Tovary a darčeky",
+        "Doplnkové k téme",
+        "Jadro A2+ L1",
+        "Jadro A2+ L3",
+        "Jadro A2+"
+      ],
+      "notes": "V údajoch o čase: um acht Uhr. Zdroj: učebnica, str. 13.",
+      "level": "A2",
+      "lesson": "Begegnungen A2+ (3. vydanie) – Lekcia 1",
+      "lessons": [
+        "Begegnungen A2+ (3. vydanie) – Lekcia 1",
+        "Begegnungen A2+ (3. vydanie) – Lekcia 3"
+      ],
+      "en": "o'clock; clock"
+    },
+    {
+      "type": "noun",
+      "de": "Chef",
+      "article": "der",
+      "plural": "die Chefs",
+      "sk": "šéf",
+      "tags": [
+        "Begegnungen A2+",
+        "Lekcia 1",
+        "Podstatné mená – doplnené pri kontrole",
+        "Časť A",
+        "Zvratné slovesá",
+        "Lekcia 4",
+        "Zamestnanie a pracovný deň",
+        "Jadro A2+ L1",
+        "Jadro A2+ L4",
+        "Jadro A2+"
+      ],
+      "level": "A2",
+      "lesson": "Begegnungen A2+ (3. vydanie) – Lekcia 1",
+      "notes": "Zdroj: učebnica, str. 19.",
+      "lessons": [
+        "Begegnungen A2+ (3. vydanie) – Lekcia 1",
+        "Begegnungen A2+ (3. vydanie) – Lekcia 4"
+      ],
+      "en": "boss; manager"
+    },
+    {
+      "type": "noun",
+      "de": "Abend",
+      "article": "der",
+      "plural": "die Abende",
+      "sk": "večer",
+      "tags": [
+        "Begegnungen A2+",
+        "Lekcia 1",
+        "Podstatné mená – doplnené pri kontrole",
+        "Časť A",
+        "Denný režim a genitív",
+        "Lekcia 4",
+        "Časť C",
+        "Časové údaje",
+        "Jadro A2+ L1",
+        "Jadro A2+ L4",
+        "Jadro A2+"
+      ],
+      "level": "A2",
+      "lesson": "Begegnungen A2+ (3. vydanie) – Lekcia 1",
+      "notes": "Zdroj: učebnica, str. 20.",
+      "lessons": [
+        "Begegnungen A2+ (3. vydanie) – Lekcia 1",
+        "Begegnungen A2+ (3. vydanie) – Lekcia 4"
+      ],
+      "en": "evening"
+    },
+    {
+      "type": "noun",
+      "de": "Frage",
+      "article": "die",
+      "plural": "die Fragen",
+      "sk": "otázka",
+      "tags": [
+        "Begegnungen A2+",
+        "Lekcia 1",
+        "Podstatné mená – doplnené pri kontrole",
+        "Časť C – gramatika",
+        "Časovanie a Perfekt",
+        "Lekcia 2",
+        "Časť A",
+        "Kultúra, fotografia a kino",
+        "Lekcia 3",
+        "Časť C",
+        "Gramatika a cvičenia",
+        "Jadro A2+ L1",
+        "Jadro A2+ L2",
+        "Jadro A2+ L3",
+        "Jadro A2+"
+      ],
+      "level": "A2",
+      "lesson": "Begegnungen A2+ (3. vydanie) – Lekcia 1",
+      "notes": "Zdroj: učebnica, str. 26.",
+      "lessons": [
+        "Begegnungen A2+ (3. vydanie) – Lekcia 1",
+        "Begegnungen A2+ (3. vydanie) – Lekcia 2",
+        "Begegnungen A2+ (3. vydanie) – Lekcia 3"
+      ],
+      "en": "question"
+    },
+    {
+      "type": "noun",
+      "de": "Wort",
+      "article": "das",
+      "plural": "die Wörter",
+      "sk": "slovo",
+      "tags": [
+        "Begegnungen A2+",
+        "Lekcia 1",
+        "Podstatné mená – doplnené pri kontrole",
+        "Časť A",
+        "Denný režim a genitív",
+        "Jadro A2+ L1",
+        "Jadro A2+"
+      ],
+      "notes": "Alternatívny plurál „die Worte“ znamená skôr súvislé vyjadrenia. Wörter = jednotlivé slová; Worte = súvislá výpoveď. Zdroj: učebnica, str. 20.",
+      "level": "A2",
+      "lesson": "Begegnungen A2+ (3. vydanie) – Lekcia 1",
+      "lessons": [
+        "Begegnungen A2+ (3. vydanie) – Lekcia 1"
+      ],
+      "en": "word"
+    },
+    {
+      "type": "noun",
+      "de": "Text",
+      "article": "der",
+      "plural": "die Texte",
+      "sk": "text",
+      "tags": [
+        "Begegnungen A2+",
+        "Lekcia 1",
+        "Podstatné mená – doplnené pri kontrole",
+        "Časť A",
+        "Osobné údaje a predstavovanie",
+        "Jadro A2+ L1",
+        "Jadro A2+"
+      ],
+      "level": "A2",
+      "lesson": "Begegnungen A2+ (3. vydanie) – Lekcia 1",
+      "notes": "Zdroj: učebnica, str. 9.",
+      "lessons": [
+        "Begegnungen A2+ (3. vydanie) – Lekcia 1"
+      ],
+      "en": "text"
+    },
+    {
+      "type": "noun",
+      "de": "Reise",
+      "article": "die",
+      "plural": "die Reisen",
+      "sk": "cesta; cestovanie",
+      "tags": [
+        "Begegnungen A2+",
+        "Lekcia 1",
+        "Podstatné mená – doplnené pri kontrole",
+        "Časť C – gramatika",
+        "Rod a genitív",
+        "Lekcia 2",
+        "Časť A",
+        "Voľný čas",
+        "Lekcia 5",
+        "Dovolenka a ubytovanie",
+        "Jadro A2+ L1",
+        "Jadro A2+ L2",
+        "Jadro A2+ L5",
+        "Jadro A2+"
+      ],
+      "level": "A2",
+      "lesson": "Begegnungen A2+ (3. vydanie) – Lekcia 1",
+      "notes": "Zdroj: učebnica, str. 30.",
+      "lessons": [
+        "Begegnungen A2+ (3. vydanie) – Lekcia 1",
+        "Begegnungen A2+ (3. vydanie) – Lekcia 2",
+        "Begegnungen A2+ (3. vydanie) – Lekcia 5"
+      ],
+      "en": "journey; travel"
+    },
+    {
+      "type": "noun",
+      "de": "Dativ",
+      "article": "der",
+      "plural": "die Dative",
+      "sk": "datív; tretí pád",
+      "tags": [
+        "Begegnungen A2+",
+        "Lekcia 1",
+        "Podstatné mená – doplnené pri kontrole",
+        "Časť C – gramatika",
+        "Rod a genitív",
+        "Lekcia 3",
+        "Časť C",
+        "Gramatika a cvičenia",
+        "Jadro A2+ L1",
+        "Jadro A2+ L3",
+        "Jadro A2+"
+      ],
+      "level": "A2",
+      "lesson": "Begegnungen A2+ (3. vydanie) – Lekcia 1",
+      "notes": "tretí pád; komu alebo čomu?. Zdroj: učebnica, str. 31.",
+      "lessons": [
+        "Begegnungen A2+ (3. vydanie) – Lekcia 1",
+        "Begegnungen A2+ (3. vydanie) – Lekcia 3"
+      ],
+      "en": "dative case"
+    },
+    {
+      "type": "noun",
+      "de": "Genus",
+      "article": "das",
+      "plural": "die Genera",
+      "sk": "gramatický rod",
+      "tags": [
+        "Begegnungen A2+",
+        "Lekcia 1",
+        "Podstatné mená – doplnené pri kontrole",
+        "Časť C – gramatika",
+        "Rod a genitív",
+        "Jadro A2+ L1",
+        "Jadro A2+"
+      ],
+      "level": "A2",
+      "lesson": "Begegnungen A2+ (3. vydanie) – Lekcia 1",
+      "notes": "gramatický rod (der, die, das). Zdroj: učebnica, str. 30.",
+      "lessons": [
+        "Begegnungen A2+ (3. vydanie) – Lekcia 1"
+      ],
+      "en": "grammatical gender"
+    },
+    {
+      "type": "verb",
+      "de": "bleiben",
+      "sk": "zostať",
+      "preterite": "blieb",
+      "perfect": "ist geblieben",
+      "auxiliary": "sein",
+      "exampleDe": "Sie bleibt heute zu Hause.",
+      "exampleSk": "Dnes zostáva doma.",
+      "notes": "Aj pri nedostatku zmeny miesta sa používa sein. Zdroj: učebnica, str. 11.",
+      "tags": [
+        "Begegnungen A2+",
+        "Lekcia 1",
+        "Dôležité slovesá z gramatického prehľadu",
+        "Časť A",
+        "Povolania a činnosti",
+        "Lekcia 3",
+        "Lotto, sny a želania",
+        "Jadro A2+ L1",
+        "Jadro A2+"
+      ],
+      "level": "A1",
+      "lesson": "Begegnungen A2+ (3. vydanie) – Lekcia 1",
+      "lessons": [
+        "Begegnungen A2+ (3. vydanie) – Lekcia 1",
+        "Begegnungen A2+ (3. vydanie) – Lekcia 3"
+      ],
+      "en": "to stay; to remain"
+    }
+  ]
+}
