@@ -1,10 +1,10 @@
-/* Deutsch Trainer 2.1.2 – balanced spaced review, grammar, exams, lifelong badges. */
+/* Deutsch Trainer 2.2 – balanced spaced review, grammar, exams, lifelong badges. */
 'use strict';
 
 const DB_NAME = 'deutsch-trainer-v1';
 const DB_VERSION = 3;
 const DATA_FORMAT = 'deutsch-trainer';
-const APP_VERSION = '2.1.2';
+const APP_VERSION = '2.2';
 const DATA_VERSION = 1;
 const entryFields = ['type','de','sk','en','exampleEn','article','plural','preterite','perfect','auxiliary','exampleDe','exampleSk','level','lesson','notes'];
 const typeLabels = {verb:'Sloveso',noun:'Podstatné meno',phrase:'Fráza / veta',other:'Slovíčko'};
@@ -80,24 +80,43 @@ async function reloadData() {
   entries.sort((a,b) => String(b.createdAt||'').localeCompare(String(a.createdAt||'')));
   renderStats(); renderAchievements(); renderLessonOptions(); updateTranslationBanner(); renderLibraryTopics(); renderLibrary(); renderCategories(); renderQuizAvailability(); updateDuolingoPreview();
 }
+function englishCoreCoverage(){
+  return Array.from({length:8},(_,idx)=>{
+    const n=idx+1,tag='Jadro A2+ L'+n;
+    const list=entries.filter(e=>entryLessonKeys(e).includes('lesson-'+n)&&(e.tags||[]).includes(tag));
+    return {lesson:n,total:list.length,translated:list.filter(e=>!!String(e.en||'').trim()).length,ready:list.length===150&&list.every(e=>!!String(e.en||'').trim())};
+  });
+}
+function updateEnglishImportCta(){
+  const heading=$('englishImportHeading'),description=$('englishImportDescription'),button=$('loadEnglishPackBtn');
+  if(!heading||!description||!button)return;
+  const coverage=englishCoreCoverage().slice(0,3);
+  const isEn=DTI18N.getUiLanguage()==='en';
+  const ready=coverage.every(x=>x.ready);
+  heading.textContent=isEn?'English course content – Lessons 1–3':'Anglické učivo – Lekcie 1–3';
+  description.textContent=ready?(isEn?'All three priority lessons are ready. Reimporting will not erase learning progress. Lessons 4–8 will follow.':'Prvé tri prioritné lekcie sú pripravené. Opakovaný import nevymaže progres. Lekcie 4–8 pripravujeme.')
+    :(isEn?'Add the English meanings for all 150 priority entries in each of Lessons 1–3. Existing Slovak vocabulary and progress remain unchanged.':'Doplň anglické významy všetkých 150 prioritných výrazov v Lekciách 1–3. Pôvodný slovenský slovník a progres zostanú zachované.');
+  button.textContent=isEn?'Import English Lessons 1–3':'Importovať angličtinu – Lekcie 1–3';
+}
 function updateTranslationBanner(){
   const el=$('translationCoverageBanner');if(!el)return;
+  updateEnglishImportCta();
   if(DTI18N.getStudyLanguage()==='sk'){el.replaceChildren();el.hidden=true;return;}
   el.hidden=false;
-  const count=entries.filter(e=>hasStudyTranslation(e)).length;
-  const coreCount=entries.filter(e=>entryLessonKeys(e).includes('lesson-1') && (e.tags||[]).includes('Jadro A2+ L1') && hasStudyTranslation(e)).length;
-  const ready=coreCount>=150;
-  const english=DTI18N.getUiLanguage()==='en';
+  const en=DTI18N.getUiLanguage()==='en';
+  const count=entries.filter(e=>!!String(e.en||'').trim()).length;
+  const coverage=englishCoreCoverage();
   const lead=document.createElement('strong');
-  lead.textContent=english?`English content: ${count} / ${entries.length} translated entries`:`Anglické učivo: ${count} / ${entries.length} preložených záznamov`;
-  const detail=document.createElement('span');
-  detail.textContent=ready?(english?' Lesson 1 is ready (150 priority entries); Lessons 2–8 are being prepared.':' Lekcia 1 je pripravená (150 prioritných výrazov); lekcie 2–8 sa pripravujú.')
-    :(english?` Lesson 1 is not ready yet (${coreCount}/150 core meanings). Import the English Lesson 1 pack to start learning.`:` Lekcia 1 zatiaľ nie je pripravená (${coreCount}/150 základných významov). Na začatie učenia importuj anglický balík Lekcie 1.`);
-  el.replaceChildren(lead,detail);
-  if(!ready){
+  lead.textContent=en?`English content: ${count} / ${entries.length} dictionary entries`:`Anglické učivo: ${count} / ${entries.length} záznamov slovníka`;
+  const detail=document.createElement('div');detail.className='coverage-lessons';
+  detail.textContent=coverage.map(c=>`${en?'Lesson':'Lekcia'} ${c.lesson}: ${c.translated}/150${c.ready?' ✓':''}`).join(' · ');
+  const hint=document.createElement('p');
+  hint.textContent=en?'Duolingo lessons become available only when all 150 priority expressions have English meanings. Lesson progression still requires the preceding final test.':'Duolingo sprístupní lekciu až po preložení všetkých 150 prioritných výrazov. Na postup je stále potrebný záverečný test predchádzajúcej lekcie.';
+  el.replaceChildren(lead,detail,hint);
+  if(!coverage.slice(0,3).every(c=>c.ready)){
     const btn=document.createElement('button');btn.type='button';btn.className='btn btn-outline btn-small';
-    btn.textContent=english?'Import English Lesson 1 (150)':'Importovať angličtinu – Lekcia 1 (150)';
-    btn.addEventListener('click',loadEnglishPilot);el.append(btn);
+    btn.textContent=en?'Import English Lessons 1–3':'Importovať angličtinu – Lekcie 1–3';
+    btn.addEventListener('click',loadEnglishPack);el.append(btn);
   }
 }
 
@@ -322,17 +341,22 @@ function duoLessonUnlocked(key){
 }
 function renderDuoLessonOptions(){
   const select=$('studyLesson');const previous=select.value;
+  const en=DTI18N.getUiLanguage()==='en';
   select.replaceChildren();
   for(let i=1;i<=8;i++){
     const key='lesson-'+i;const status=duoLessonProgress(key);const enabled=duoLessonUnlocked(key)&&status.total>0;
     const opt=document.createElement('option');opt.value=key;opt.disabled=!enabled;
-    opt.textContent=lessonLabel(key)+(status.total?` (${status.passed}/${status.levels} úrovní${status.examReady?', čaká test':status.done?', hotovo':''})`:(DTI18N.getStudyLanguage()==='en'?' (anglické preklady chýbajú)':' (zatiaľ nenahraté)'))+(enabled?'':' 🔒');
+    const stateLabel=status.total
+      ? ` (${status.passed}/${status.levels} ${en?'levels':'úrovní'}${status.examReady?(en?', final exam pending':', čaká test'):status.done?(en?', completed':', hotovo'):''})`
+      : (DTI18N.getStudyLanguage()==='en'?(en?' (English content incomplete)':' (anglické preklady chýbajú)'):(en?' (not imported yet)':' (zatiaľ nenahraté)'));
+    opt.textContent=lessonLabel(key)+stateLabel+(enabled?'':' 🔒');
     select.add(opt);
   }
   const prevOpt=[...select.options].find(x=>x.value===previous&&!x.disabled);
   const first=[...select.options].find(x=>!x.disabled);
   select.value=prevOpt?.value||first?.value||'lesson-1';
 }
+
 function renderLessonOptions(){
   const opts=[['all','Všetky lekcie'],...lessonOptions().map(([k,n])=>[k,`${lessonLabel(k)} (${n})`])];
   const first=opts.find(([v])=>v.startsWith('lesson-'))?.[0]||'all';
@@ -422,7 +446,7 @@ function updatePracticeSummary(){
     grammar_mix:'Zmiešané otázky na členy, časy a množné číslo'};
   $('practicePreviewExample').textContent=examples[kind]||'';
   const invalid=!$('practiceAll').checked && !requested;
-  $('practiceSelectionInfo').innerHTML=`<strong>${countLabel(source.length,'vybraný záznam','vybrané záznamy','vybraných záznamov')}</strong> · ${countLabel(tasks.length,'dostupná otázka','dostupné otázky','dostupných otázok')}.<br>${invalid?'Zadaj platný počet otázok (1 až 10 000).':tasks.length?`Spustí sa ${countLabel(requested,'otázka','otázky','otázok')}.`:(DTI18N.getStudyLanguage()==='en'?'Pre túto kombináciu nie sú dostupné anglické preklady. Importuj ich v sekcii Import a zálohy alebo prepni na SK.':'Pre túto kombináciu nie sú otázky. Zmeň typ učiva alebo smer precvičovania.')}`;
+  $('practiceSelectionInfo').innerHTML=`<strong>${countLabel(source.length,'vybraný záznam','vybrané záznamy','vybraných záznamov')}</strong> · ${countLabel(tasks.length,'dostupná otázka','dostupné otázky','dostupných otázok')}.<br>${invalid?'Zadaj platný počet otázok (1 až 10 000).':tasks.length?`Spustí sa ${countLabel(requested,'otázka','otázky','otázok')}.`:(DTI18N.getStudyLanguage()==='en'?(DTI18N.getUiLanguage()==='en'?'No English translations are available for this selection. Import the English lesson pack or switch to Slovak translations.':'Pre túto kombináciu nie sú dostupné anglické preklady. Importuj ich v sekcii Import a zálohy alebo prepni na SK.'):(DTI18N.getUiLanguage()==='en'?'No questions available. Change the study category or question type.':'Pre túto kombináciu nie sú otázky. Zmeň typ učiva alebo smer precvičovania.'))}`;
   $('practiceSelectionInfo').classList.toggle('selection-empty',!tasks.length||invalid);
   $('beginPracticeBtn').disabled=!tasks.length||invalid;
 }
@@ -939,30 +963,39 @@ function getDuoReviewPool(key,level){
 
 function updateDuolingoPreview(){
   const lesson=$('studyLesson').value,status=duoLessonProgress(lesson),state=duoLessonState(lesson);
+  const en=DTI18N.getUiLanguage()==='en';
   $('duoLessonTitle').textContent=lessonLabel(lesson);
-  $('duoLessonNumbers').textContent=`${status.passed} / ${status.levels} úrovní · ${Math.min(status.passed*DeutschGame.SIZE,status.total)} / ${status.total} výrazov`;
+  $('duoLessonNumbers').textContent=en?`${status.passed} / ${status.levels} levels · ${Math.min(status.passed*DeutschGame.SIZE,status.total)} / ${status.total} expressions`:
+    `${status.passed} / ${status.levels} úrovní · ${Math.min(status.passed*DeutschGame.SIZE,status.total)} / ${status.total} výrazov`;
   $('duoLessonBar').style.width=(status.levels?100*status.passed/status.levels:0)+'%';
-  $('duoLessonHint').textContent=status.done?'Všetky úrovne aj záverečný test sú hotové. Ďalšia lekcia je odomknutá.':status.examReady?
+  $('duoLessonHint').textContent=en?(status.done?'All levels and the final exam are complete. The next lesson is unlocked.':status.examReady?
+    `You have completed all ${status.levels} levels. Take the 50-question final exam (at least 40 correct answers and 6 correct grammar answers).`:
+    `Current level: ${status.current} of ${status.levels}. You need 12 out of 15 correct answers to advance. The next lesson also requires the final exam.`):
+    (status.done?'Všetky úrovne aj záverečný test sú hotové. Ďalšia lekcia je odomknutá.':status.examReady?
     `Všetkých ${status.levels} úrovní máš hotových. Teraz absolvuj záverečný test 50 otázok (minimálne 40 správnych a 6 správnych gramatických úloh).`:
-    `Aktuálne: úroveň ${status.current} z ${status.levels}. Na postup potrebuješ 12 z 15 správnych odpovedí. Na ďalšiu lekciu treba aj záverečný test.`;
+    `Aktuálne: úroveň ${status.current} z ${status.levels}. Na postup potrebuješ 12 z 15 správnych odpovedí. Na ďalšiu lekciu treba aj záverečný test.`);
   $('duoLevelGrid').replaceChildren();
   for(let n=1;n<=status.levels;n++){
     const done=(state.completed||[]).includes(n),current=n===status.current&&!status.levelsDone;
     const cell=document.createElement('div');cell.className='duo-level-chip'+(done?' done':current?' current':' locked');
-    cell.innerHTML=`<strong>${done?'✓':n}</strong><span>${done?'Hotovo':current?'Teraz':'Zamknuté'}</span>`;
+    cell.innerHTML=`<strong>${done?'✓':n}</strong><span>${done?(en?'Done':'Hotovo'):current?(en?'Current':'Teraz'):(en?'Locked':'Zamknuté')}</span>`;
     $('duoLevelGrid').append(cell);
   }
   const testCell=document.createElement('div');testCell.className='duo-level-chip'+(status.examPassed?' done':status.examReady?' current':' locked');
-  testCell.innerHTML=`<strong>🏁</strong><span>${status.examPassed?'Test ✓':status.examReady?'Test teraz':'Test 🔒'}</span>`;
+  testCell.innerHTML=`<strong>🏁</strong><span>${status.examPassed?(en?'Exam ✓':'Test ✓'):status.examReady?(en?'Exam now':'Test teraz'):(en?'Exam 🔒':'Test 🔒')}</span>`;
   $('duoLevelGrid').append(testCell);
   const pool=studyPool(),review=getDuoReviewPool(lesson,status.current);
   const focus=pool.slice((status.current-1)*DeutschGame.SIZE,status.current*DeutschGame.SIZE);
-  $('duoDueCount').textContent=`Nové slová v tejto úrovni: ${focus.filter(e=>!DeutschSRS.hasStudied(e)).length} · Na opakovanie: ${review.length} · Slovesá v učive: ${pool.filter(e=>e.type==='verb').length}.`;
-  $('duoPreview').innerHTML=pool.length?(status.examReady?
-    `<strong>Záverečný test: ${DeutschGame.EXAM_STEPS} otázok zo všetkých ${pool.length} výrazov</strong><br>Výber pokryje preklady, gramatické tvary, členy a vety naprieč lekciou. Odomkne ďalšiu lekciu.`:
+  $('duoDueCount').textContent=en?`New words at this level: ${focus.filter(e=>!DeutschSRS.hasStudied(e)).length} · For review: ${review.length} · Verbs in this lesson: ${pool.filter(e=>e.type==='verb').length}.`:
+    `Nové slová v tejto úrovni: ${focus.filter(e=>!DeutschSRS.hasStudied(e)).length} · Na opakovanie: ${review.length} · Slovesá v učive: ${pool.filter(e=>e.type==='verb').length}.`;
+  $('duoPreview').innerHTML=pool.length?(status.examReady?(en?
+    `<strong>Final exam: ${DeutschGame.EXAM_STEPS} questions covering ${pool.length} expressions</strong><br>Translations, grammar forms, articles and sentences from the entire lesson. Passing unlocks the next lesson.`:
+    `<strong>Záverečný test: ${DeutschGame.EXAM_STEPS} otázok zo všetkých ${pool.length} výrazov</strong><br>Výber pokryje preklady, gramatické tvary, členy a vety naprieč lekciou. Odomkne ďalšiu lekciu.`):en?
+    `<strong>Level ${status.current} of ${status.levels}: 15 tasks · 10 learning + 5 review</strong><br>${status.done?'Lesson completed. You can repeat the last level.':`You will practise ${pool.length} expressions, including ${pool.filter(e=>e.type==='verb').length} verbs. From level 3 onwards, there are regular Perfekt, Präteritum and article-case exercises.`}`:
     `<strong>Úroveň ${status.current} z ${status.levels}: 15 úloh · 10 učenie + 5 opakovanie</strong><br>${status.done?'Lekcia už je hotová. Môžeš si zopakovať posledný level.':'Priebežne precvičuješ '+pool.length+' výrazov vrátane '+pool.filter(e=>e.type==='verb').length+' slovies. Od úrovne 3 sú pravidelné aj otázky na Perfekt, Präteritum a skloňovanie členov.'}`):
-    DTI18N.getStudyLanguage()==='en'?'<strong>Táto lekcia zatiaľ nemá všetkých 150 anglických prekladov. Naimportuj anglický balík Lekcie 1 alebo prepni Preklady na SK.</strong>':'<strong>Táto lekcia je zamknutá alebo ešte nebola naimportovaná.</strong>';
-  $('beginDuoBtn').textContent=status.examReady?'Spustiť záverečný test →':'Spustiť Duolingo tréning →';
+    (en?'<strong>This lesson does not yet have all 150 English meanings. Import the English Lessons 1–3 pack or switch the translation language to Slovak.</strong>':
+      DTI18N.getStudyLanguage()==='en'?'<strong>Táto lekcia zatiaľ nemá všetkých 150 anglických prekladov. Naimportuj anglický balík Lekcií 1–3 alebo prepni Preklady na SK.</strong>':'<strong>Táto lekcia je zamknutá alebo ešte nebola naimportovaná.</strong>');
+  $('beginDuoBtn').textContent=status.examReady?(en?'Start final exam →':'Spustiť záverečný test →'):(en?'Start Duolingo practice →':'Spustiť Duolingo tréning →');
   $('beginDuoBtn').disabled=!pool.length||!duoLessonUnlocked(lesson);
 }
 
@@ -1055,7 +1088,7 @@ async function refreshApp(){
   const url=new URL(window.location.href);url.searchParams.set('dt_reload',Date.now().toString());window.location.replace(url.href);
 }
 
-const CHATGPT_PROMPT=`Priprav mi import do webovej aplikácie Deutsch Trainer 2.1.2 z nasledujúcich nemeckých slovíčok a viet. Vráť IBA validný JSON, bez markdown bloku a bez vysvetlení. Štruktúra: {"format":"deutsch-trainer","version":1,"entries":[{"type":"verb","de":"gehen","sk":"ísť pešo","en":"to go; to walk","preterite":"ging","perfect":"ist gegangen","auxiliary":"sein","level":"A1","tags":["Pohyb"],"exampleDe":"Ich gehe nach Hause.","exampleSk":"Idem domov.","exampleEn":"I am going home.","notes":""}]}. Povolené typy: verb, noun, phrase, other. Pri podstatných menách ulož základný tvar BEZ člena do "de" a člen zvlášť do "article" (der/die/das), množné číslo do "plural" (napr. "die Häuser"). Pri slovesách používaj Präteritum pre er/sie/es (napr. ging) a Perfekt pre er/sie/es (napr. ist gegangen). Nepíš vymyslené tvary, pri neistote nechaj voliteľné pole prázdne. Každá položka musí mať type, de, sk. Ak ide o učivo z lekcie, priraď každému záznamu rovnaké pole lesson, napríklad "Begegnungen A2+ – Lekcia 2"; toto pole je dôležité pre filtrovanie tréningu podľa lekcií. Ďalšie voliteľné polia: en (anglický význam), exampleEn (anglický príklad), alternativesEn, article, plural, preterite, perfect, auxiliary, exampleDe, exampleSk, notes, level, lesson, lessons, tags, alternatives. Pri kvalitne overených prekladoch doplň angličtinu do poľa en. Pri neistote nechaj anglické pole prázdne. Tu je môj zoznam:\n\n`;
+const CHATGPT_PROMPT=`Priprav mi import do webovej aplikácie Deutsch Trainer 2.2 z nasledujúcich nemeckých slovíčok a viet. Vráť IBA validný JSON, bez markdown bloku a bez vysvetlení. Štruktúra: {"format":"deutsch-trainer","version":1,"entries":[{"type":"verb","de":"gehen","sk":"ísť pešo","en":"to go; to walk","preterite":"ging","perfect":"ist gegangen","auxiliary":"sein","level":"A1","tags":["Pohyb"],"exampleDe":"Ich gehe nach Hause.","exampleSk":"Idem domov.","exampleEn":"I am going home.","notes":""}]}. Povolené typy: verb, noun, phrase, other. Pri podstatných menách ulož základný tvar BEZ člena do "de" a člen zvlášť do "article" (der/die/das), množné číslo do "plural" (napr. "die Häuser"). Pri slovesách používaj Präteritum pre er/sie/es (napr. ging) a Perfekt pre er/sie/es (napr. ist gegangen). Nepíš vymyslené tvary, pri neistote nechaj voliteľné pole prázdne. Každá položka musí mať type, de, sk. Ak ide o učivo z lekcie, priraď každému záznamu rovnaké pole lesson, napríklad "Begegnungen A2+ – Lekcia 2"; toto pole je dôležité pre filtrovanie tréningu podľa lekcií. Ďalšie voliteľné polia: en (anglický význam), exampleEn (anglický príklad), alternativesEn, article, plural, preterite, perfect, auxiliary, exampleDe, exampleSk, notes, level, lesson, lessons, tags, alternatives. Pri kvalitne overených prekladoch doplň angličtinu do poľa en. Pri neistote nechaj anglické pole prázdne. Tu je môj zoznam:\n\n`;
 async function copyText(text){
   try{await navigator.clipboard.writeText(text);notify('Prompt je skopírovaný. Vlož ho do ChatGPT a doplň zoznam slov.');}
   catch{const el=$('jsonInput');el.value=text;el.focus();el.select();notify('Automatické kopírovanie nie je dostupné. Prompt je označený, skopíruj ho pomocou Ctrl+C.');}
@@ -1188,15 +1221,17 @@ function downloadJson(data,filename){
   const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json;charset=utf-8'});
   const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),3000);
 }
-async function loadEnglishPilot(){
-  if(!confirm(DTI18N.getUiLanguage()==='en'?'Add the 150 English translations for Lesson 1? Existing vocabulary and progress will be preserved.':'Pridať 150 anglických prekladov pre Lekciu 1? Existujúci slovník ani progres sa nevymažú.'))return;
+async function loadEnglishPack(){
+  const en=DTI18N.getUiLanguage()==='en';
+  if(!confirm(en?'Import 407 unique priority entries covering 150 English meanings in each of Lessons 1–3? Your existing vocabulary and progress will be preserved.':'Importovať 407 rôznych prioritných záznamov so všetkými 150 anglickými významami pre Lekcie 1–3? Slovník aj progres zostanú zachované.'))return;
   try{
-    const response=await fetch('./A2plus-EN-pilot-L1.json',{cache:'no-store'});
-    if(!response.ok)throw new Error('English pilot file is missing.');
+    const response=await fetch('./A2plus-EN-priority-L1-L3.json',{cache:'no-store'});
+    if(!response.ok)throw new Error(en?'English lesson pack is missing.':'Balík anglických lekcií sa nenašiel.');
     importPending=readJson(await response.text());
     await confirmImport();
-  }catch(err){notify((DTI18N.getUiLanguage()==='en'?'Import failed: ':'Import zlyhal: ')+err.message,true);}
+  }catch(err){notify((en?'Import failed: ':'Import zlyhal: ')+err.message,true);}
 }
+
 async function loadDemo(){
   try{
     const response=await fetch('./ukazkove-slovicka.json',{cache:'no-store'});
@@ -1224,7 +1259,7 @@ function bind(){
   $('studyLesson').addEventListener('change',updateDuolingoPreview);
   ['quickAddBtn','libraryAddBtn','homeAddBtn'].forEach(id=>$(id).addEventListener('click',()=>showDialog()));
   $('homeDemoBtn').addEventListener('click',loadDemo);
-  $('loadEnglishPilotBtn').addEventListener('click',loadEnglishPilot);
+  $('loadEnglishPackBtn').addEventListener('click',loadEnglishPack);
   $('allEntriesBtn').addEventListener('click',()=>switchPage('slovnik'));
   $('openImportBtn').addEventListener('click',()=>switchPage('import'));
   $('startQuickBtn').addEventListener('click',()=>{resetPractice();switchPage('trening');renderQuizAvailability();});

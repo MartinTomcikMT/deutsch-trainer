@@ -1,41 +1,61 @@
-# Deutsch Trainer 2.1.2 – aktualizácia anglického rozhrania (rozpracovaná 2.x)
+# Deutsch Trainer 2.2 – anglické učivo, Lekcie 1–3
 
-**Verzia 2.1.2** zodpovedá funkčne poslednému balíku predtým označenému `2.0.0-beta.3`. Zmena názvu neznamená doplnenie celého anglického slovníka ani dokončenie celej verzie 2.x. Je to aktuálna vývojová zostava.
+## Čo je nové
 
-## Číslovanie
+- **Anglické preklady pre všetkých 150 prioritných výrazov Lekcie 2 aj Lekcie 3** (Lekcia 1 zostáva plne pokrytá).
+- Celkovo **407 unikátnych záznamov s anglickým významom** z existujúceho slovníka 2 500 záznamov. Ide o 450 priradení do prvých troch lekcií, ale slová opakované medzi lekciami nie sú vytvorené dvakrát.
+- Nový súbor `A2plus-EN-priority-L1-L3.json` obsahuje prídavný import pre všetky tri lekcie. **Import nenahrádza používateľské údaje.** Doplňuje `en`, `exampleEn`, chýbajúce polia a spojenie s lekciami; existujúce ID, odpovede, odomknuté levely a štatistiky ostávajú.
+- Aktualizované sú aj dva pôvodné slovníkové JSON súbory: `A2plus-kompletny-slovnik-1-8-v2.json` (2 500 výrazov; 407 s EN významom) a `A2plus-jadro-lekcie-1-8-v2.json` (1 050 unikátnych prioritných výrazov).
+- Anglické učivo sa zobrazuje s pokrytím **jednotlivých lekcií 1–8**, nielen jedným číslom. Prázdne anglické preklady sa nevydávajú za pripravený kurz.
+- V časti Import a zálohy je nové tlačidlo **Importovať angličtinu – Lekcie 1–3**; funguje aj v anglickom rozhraní.
+- V anglickom rozhraní sú preložené aj dynamické informácie pri postupe cez Duolingo: úrovne, odomknutie, záverečné testy a základné hlásenia o učive.
+- Zachované opravy verzií 2.1, 2.1.1, 2.1.2: jazyky SK/EN, otázky na Perfekt a Präteritum, zobrazenie všetkých záznamov vo slovníku, denné úlohy a achievements.
 
-- **2.1** – prvá verzia s anglickým rozhraním a pilotnou Lekciou 1 (predtým Beta 1).
-- **2.1.1** – oprava zadania celých tvarov Präterita a Perfekta (predtým Beta 2).
-- **2.1.2** – oprava nepreložených dynamických textov, zobrazovania slovníka a pokrytia EN (predtým Beta 3).
-- **2.2** – nasledujúca funkčná etapa: doplnenie anglických prekladov a jazyková kontrola. Opravy v nej budú 2.2.1, 2.2.2 atď.
+## Pokrytie anglického slovníka
 
-## Čo funguje v 2.1.2
+| Lekcia | Prioritné anglické preklady |
+| --- | ---: |
+| 1 – Ausbildung und Tätigkeiten | 150 / 150 |
+| 2 – Hobbys und Freizeit | **150 / 150** |
+| 3 – Geld und Konsum | **150 / 150** |
+| 4 – Arbeit und Beruf | iba čiastočne |
+| 5 – Urlaub und Reisen | iba čiastočne |
+| 6 – Tiere und Menschen | iba čiastočne |
+| 7 – Wohnen und Essen | iba čiastočne |
+| 8 – Politik und Technik | iba čiastočne |
 
-- Prepínanie jazyka rozhrania **SK / EN** a nezávislé nastavenie prekladov **SK / EN**.
-- Pôvodný slovenský slovník s približne **2 500** položkami; slovenský priebeh učenia zostáva oddelený od anglického.
-- **150 anglických významov** prioritnej Lekcie 1 cez súbor `A2plus-EN-pilot-L1.json`.
-- Nemecko-anglické cvičenia Duolinga pre 30 levelov Lekcie 1, ak bol EN balík importovaný.
-- Opravené gramatické zadania: pri *sich anziehen* odpoveď `zog sich an` alebo `hat sich angezogen`, nie zavádzajúce prázdne miesto pred infinitívom.
-- Anglické dynamické počítadlá, denné úlohy a štatistiky; chýbajúce EN preklady sa v slovníku označujú miesto skrývania záznamov.
-- IndexedDB, zálohovanie, Duolingo, achievements a ďalšie funkcie 1.9.41.
+**Dôležité:** 407 / 2 500 je počet unikátnych záznamov s EN významom, nie počet celkom naučených slov. Lekcie 4–8 zatiaľ **nie sú úplne preložené**. Ani preložené Lekcie 2–3 sa neodomknú skôr, než používateľ dokončí predchádzajúce lekcie vrátane záverečných testov.
 
-## Čo ešte chýba
+## Aktualizácia z 2.1.2 bez straty progresu
 
-- Kompletné anglické významy: **150 / 2 500**, ďalších približne **2 350** ešte treba doplniť.
-- Pri prioritnom učive Lekcií 2–8 je EN pokrytie iba čiastočné; ich anglický Duolingo ostáva uzamknutý.
-- Kontrola všetkých anglických významov, variantov odpovedí, viet a zvyškov slovenských textov v dynamických stavoch.
-- Cloud a OAuth sú až pre verziu 3.0.
+1. V aktuálnej aplikácii **dokonči rozrobené kolo**.
+2. Otvor **Import a zálohy → Stiahnuť kompletnú zálohu**. Ulož si záložný JSON na bezpečné miesto.
+3. Rozbaľ ZIP a nahraj **všetky aplikačné súbory** do koreňa repozitára GitHub Pages (najmä `index.html`, `app.js`, `i18n.js`, `duo-game.js`, `sw.js`, `extras.js` a `styles.css`), spolu s `A2plus-EN-priority-L1-L3.json`.
+4. Otvor `https://martintomcikmt.github.io/deutsch-trainer/?v=2.2` a over, že aplikácia zobrazuje **v2.2**. Pri starých súboroch použi Ctrl+Shift+R alebo tlačidlo „Obnoviť aplikáciu“.
+5. **Ak máš už slovník v prehliadači:** prejdi do **Import a zálohy** a stlač **Importovať angličtinu – Lekcie 1–3**. Tým sa angličtina doplní k pôvodným položkám bez resetu; import môžeš bezpečne zopakovať. Neimportuj nanovo celý 2 500-položkový slovník len kvôli angličtine.
+6. **Ak začínaš bez databázy:** naimportuj iba aktualizovaný `A2plus-kompletny-slovnik-1-8-v2.json`. Ten už obsahuje 407 anglických významov. Samostatný balík vtedy nepotrebuješ.
+7. Nastav **Rozhranie / Interface: English** a **Preklady / Translations: EN**. Voľbou SK sa vrátiš k svojmu slovenskému učeniu.
 
-**Upozornenie:** Súbor `A2plus-kompletny-slovnik-1-8-v2.json` obsahuje 2 500 položiek, ale nie 2 500 EN prekladov. Neinštaluj ho opakovane v očakávaní úplného anglického kurzu.
+**Neodstraňuj IndexedDB, údaje webovej lokality ani nepoužívaj tlačidlo Reset.** Nová verzia používa rovnakú databázu `deutsch-trainer-v1` a rovnaké identifikátory progresu; používateľské odpovede sa neukladajú do ZIP súborov.
 
-## Aktualizácia z 2.0.0-beta.3 / 2.1.1
+## Obsah ZIP súboru
 
-1. V aktuálnej aplikácii dokonči rozpracovaný level a urob **Import a zálohy → Stiahnuť kompletnú zálohu**.
-2. Nahraj aplikačné súbory ZIP-u do koreňa repozitára na GitHube (vrátane `i18n.js`, `app.js`, `index.html`, `sw.js` a ďalších). Nenahrádzaj databázu v prehliadači.
-3. Otvor `https://martintomcikmt.github.io/deutsch-trainer/?v=2.1.2` a skontroluj štítok **v2.1.2**. Pri zobrazení starej verzie použi Ctrl+Shift+R.
-4. Ak si už importoval `A2plus-EN-pilot-L1.json`, **neimportuj ho znova**. Ak nie, v sekcii importu použi tlačidlo pre doplnenie 150 anglických výrazov.
-5. **Nevymazávaj IndexedDB ani údaje stránky.** Záloha chráni tvoju históriu, levely a rekordy.
+- Kompletná PWA aplikácia (HTML, CSS, JS, ikony, Service Worker)
+- `A2plus-EN-priority-L1-L3.json` – prídavný balík pre existujúcu databázu
+- `A2plus-kompletny-slovnik-1-8-v2.json` – kompletný slovník, 2 500 záznamov, 407 s EN
+- `A2plus-jadro-lekcie-1-8-v2.json` – prioritný slovník, 1 050 unikátnych záznamov
+- `A2plus-EN-pilot-L1.json` – starší 150-položkový balík z verzie 2.1 pre spätnú kompatibilitu (pre novú inštaláciu ho nepoužívaj)
+- README a roadmapa
 
-## Kontroly tejto zostavy
+## Zostávajúce úlohy
 
-Toto vydanie mení iba označenie verzie, cache kľúče a dokumentáciu oproti poslednej testovanej zostave. Zostavenie ZIP a statické kontroly súborov sú overené; fungovanie na konkrétnej používateľskej databáze nie je možné garantovať bez testu v jeho prehliadači.
+Anglický slovník a rôzne alternatívne významy treba ďalej jazykovo kontrolovať pri reálnom používaní. Pokrytie Lekcií 4–8 a zvyšných výrazov nie je úplné. Cloud a Google OAuth patria až do verzie 3.0. Vlastné kurzy z PDF/JSON plánujeme v neskorších verziách.
+
+## Verziovanie
+
+- 2.1 – prvá SK/EN mutácia, pilot Lekcie 1
+- 2.1.1 – úprava Perfekta/Präterita
+- 2.1.2 – oprava dynamických textov a správne zobrazovanie nepreložených položiek
+- **2.2 – rozšírenie na prioritné Lekcie 1–3**
+- 2.2.1 – iba ak sa objaví menšia chyba v tejto verzii
+- 2.3 – ďalšie lekcie a ďalšie anglické preklady

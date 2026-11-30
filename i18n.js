@@ -1,11 +1,11 @@
-/* Deutsch Trainer 2.1.2 — UI language and translation language are independent. */
+/* Deutsch Trainer 2.2 — UI language and translation language are independent. */
 'use strict';
 const DTI18N = (() => {
   const KEY_UI='dt-v2-interface-language',KEY_STUDY='dt-v2-study-language';
   function read(k){try{return localStorage.getItem(k)==='en'?'en':'sk';}catch{return 'sk';}}
   let ui=read(KEY_UI),study=read(KEY_STUDY);
   const translations={
-    'TVÔJ ŠTUDIJNÝ PRIESTOR':'YOUR LEARNING SPACE','DNES':'TODAY','Odpovedanie':'Answer format','PREKLAD':'TRANSLATION','HOTOVO':'FINISHED','3 + bonus':'3 + bonus','VERSION 2.1.2 · A2+ a pokročilé učenie':'VERSION 2.1.2 · A2+ learning',
+    'TVÔJ ŠTUDIJNÝ PRIESTOR':'YOUR LEARNING SPACE','DNES':'TODAY','Odpovedanie':'Answer format','PREKLAD':'TRANSLATION','HOTOVO':'FINISHED','3 + bonus':'3 + bonus','VERSION 2.2 · A2+ a pokročilé učenie':'VERSION 2.2 · A2+ learning',
     'Rozhranie':'Interface', 'Preklady':'Translations','Slovenčina':'Slovak',
     'tvoja osobná nemčina':'your personal German trainer',
     'PRACOVNÝ PRIESTOR':'WORKSPACE','Prehľad':'Dashboard','Môj slovník':'My vocabulary',
@@ -508,7 +508,7 @@ const DTI18N = (() => {
     }finally{applying=false;}
   }
   function apply(){visit(document.body);}
-  function setUI(code){ui=code==='en'?'en':'sk';try{localStorage.setItem(KEY_UI,ui);}catch{}apply();}
+  function setUI(code){ui=code==='en'?'en':'sk';try{localStorage.setItem(KEY_UI,ui);}catch{}apply();if(typeof updateTranslationBanner==='function')updateTranslationBanner();}
   function setStudy(code){const target=code==='en'?'en':'sk';if(target===study)return;
     if(typeof quiz!=='undefined'&&quiz&&!confirm(ui==='en'?'Changing the translation language will restart your unfinished round. Continue?':'Zmena jazyka prekladu zruší nedokončené kolo. Pokračovať?')){const select=document.getElementById('studyLanguage');if(select)select.value=study;return;}
     study=target;try{localStorage.setItem(KEY_STUDY,study);}catch{}location.reload();}
