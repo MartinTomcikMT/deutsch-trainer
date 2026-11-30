@@ -1,11 +1,11 @@
-/* Deutsch Trainer 2.2 — UI language and translation language are independent. */
+/* Deutsch Trainer 2.2.1 — UI language and translation language are independent. */
 'use strict';
 const DTI18N = (() => {
   const KEY_UI='dt-v2-interface-language',KEY_STUDY='dt-v2-study-language';
   function read(k){try{return localStorage.getItem(k)==='en'?'en':'sk';}catch{return 'sk';}}
   let ui=read(KEY_UI),study=read(KEY_STUDY);
   const translations={
-    'TVÔJ ŠTUDIJNÝ PRIESTOR':'YOUR LEARNING SPACE','DNES':'TODAY','Odpovedanie':'Answer format','PREKLAD':'TRANSLATION','HOTOVO':'FINISHED','3 + bonus':'3 + bonus','VERSION 2.2 · A2+ a pokročilé učenie':'VERSION 2.2 · A2+ learning',
+    'TVÔJ ŠTUDIJNÝ PRIESTOR':'YOUR LEARNING SPACE','DNES':'TODAY','Odpovedanie':'Answer format','PREKLAD':'TRANSLATION','HOTOVO':'FINISHED','3 + bonus':'3 + bonus','VERSION 2.2.1 · A2+ a pokročilé učenie':'VERSION 2.2.1 · A2+ learning',
     'Rozhranie':'Interface', 'Preklady':'Translations','Slovenčina':'Slovak',
     'tvoja osobná nemčina':'your personal German trainer',
     'PRACOVNÝ PRIESTOR':'WORKSPACE','Prehľad':'Dashboard','Môj slovník':'My vocabulary',
@@ -16,7 +16,8 @@ const DTI18N = (() => {
     '+ Pridať záznam':'+ Add entry','Nový záznam':'New entry','Upraviť záznam':'Edit entry',
     'Súkromný lokálny režim':'Private local mode',
     'Slovíčka a pokrok sú uložené len v tomto prehliadači. Google účet a synchronizácia sú plánované na verziu 3.0.':'Vocabulary and progress are stored in this browser only. Google sign-in and sync are planned for version 3.0.',
-    'Dnešné úlohy':'Today’s goals','🎯 Dnešné úlohy':'🎯 Today’s goals',
+    'Dnešné úlohy':'Today’s goals',
+    'Denné úlohy':'Daily goals','🎯 Dnešné úlohy':'🎯 Today’s goals',
     'Každý deň tri splniteľné ciele, bez ručného odškrtávania':'Three achievable goals every day — tracked automatically',
     'INTELIGENTNÉ OPAKOVANIE':'SMART REVIEW','Moje denné':'My daily','Duolingo.':'Duolingo.',
     'Preklady oboma smermi, dopĺňanie fráz a návrat k slovám, ktoré ti ešte nejdú.':'Translation in both directions, sentence completion and review of difficult words.',
@@ -229,6 +230,7 @@ const DTI18N = (() => {
   // generated after IndexedDB loads and after each exercise. Translate these too.
   Object.assign(translations,{
     'Dnešné úlohy':'Today’s goals',
+    'Denné úlohy':'Daily goals',
     'Každý deň tri splniteľné ciele, bez ručného odškrtávania':'Three achievable goals every day — tracked automatically',
     'Nové úlohy každý deň o polnoci podľa miestneho času. Pokrok sa ukladá z odpovedí.':'New challenges every day at local midnight. Progress is based on your answers.',
     'Denný tréning':'Daily practice',
@@ -285,6 +287,8 @@ const DTI18N = (() => {
     'Zopakujeme si to ešte raz.':'Let’s review that again.',
     'Ďalšia otázka →':'Next question →',
     'Množné číslo:':'Plural:',
+    'napr. gehen':'e.g. gehen',
+    'napr. die Bücher':'e.g. die Bücher',
     'Upraviť':'Edit',
     'Zmazať':'Delete',
     'Napíš celý slovesný tvar…':'Type the complete verb form…',
@@ -387,6 +391,237 @@ const DTI18N = (() => {
     'Odomknuté':'Unlocked', '✓ Odomknuté':'✓ Unlocked',
     'Slovesá':'Verbs','Podstatné mená':'Nouns','Frázy a vety':'Phrases and sentences','Ostatné výrazy':'Other expressions',
   });
+  // 2.2.1 complete interface localization: messages, forms, charts and help.
+  Object.assign(translations, {
+  "Anglické učivo – Lekcie 1–3": "English course content — Lessons 1–3",
+  "Importovať angličtinu – Lekcie 1–3": "Import English — Lessons 1–3",
+  "Pripravený balík so 150 prioritnými výrazmi v každej z prvých troch lekcií. Import zachová existujúce slovenské slovíčka aj výsledky.": "A ready-to-import pack with 150 priority expressions in each of the first three lessons. Import preserves your existing vocabulary and learning history.",
+  "Anglické učivo:": "English course content:",
+  "Duolingo sprístupní lekciu až po preložení všetkých 150 prioritných výrazov. Na postup je stále potrebný záverečný test predchádzajúcej lekcie.": "Duolingo unlocks a lesson only when all 150 priority entries have English translations. You must still pass the previous lesson’s final exam.",
+  "Prvé tri prioritné lekcie sú pripravené. Opakovaný import nevymaže progres. Lekcie 4–8 pripravujeme.": "The first three priority lessons are ready. Reimporting will not erase progress. Lessons 4–8 are in preparation.",
+  "Doplň anglické významy všetkých 150 prioritných výrazov v Lekciách 1–3. Pôvodný slovenský slovník a progres zostanú zachované.": "Add English meanings for all 150 priority entries in Lessons 1–3. Your Slovak dictionary and progress will be preserved.",
+  "Deutsch Trainer · Tvoja nemčina": "Deutsch Trainer · Your German",
+  "Deutsch Trainer – osobný slovník a precvičovanie nemčiny.": "Deutsch Trainer — personal German vocabulary and practice.",
+  "Deutsch Trainer, domov": "Deutsch Trainer, home",
+  "Hlavné menu": "Main navigation",
+  "Verzia aplikácie": "App version",
+  "Stiahnuť najnovšiu verziu webových súborov; údaje v slovníku sa nemažú": "Download the latest app files without deleting saved vocabulary",
+  "Hľadať záznamy": "Search entries",
+  "Úrovne lekcie": "Lesson levels",
+  "Rýchla voľba počtu otázok": "Quick question count",
+  "Tri možnosti odpovede": "Three answer options",
+  "Zostavená veta": "Built sentence",
+  "Ponúknuté slová": "Available words",
+  "Štatistiky učenia": "Learning statistics",
+  "Potvrdzovacie slovo": "Confirmation word",
+  "Zavrieť": "Close",
+  "napr. ísť pešo": "e.g. to walk (Slovak: ísť pešo)",
+  "Napr. Begegnungen A2+ – Lekcia 1": "e.g. Begegnungen A2+ — Lesson 1",
+  "Zdravie, Lekcia 5": "Health, Lesson 5",
+  "Išiel som domov.": "Išiel som domov. (Slovak example)",
+  "Výnimky, použitie, predložky...": "Exceptions, usage, prepositions...",
+  "Napíš odpoveď...": "Type your answer...",
+  "Nové slovo · otázka": "New word · question",
+  "Záverečný test lekcie": "Lesson final exam",
+  "Časť učebnice": "Textbook section",
+  "Časť A": "Part A",
+  "Časť B": "Part B",
+  "Časť C": "Part C",
+  "Časť D": "Part D",
+  "Koľko otázok?": "How many questions?",
+  "Počet otázok (ľubovoľné číslo)": "Number of questions (any number)",
+  "Precvičiť všetky vybrané položky": "Practise all selected entries",
+  "Pokročilé možnosti – gramatika, téma, časť učebnice": "Advanced options — grammar, topic and textbook section",
+  "Chcem precvičovať aj gramatiku (Perfekt, Präteritum, členy, množné číslo)": "Include grammar (Perfekt, Präteritum, articles, plural forms)",
+  "Všetky časti A–D": "All sections A–D",
+  "A · Témy a úlohy": "A · Topics and tasks",
+  "B · Voliteľné učivo": "B · Optional material",
+  "C · Gramatika a cvičenia": "C · Grammar and exercises",
+  "D · Opakovanie": "D · Revision",
+  "Napísať odpoveď": "Type an answer",
+  "Kartička – odkryť odpoveď": "Flashcard — reveal answer",
+  "Vybrať z 3 možností (pri prekladoch)": "Choose from 3 answers (translations)",
+  "Výber záznamov": "Entry selection",
+  "Všetky vybrané záznamy": "All selected entries",
+  "Problematické slová": "Difficult words",
+  "Ukážka:": "Example:",
+  "Čím častejšie cvičíš, tým viac vieš.": "The more you practise, the more you learn.",
+  "Pri každom zázname sa sledujú odpovede. Nesprávne zodpovedané slová sa vracajú skôr.": "Your answers are tracked for each entry. Words you miss come back sooner.",
+  "Filtre nemenia ani nemažú slovník. Vyberajú iba otázky do jedného tréningu.": "Filters never change or delete your vocabulary. They only select questions for one session.",
+  "Otázka 1 / 15": "Question 1 / 15",
+  "✳ Duolingo · 1–10 učenie a pestré úlohy · 11–15 opakovanie chýb": "✳ Duolingo · 1–10 learning and varied tasks · 11–15 error review",
+  "🌱 NOVÉ SLOVO · NAJPRV SI HO POZRI": "🌱 NEW WORD · LOOK FIRST",
+  "Prečítaj si oba významy. Keď budeš pripravený, skúsiš ho preložiť bez pomôcky.": "Read both meanings. When ready, try translating without help.",
+  "Táto ukážka sa": "This preview",
+  "nepočíta ako správna odpoveď": "does not count as a correct answer",
+  "Spustiť záverečný test →": "Start final exam →",
+  "Skontrolovať import": "Preview import",
+  "Zastavené": "Stopped",
+  "Na opakovanie": "Due for review",
+  "Všetky úrovne aj záverečný test sú hotové. Ďalšia lekcia je odomknutá.": "All levels and the final exam are complete. The next lesson is unlocked.",
+  "Všetky úrovne sú hotové. Nasleduje záverečný test z celej lekcie.": "All levels are complete. Next is the final exam covering the entire lesson.",
+  "Celá lekcia aj test sú hotové.": "The lesson and final exam are complete.",
+  "Lekcia už je hotová. Môžeš si zopakovať posledný level.": "The lesson is complete. You can repeat the last level.",
+  "Táto lekcia je zamknutá alebo ešte nebola naimportovaná.": "This lesson is locked or has not been imported yet.",
+  "Túto lekciu odomkneš dokončením predošlej lekcie.": "Finish the previous lesson to unlock this one.",
+  "Pre túto lekciu chýba učivo. Najprv importuj slovíčka.": "No content for this lesson. Import vocabulary first.",
+  "Test sa nepodarilo zostaviť.": "Could not create the exam.",
+  "Záverečný test sa nepodarilo uložiť: ": "Could not save final exam: ",
+  "Výsledok úrovne sa nepodarilo uložiť: ": "Could not save level results: ",
+  "Odpoveď sa nepodarilo uložiť: ": "Could not save answer: ",
+  "Záverečný test zatiaľ nebol splnený": "Final exam not yet passed",
+  "🏆 Záverečný test úspešný!": "🏆 Final exam passed!",
+  "Ďalšia lekcia je odomknutá.": "The next lesson is unlocked.",
+  "Na postup potrebuješ minimálne 40 z 50 a aspoň 6 gramatických odpovedí. Môžeš si test zopakovať; každé opakovanie vyberie inú kombináciu.": "You need at least 40 of 50 correct answers, including 6 grammar questions. You can try again with a different set of questions.",
+  "Záverečný test:": "Final exam:",
+  "Výber pokryje preklady, gramatické tvary, členy a vety naprieč lekciou. Odomkne ďalšiu lekciu.": "Questions cover translations, grammar forms, articles and sentences throughout the lesson. Passing unlocks the next lesson.",
+  "🏁 Záverečný test · 50 otázok · 80 % úspešnosť a aspoň 6 správnych gramatických úloh": "🏁 Final exam · 50 questions · 80% correct and at least 6 grammar answers",
+  "50 zmiešaných úloh zo všetkých tém danej lekcie. Na postup potrebuješ 40 správnych odpovedí, vrátane aspoň šiestich gramatických.": "50 mixed questions from the entire lesson. You need at least 40 correct, including 6 grammar answers.",
+  "Precvičovanie z učebnice A2+: 5 nových výrazov, vyvážené opakovanie známych aj chybných odpovedí a pravidelná gramatika.": "Practice from the A2+ textbook: 5 new expressions, balanced review of mastered and missed words, and regular grammar.",
+  "✳ Duolingo · 1–10 učenie a pestré úlohy · 11–15 vyvážené opakovanie (aj známe slová)": "✳ Duolingo · 1–10 learning and varied tasks · 11–15 balanced review (including known words)",
+  "Zopakujeme si to ešte raz": "Let’s practise this again",
+  "Odpoveď je uznaná. Pozri si správny nemecký zápis vyššie.": "Your answer was accepted. See the standard German spelling above.",
+  "Uznávame aj:": "Also accepted:",
+  "Najprv napíš svoju odpoveď.": "Enter your answer first.",
+  "Tento pár nesedí. Skús iný slovenský význam.": "Those two do not match. Try another translation.",
+  "Tu sa bude skladať tvoja veta…": "Build your sentence here…",
+  "Správne páry:": "Correct pairs:",
+  "prvé precvičenie": "first practice",
+  "záverečné opakovanie": "final review",
+  "záverečný test lekcie": "lesson final exam",
+  "skús odpovedať": "try an answer",
+  "vyber odpoveď": "choose an answer",
+  "Nový gramatický tvar. Najprv si ho pozri, potom ho skúsiš napísať.": "New grammar form. Study it first, then try writing it.",
+  "Zapamätaj si význam. Perfekt a Präteritum si začneš precvičovať pri opakovaní v ďalších leveloch.": "Remember the meaning. You will practise Perfekt and Präteritum when reviewing in later levels.",
+  "Napíš celý slovesný tvar…": "Type the complete verb form…",
+  "Všetkých päť správnych dvojíc": "All five correct pairs",
+  "SPOJ 5 DVOJÍC": "MATCH 5 PAIRS",
+  "Spoj nemecké výrazy s ich slovenským významom.": "Match the German expressions with their translations.",
+  "Poskladaj nemecký preklad slovenskej vety z ponúknutých slov. Dve slová sú navyše.": "Build the German translation using the tiles. Two extra words are provided.",
+  "DOPLŇ CHÝBAJÚCE NEMECKÉ SLOVO": "FILL IN THE MISSING GERMAN WORD",
+  "DOPLŇ CHÝBAJÚCE SLOVENSKÉ SLOVO": "FILL IN THE MISSING TRANSLATION WORD",
+  "SKLOŇOVANIE URČITÉHO ČLENA": "DEFINITE ARTICLE CASE FORM",
+  "Napíš iba člen.": "Type only the article.",
+  "Napíš der, die alebo das.": "Type der, die or das.",
+  "Napíš množné číslo aj s členom, napríklad die Bücher.": "Type the plural with its article, e.g. die Bücher.",
+  "Prelož nemecké podstatné meno do slovenčiny.": "Translate the German noun into your language.",
+  "Prelož nemecký výraz alebo vetu do slovenčiny.": "Translate the German word or sentence into your language.",
+  "Napíš nemecké slovo aj s členom.": "Type the German word including its article.",
+  "Napíš nemecký preklad.": "Type the German translation.",
+  "Vyber správny slovenský preklad.": "Choose the correct translation.",
+  "Vyber správny nemecký preklad.": "Choose the correct German translation.",
+  "Hádať členy (iba podstatné mená)": "Guess articles (nouns only)",
+  "Množné číslo (iba podstatné mená)": "Plural form (nouns only)",
+  "Präteritum (iba slovesá)": "Präteritum (verbs only)",
+  "Perfekt (iba slovesá)": "Perfekt (verbs only)",
+  "Zmiešaná gramatika (voliteľne)": "Mixed grammar (optional)",
+  "Zmiešané otázky na členy, časy a množné číslo": "Mixed questions about articles, verb tenses and plurals",
+  "Napíš CELÝ tvar v Präterite pre er/sie/es": "Type the COMPLETE er/sie/es Präteritum form",
+  "Napíš CELÝ tvar v Perfekte pre er/sie/es": "Type the COMPLETE er/sie/es Perfekt form",
+  "Databáza je otvorená v inom okne.": "The database is open in another tab.",
+  "Neplatný záznam.": "Invalid entry.",
+  "Neznámy typ záznamu: ": "Unknown entry type: ",
+  "Každý záznam musí obsahovať „de“ aj „sk“.": "Every entry must contain both “de” and “sk”.",
+  "Takýto záznam už v slovníku existuje.": "This entry already exists in your vocabulary.",
+  "Záznam bol upravený.": "Entry updated.",
+  "Záznam bol uložený.": "Entry saved.",
+  "Záznam sa nepodarilo uložiť.": "Could not save entry.",
+  "Záznam bol zmazaný.": "Entry deleted.",
+  "Naozaj zmazať": "Do you really want to delete",
+  "Túto akciu nemožno vrátiť späť.": "This action cannot be undone.",
+  "Nahrané": "Imported",
+  "Zatiaľ žiadne chyby. Začni prvým tréningom.": "No mistakes yet. Start your first practice round.",
+  "Znovu načítať súbory aplikácie? Slovník ani výsledky učenia sa tým nevymažú.": "Reload the app files? Your vocabulary and learning results will not be deleted.",
+  "Aktualizácia cache:": "Cache refresh:",
+  "Prompt je skopírovaný. Vlož ho do ChatGPT a doplň zoznam slov.": "Prompt copied. Paste it into ChatGPT and add your words.",
+  "Automatické kopírovanie nie je dostupné. Prompt je označený, skopíruj ho pomocou Ctrl+C.": "Automatic copying is unavailable. The prompt is selected; copy it with Ctrl+C.",
+  "Neplatný JSON. Skontroluj, či neobsahuje markdown ``` alebo vysvetľujúci text.": "Invalid JSON. Remove Markdown code fences and explanatory text.",
+  "JSON je prázdny.": "The JSON is empty.",
+  "Tento súbor nie je určený pre Deutsch Trainer.": "This file is not a Deutsch Trainer import.",
+  "Súbor pochádza z novšej verzie aplikácie.": "This file was created with a newer version of the app.",
+  "Chýba neprázdne pole \"entries\".": "The “entries” array is missing or empty.",
+  "Maximálne 10 000 záznamov na jeden import.": "The limit is 10,000 entries per import.",
+  "Kontrola úspešná ✓": "Import preview successful ✓",
+  "Celkom:": "Total:",
+  "nových:": "new:",
+  "existujúcich / opakovaných:": "existing / duplicates:",
+  "Existujúce údaje zostanú zachované; doplnia sa len prázdne polia a nové kategórie.": "Existing data is preserved; only empty fields and new tags are added.",
+  "Potvrdiť import": "Confirm import",
+  "Import sa nepodarilo dokončiť: ": "Import failed: ",
+  "Import dokončený:": "Import complete:",
+  "Databáza nie je dostupná.": "Database unavailable.",
+  "Vymazať celú databázu?": "Delete the entire database?",
+  "Vynulovať výsledky učenia?": "Reset learning progress?",
+  "Natrvalo sa zmažú všetky slovíčka, importované lekcie, odpovede, štatistiky, levely aj odznaky v tomto prehliadači. Aplikácia zostane nainštalovaná, ale slovník bude prázdny.": "All vocabulary, imported lessons, answers, statistics, levels and badges in this browser will be permanently deleted. The app will stay installed, but your vocabulary will be empty.",
+  "Zmaže sa celá história odpovedí, úspešnosť, opakovacie termíny, odznaky a dokončené levely. Všetky slovíčka, preklady, kategórie a lekcie zostanú zachované.": "Your answer history, accuracy, review schedule, badges and completed levels will be cleared. Vocabulary, translations, tags and lessons will remain.",
+  "Vymazať všetko": "Delete everything",
+  "Vynulovať progres": "Reset progress",
+  "Zlyhala databázová transakcia.": "Database transaction failed.",
+  "Transakcia bola zrušená.": "The transaction was cancelled.",
+  "Databáza bola vymazaná. Teraz importuj nový JSON slovník a začni od Levelu 1.": "Database deleted. Import a new JSON vocabulary file and start from Level 1.",
+  "Progres je vynulovaný. Slovník zostal zachovaný a začínaš od Levelu 1.": "Progress reset. Your vocabulary is preserved and you can restart at Level 1.",
+  "Reset sa nepodarilo dokončiť: ": "Reset failed: ",
+  "Záloha bola pripravená na stiahnutie. Ulož ju na bezpečné miesto.": "Backup is ready to download. Keep it in a safe place.",
+  "Importovať 407 rôznych prioritných záznamov so všetkými 150 anglickými významami pre Lekcie 1–3? Slovník aj progres zostanú zachované.": "Import 407 unique entries covering all 150 priority English meanings in Lessons 1–3? Your vocabulary and progress will be preserved.",
+  "Balík anglických lekcií sa nenašiel.": "English lesson pack not found.",
+  "Ukážkový súbor sa nepodarilo načítať.": "Could not load sample entries.",
+  "Súbor je príliš veľký (max. 8 MB).": "The file is too large (maximum 8 MB).",
+  "Súbor bol načítaný. Teraz klikni na Skontrolovať import.": "File loaded. Select Preview import to continue.",
+  "Súbor sa nepodarilo prečítať: ": "Could not read the file: ",
+  "Tento prehliadač nepodporuje IndexedDB. Použi aktuálny Chrome, Firefox alebo Edge.": "This browser does not support IndexedDB. Use a current version of Chrome, Firefox or Edge.",
+  "Nedá sa otvoriť lokálna databáza: ": "Cannot open the local database: ",
+  "Osvojená slovná zásoba": "Mastered vocabulary",
+  "Aktuálny slovník má": "Your vocabulary contains",
+  "Na diamant potrebuješ importovať aspoň 2 500 a skutočne si ich osvojiť.": "To earn Diamond, import and truly master at least 2,500 entries.",
+  "Míľniky, rekordy, skutočne osvojené kategórie a špeciálne výzvy.": "Milestones, personal records, mastered categories and special challenges.",
+  "Zatiaľ nemáš uzavretú sériu. Tvoj rekord zostane zachovaný aj po prestávke.": "You have no completed streaks yet. Your record will be saved after a break.",
+  "💎 Diamant získaný!": "💎 Diamond unlocked!",
+  "Všetky úspechy": "All achievements",
+  "Zobraziť všetky": "Show all",
+  "Učebnica / lekcia": "Textbook / lesson",
+  "Tvoja nemčina": "Your German",
+  "Osobná učebnica": "My learning space"
+});
+  Object.assign(translations, {
+  "Fráza / veta": "Phrase / sentence",
+  "Slovíčko": "Word",
+  "Neznámy typ záznamu:": "Unknown entry type:",
+  "Základné L": "Core L",
+  "Bez priradenej lekcie": "Unassigned lesson",
+  "Anglický preklad zatiaľ nie je dostupný": "English translation not available yet",
+  "Vyber platný počet otázok a dostupné učivo.": "Choose a valid number of questions and available content.",
+  "✓ Správne!": "✓ Correct!",
+  "Duolingo · Záverečný test": "Duolingo · Final exam",
+  "Všetky úrovne aj záverečný test sú hotové.": "All levels and the final exam are complete.",
+  "Zopakujeme si to ešte raz": "Let’s practise this again",
+  "Mazanie zlyhalo:": "Deletion failed:",
+  "Uznávame aj:": "Also accepted:",
+  "Pre túto kombináciu nie sú otázky. Zmeň typ učiva alebo smer precvičovania.": "No questions are available. Change the category or translation direction.",
+  "Správne:": "Correct:",
+  "gramatické otázky:": "grammar questions:",
+  "Chyby": "Mistakes",
+  "× chyba": "× mistakes",
+  "Výraz sa započíta až po opakovanom samostatnom správnom preklade oboma smermi aspoň v dvoch rôznych dňoch; výber z možností nestačí.": "An expression counts as mastered only after correct typed translations in both directions on at least two different days. Multiple-choice answers alone do not count.",
+  "Všetky úspechy": "All achievements",
+  "Záverečný test": "Final exam",
+  "záverečný test": "final exam",
+  "Podstatné mená": "Nouns",
+  "Obsah": "Contents",
+  "Zostávajúce úlohy": "Remaining tasks",
+  "📚 Osvojená slovná zásoba": "📚 Mastered vocabulary",
+  "Préteritum": "Präteritum",
+  "Dnes otázok": "Questions today",
+  "Všetkých päť správnych dvojíc": "All five matching pairs",
+  "Spoj päť dvojíc": "Match five pairs",
+  "Pridať slovíčko": "Add word",
+  "Počítajú sa automaticky z dnešných odpovedí. Splnený deň sa započítava do dlhodobých úspechov.": "Automatically calculated from today’s answers. Completed days count towards long-term achievements.",
+  "Všetky úrovne": "All levels",
+  "Pri každom zázname sa sledujú odpovede. Nesprávne zodpovedané slová sa vracajú skôr.": "Your answers are tracked for each entry. Words you miss come back sooner.",
+  "na opakovanie": "due for review",
+  "Množné číslo:": "Plural:",
+  "áno": "yes",
+  "nie": "no"
+});
   function englishDay(n){return n===1?'day':'days';}
   function englishAnswer(n){return n===1?'answer':'answers';}
   const dynamicPatterns=[
@@ -411,6 +646,59 @@ const DTI18N = (() => {
   function translateDynamic(text){
     let t=text;
     for(const [rx,convert] of dynamicPatterns){const match=rx.exec(t);if(match)return convert(match);}
+    // 2.2.1 dynamic text generated by lessons, exercise results and the importer.
+    let match;
+    if((match=/^Anglické učivo: (\d+) \/ (\d+) záznamov slovníka$/.exec(t)))return `English course content: ${match[1]} / ${match[2]} vocabulary entries`;
+    if((match=/^Časť ([A-D])(?:\s+(.*))?$/.exec(t)))return `Part ${match[1]}${match[2]?' '+match[2]:''}`;
+    if((match=/^Správne páry: (\d+) \/ 5$/.exec(t)))return `Correct pairs: ${match[1]} / 5`;
+    if((match=/^Otázka (\d+) \/ (\d+)(.*)$/.exec(t)))return `Question ${match[1]} / ${match[2]}${match[3].replace('prvé precvičenie','first practice').replace('záverečné opakovanie','final review').replace('záverečný test lekcie','lesson final exam')}`;
+    if((match=/^Zoznám sa so slovom · otázka (\d+) \/ (\d+)$/.exec(t)))return `Meet this word · question ${match[1]} / ${match[2]}`;
+    if((match=/^Celá veta po slovensky: ([\s\S]+)\nVyber chýbajúce nemecké slovo\.$/.exec(t)))return `Full sentence in Slovak: ${match[1]}\nChoose the missing German word.`;
+    if((match=/^Celá veta po slovensky: ([\s\S]+)\nDoplň jedno slovo do nemeckej vety \((\d+|\?) písmen\)\.$/.exec(t)))return `Full sentence in Slovak: ${match[1]}\nFill in one German word (${match[2]} letters).`;
+    if((match=/^Celá veta po nemecky: ([\s\S]+)\nDoplň jedno slovo do slovenskej vety\.$/.exec(t)))return `Full German sentence: ${match[1]}\nFill in one word in the translation.`;
+    if((match=/^Aký určitý člen má slovo „(.+)“ v (datíve \(3\. páde\)|akuzatíve \(4\. páde\))\? Napíš iba člen\.$/.exec(t)))return `Which definite article does “${match[1]}” take in the ${match[2].startsWith('datíve')?'dative':'accusative'}? Type only the article.`;
+    if((match=/^Aký člen má slovo „(.+)“\?$/.exec(t)))return `What is the article for “${match[1]}”?`;
+    if((match=/^Aké je množné číslo slova „(.+)“\?$/.exec(t)))return `What is the plural of “${match[1]}”?`;
+    if((match=/^Napíš CELÝ tvar v Präterite pre er\/sie\/es \((.*)\)\. Pri zvratných a odlučiteľných slovesách napíš aj „sich“ a oddelenú predponu\. Nepridávaj podmet er\/sie\/es\.$/.exec(t)))return `Write the COMPLETE third-person singular Präteritum form (${match[1]}). Include reflexive pronouns and separated prefixes when needed. Do not write er/sie/es.`;
+    if((match=/^Napíš CELÝ tvar v Perfekte pre er\/sie\/es \((.*)\): pomocné sloveso haben\/sein, prípadné „sich“ a Partizip II\. Príklad: ist gegangen\. Nepridávaj podmet er\/sie\/es\.$/.exec(t)))return `Write the COMPLETE third-person singular Perfekt form (${match[1]}): the auxiliary haben/sein, any reflexive pronoun and Partizip II. Example: ist gegangen. Do not write er/sie/es.`;
+    if((match=/^Správne odpovede: (\d+) z (\d+) \(\d+ %\)\.$/.exec(t)))return `Correct answers: ${match[1]} of ${match[2]} (${match[3]}).`;
+    if((match=/^Pridaných (\d+) ukážkových záznamov\. Môžeš ich upravovať alebo zmazať\.$/.exec(t)))return `Added ${match[1]} sample entries. You can edit or delete them.`;
+    if(t.startsWith('Naozaj zmazať „'))return t.replace('Naozaj zmazať „','Delete “').replace('“? Túto akciu nemožno vrátiť späť.','”? This cannot be undone.');
+    if(t.startsWith('Záznam ') && t.includes(':'))return t.replace(/^Záznam (\d+):/,'Entry $1:');
+    if(t.startsWith('Vybraný súbor: '))return t.replace('Vybraný súbor: ','Selected file: ');
+    if(t.startsWith('Import dokončený:'))return t.replace('Import dokončený:','Import complete:').replace(' nových, ',' new, ').replace(' doplnených, ',' updated, ').replace(' bez zmeny.',' unchanged.');
+    if(t.startsWith('Úroveň ') && t.includes(' zatiaľ nie je dokončená'))return t.replace(/^Úroveň (\d+) zatiaľ nie je dokončená/,'Level $1 is not complete yet');
+    if(t.startsWith('Všetkých ') && t.includes('Teraz absolvuj záverečný test'))return t.replace('Všetkých ','All ').replace(' úrovní máš hotových. Teraz absolvuj záverečný test 50 otázok (minimálne 40 správnych a 6 správnych gramatických úloh).',' levels completed. Now take the 50-question final exam (at least 40 correct, including 6 grammar answers).');
+    if(t.startsWith('Aktuálny slovník má '))return t.replace('Aktuálny slovník má ','Your vocabulary contains ').replace(' záznamov. Na diamant potrebuješ importovať aspoň 2 500 a skutočne si ich osvojiť.',' entries. To earn Diamond, import and truly master at least 2,500 entries.');
+    if(t.startsWith('Záverečný test: ') && t.includes(' otázok zo všetkých '))return t.replace('Záverečný test: ','Final exam: ').replace(' otázok zo všetkých ',' questions covering all ').replace(' výrazov',' expressions');
+    if(t.startsWith('Správne: ') && t.includes('gramatické otázky:'))return t.replace('Správne: ','Correct: ').replace('gramatické otázky:','grammar questions:');
+    if((match=/^(\d+)× chyba$/.exec(t)))return `${match[1]}× mistakes`;
+    if(t.startsWith('Množné číslo: '))return 'Plural: '+t.slice('Množné číslo: '.length);
+    if((match=/^(.+?) → \[napíšeš: (.+)\]$/.exec(t)))return `${match[1]} → [type: ${match[2]}]`;
+    if((match=/^(.+?) → \[napíšeš po nemecky: (.+)\]$/.exec(t)))return `${match[1]} → [type in German: ${match[2]}]`;
+    if(t.includes(' (náhodný smer)'))return t.replace(' (náhodný smer)',' (random direction)');
+    if((match=/^Predchádzajúce série: ([\s\S]+)$/.exec(t)))return `Previous streaks: ${match[1].replace(/(\d+) dní/g,(_,n)=>`${n} ${englishDay(Number(n))}`)}`;
+    if(t.startsWith('Aktuálny slovník má '))return t.replace('Aktuálny slovník má ','Your vocabulary contains ').replace(' záznamov. Na diamant potrebuješ importovať aspoň 2 500 a skutočne si ich osvojiť.',' entries. To earn Diamond, import and truly master at least 2,500 entries.');
+    // Error prefixes contain original browser/IndexedDB exception messages.
+    for(const [sk,en] of [
+      ['Odpoveď sa nepodarilo uložiť:','Could not save the answer:'],
+      ['Výsledok úrovne sa nepodarilo uložiť:','Could not save level results:'],
+      ['Záverečný test sa nepodarilo uložiť:','Could not save the final exam:'],
+      ['Reset sa nepodarilo dokončiť:','Reset failed:'],
+      ['Súbor sa nepodarilo prečítať:','Could not read the file:'],
+      ['Nedá sa otvoriť lokálna databáza:','Cannot open the local database:'],
+      ['Import sa nepodarilo dokončiť:','Import failed:'],
+      ['Mazanie zlyhalo:','Deletion failed:'],
+      ['Záznam sa nepodarilo uložiť:','Could not save entry:']
+    ])if(t.startsWith(sk))return en+t.slice(sk.length);
+    if((match=/^(\d+) z (\d+) zostávajúcich$/.exec(t)))return `${match[1]} of ${match[2]} remaining`;
+    if((match=/^Kontrola úspešná ✓$/.exec(t)))return 'Import preview successful ✓';
+    if((match=/^Celkom: (\d+) položiek · nových: (\d+) · existujúcich \/ opakovaných: (\d+)\.$/.exec(t)))return `Total: ${match[1]} entries · new: ${match[2]} · existing/duplicates: ${match[3]}.`;
+    if((match=/^Zobraziť ďalšie \((\d+) z (\d+) zostávajúcich\)$/.exec(t)))return `Show more (${match[1]} of ${match[2]} remaining)`;
+    if((match=/^Správne: (\d+) \/ (\d+), gramatické otázky: (\d+) \/ (\d+)\.$/.exec(t)))return `Correct: ${match[1]} / ${match[2]}, grammar questions: ${match[3]} / ${match[4]}.`;
+    if((match=/^(\d+) \/ (\d+) výrazov · (\d+) v slovníku$/.exec(t)))return `${match[1]} / ${match[2]} expressions · ${match[3]} in the library`;
+    if((match=/^(\d+) \/ (\d+) úspechov$/.exec(t)))return `${match[1]} / ${match[2]} achievements`;
+    if((match=/^(\d+) \/ (\d+) skutočne osvojených · opakované písanie oboma smermi počas viacerých dní$/.exec(t)))return `${match[1]} / ${match[2]} truly mastered · repeated typed translation in both directions across multiple days`;
     // These fragments are composed dynamically rather than stored as complete sentences.
     if(/\d+\s+vybran|\d+\s+dostupn/.test(t)){
       t=t.replace(/(\d+)\s+vybran(?:ý záznam|é záznamy|ých záznamov)/g,'$1 selected entries')
@@ -461,10 +749,17 @@ const DTI18N = (() => {
     if(t.startsWith('Priebežne precvičuješ '))t=t.replace(/^Priebežne precvičuješ (\d+) výrazov vrátane (\d+) slovies\. Od úrovne 3 sú pravidelné aj otázky na Perfekt, Präteritum a skloňovanie členov\.$/, 'You are practising $1 expressions, including $2 verbs. From Level 3 onwards, you will also practise Perfekt, Präteritum and definite-article cases.');
     if(t.startsWith('Lekcia '))t=t.replace(/^Lekcia (\d+)/,'Lesson $1').replace('zatiaľ nenahraté','not imported').replace('anglické preklady chýbajú','English translations missing').replace('úrovní','levels').replace('čaká test','final exam due').replace(', hotovo',', complete');
     if(t.startsWith('Aktuálne: úroveň ') && t.includes('Na postup potrebuješ'))t=t.replace(/^Aktuálne: úroveň (\d+) z (\d+)\. /,'Current: Level $1 of $2. ').replace('Na postup potrebuješ 12 z 15 správnych odpovedí. Na ďalšiu lekciu treba aj záverečný test.','You need 12 of 15 correct answers to advance. The next lesson also requires a final exam.');
+    // Translate interleaved markup text through exact UI fragments only.
+    if(t.startsWith('Na postup potrebuješ aspoň '))return t.replace('Na postup potrebuješ aspoň ','You need at least ').replace(' správnych odpovedí z 15. Zopakuj rovnakú úroveň.',' correct answers out of 15. Repeat this level.');
+    if(t.startsWith('Môžeš pokračovať na úroveň '))return t.replace('Môžeš pokračovať na úroveň ','You can continue to Level ');
+    if(t.includes(' dokončená!')&&t.startsWith('✓ Úroveň '))return t.replace('✓ Úroveň ','✓ Level ').replace(' dokončená!',' completed!');
+    if(t.startsWith('Aktuálne: úroveň '))return t.replace(/^Aktuálne: úroveň (\d+) z (\d+)/,'Current: Level $1 of $2').replace('Na postup potrebuješ 12 z 15 správnych odpovedí. Na ďalšiu lekciu treba aj záverečný test.','You need 12 of 15 correct to advance. The next lesson also requires a final exam.');
+    if(t.includes(' · záverečný test lekcie'))return t.replace(' · záverečný test lekcie',' · lesson final exam');
+    if(t.endsWith(' záznamov slovníka') && t.startsWith('Anglické učivo:'))return t.replace('Anglické učivo:','English course content:').replace(' záznamov slovníka',' vocabulary entries');
     return t;
   }
   const keys={interface_language:'Interface',translation_language:'Translations'};
-  const originals=new WeakMap();let applying=false;
+  const originals=new WeakMap(), originalAttributes=new WeakMap();let applying=false;
   function translateText(text){
     const trimmed=String(text||'').trim();
     if(!trimmed)return text;
@@ -472,7 +767,7 @@ const DTI18N = (() => {
     return translated===trimmed?text:String(text).replace(trimmed,translated);
   }
   function skipElement(el){
-    return !el || !!el.closest('script,style,textarea,.entry-translation,.entry-name,.match-button,.answer-result,#introGerman,#introSlovak,.question-word,.choice-answer,.choice-answers,.builder-bank,.builder-chosen');
+    return !el || !!el.closest('script,style,textarea,.entry-translation,.entry-name,.match-button,#answerResult strong,#introGerman,#introSlovak,.question-word,.choice-answer,.choice-answers,.builder-bank,.builder-chosen');
   }
   function visit(root){
     if(!root || !document?.createTreeWalker || applying)return;
@@ -495,15 +790,23 @@ const DTI18N = (() => {
       document.querySelectorAll('[data-i18n]').forEach(el=>{const key=el.dataset.i18n;if(keys[key]){const desired=ui==='en'?keys[key]:({interface_language:'Rozhranie',translation_language:'Preklady'})[key];if(el.textContent!==desired)el.textContent=desired;}});
       // Attributes are not text nodes and need independent localization.
       document.querySelectorAll('[placeholder],[title],[aria-label]').forEach(el=>{
+        let values=originalAttributes.get(el);
+        if(!values){values={};originalAttributes.set(el,values);}
         for(const name of ['placeholder','title','aria-label']){
           if(!el.hasAttribute(name))continue;
-          const key='data-original-'+name;
-          const source=el.hasAttribute(key)?el.getAttribute(key):el.getAttribute(name);
-          if(!el.hasAttribute(key))el.setAttribute(key,source);
+          const current=el.getAttribute(name);
+          const old=values[name];
+          // Applications may update tooltips and placeholders after loading.
+          const source=(!old || current!==old.output)?current:old.source;
           const next=ui==='en'?translateText(source):source;
-          if(el.getAttribute(name)!==next)el.setAttribute(name,next);
+          values[name]={source,output:next};
+          if(current!==next)el.setAttribute(name,next);
         }
       });
+      const pageTitle='Deutsch Trainer · Tvoja nemčina';
+      document.title=ui==='en'?translateText(pageTitle):pageTitle;
+      const description=document.querySelector('meta[name="description"]');
+      if(description)description.content=ui==='en'?translateText('Deutsch Trainer – osobný slovník a precvičovanie nemčiny.'):'Deutsch Trainer – osobný slovník a precvičovanie nemčiny.';
       document.documentElement.lang=ui;
     }finally{applying=false;}
   }

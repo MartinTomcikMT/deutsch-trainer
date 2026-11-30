@@ -1,10 +1,10 @@
-/* Deutsch Trainer 2.2 – balanced spaced review, grammar, exams, lifelong badges. */
+/* Deutsch Trainer 2.2.1 – balanced spaced review, grammar, exams, lifelong badges. */
 'use strict';
 
 const DB_NAME = 'deutsch-trainer-v1';
 const DB_VERSION = 3;
 const DATA_FORMAT = 'deutsch-trainer';
-const APP_VERSION = '2.2';
+const APP_VERSION = '2.2.1';
 const DATA_VERSION = 1;
 const entryFields = ['type','de','sk','en','exampleEn','article','plural','preterite','perfect','auxiliary','exampleDe','exampleSk','level','lesson','notes'];
 const typeLabels = {verb:'Sloveso',noun:'Podstatné meno',phrase:'Fráza / veta',other:'Slovíčko'};
@@ -27,6 +27,7 @@ function escapeHtml(value) {
   return String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 }
 function uid() { return (globalThis.crypto && crypto.randomUUID) ? crypto.randomUUID() : `${Date.now()}-${Math.random().toString(36).slice(2)}`; }
+function confirmLocalized(message){return window.confirm(DTI18N.getUiLanguage()==='en'?DTI18N.translateText(message):message);}
 function notify(message, error = false) {
   const target = $('notice');
   target.textContent = message;
@@ -506,7 +507,7 @@ async function handleEntrySave(event){
 }
 async function deleteEntry(id){
   const e=entries.find(x=>x.id===id);if(!e)return;
-  if(!confirm(`Naozaj zmazať „${displayName(e)}“? Túto akciu nemožno vrátiť späť.`))return;
+  if(!confirmLocalized(`Naozaj zmazať „${displayName(e)}“? Túto akciu nemožno vrátiť späť.`))return;
   try{await dbDelete('entries',id);await reloadData();notify('Záznam bol zmazaný.');}catch(err){notify('Mazanie zlyhalo: '+err.message,true);}
 }
 function correctAnswer(e,kind,task=null){
@@ -1079,7 +1080,7 @@ function renderLearningStats(){
   renderAchievements();
 }
 async function refreshApp(){
-  const confirmed=confirm('Znovu načítať súbory aplikácie? Slovník ani výsledky učenia sa tým nevymažú.');
+  const confirmed=confirmLocalized('Znovu načítať súbory aplikácie? Slovník ani výsledky učenia sa tým nevymažú.');
   if(!confirmed)return;
   try{
     if('serviceWorker' in navigator){const r=await navigator.serviceWorker.getRegistration();if(r)await r.update();}
@@ -1088,7 +1089,8 @@ async function refreshApp(){
   const url=new URL(window.location.href);url.searchParams.set('dt_reload',Date.now().toString());window.location.replace(url.href);
 }
 
-const CHATGPT_PROMPT=`Priprav mi import do webovej aplikácie Deutsch Trainer 2.2 z nasledujúcich nemeckých slovíčok a viet. Vráť IBA validný JSON, bez markdown bloku a bez vysvetlení. Štruktúra: {"format":"deutsch-trainer","version":1,"entries":[{"type":"verb","de":"gehen","sk":"ísť pešo","en":"to go; to walk","preterite":"ging","perfect":"ist gegangen","auxiliary":"sein","level":"A1","tags":["Pohyb"],"exampleDe":"Ich gehe nach Hause.","exampleSk":"Idem domov.","exampleEn":"I am going home.","notes":""}]}. Povolené typy: verb, noun, phrase, other. Pri podstatných menách ulož základný tvar BEZ člena do "de" a člen zvlášť do "article" (der/die/das), množné číslo do "plural" (napr. "die Häuser"). Pri slovesách používaj Präteritum pre er/sie/es (napr. ging) a Perfekt pre er/sie/es (napr. ist gegangen). Nepíš vymyslené tvary, pri neistote nechaj voliteľné pole prázdne. Každá položka musí mať type, de, sk. Ak ide o učivo z lekcie, priraď každému záznamu rovnaké pole lesson, napríklad "Begegnungen A2+ – Lekcia 2"; toto pole je dôležité pre filtrovanie tréningu podľa lekcií. Ďalšie voliteľné polia: en (anglický význam), exampleEn (anglický príklad), alternativesEn, article, plural, preterite, perfect, auxiliary, exampleDe, exampleSk, notes, level, lesson, lessons, tags, alternatives. Pri kvalitne overených prekladoch doplň angličtinu do poľa en. Pri neistote nechaj anglické pole prázdne. Tu je môj zoznam:\n\n`;
+const CHATGPT_PROMPT=`Priprav mi import do webovej aplikácie Deutsch Trainer 2.2.1 z nasledujúcich nemeckých slovíčok a viet. Vráť IBA validný JSON, bez markdown bloku a bez vysvetlení. Štruktúra: {"format":"deutsch-trainer","version":1,"entries":[{"type":"verb","de":"gehen","sk":"ísť pešo","en":"to go; to walk","preterite":"ging","perfect":"ist gegangen","auxiliary":"sein","level":"A1","tags":["Pohyb"],"exampleDe":"Ich gehe nach Hause.","exampleSk":"Idem domov.","exampleEn":"I am going home.","notes":""}]}. Povolené typy: verb, noun, phrase, other. Pri podstatných menách ulož základný tvar BEZ člena do "de" a člen zvlášť do "article" (der/die/das), množné číslo do "plural" (napr. "die Häuser"). Pri slovesách používaj Präteritum pre er/sie/es (napr. ging) a Perfekt pre er/sie/es (napr. ist gegangen). Nepíš vymyslené tvary, pri neistote nechaj voliteľné pole prázdne. Každá položka musí mať type, de, sk. Ak ide o učivo z lekcie, priraď každému záznamu rovnaké pole lesson, napríklad "Begegnungen A2+ – Lekcia 2"; toto pole je dôležité pre filtrovanie tréningu podľa lekcií. Ďalšie voliteľné polia: en (anglický význam), exampleEn (anglický príklad), alternativesEn, article, plural, preterite, perfect, auxiliary, exampleDe, exampleSk, notes, level, lesson, lessons, tags, alternatives. Pri kvalitne overených prekladoch doplň angličtinu do poľa en. Pri neistote nechaj anglické pole prázdne. Tu je môj zoznam:\n\n`;
+const CHATGPT_PROMPT_EN=`Prepare a valid JSON import for the Deutsch Trainer 2.2.1 web app from the German vocabulary and sentences listed below. Return ONLY valid JSON, with no Markdown fences or explanation. Use this schema: {"format":"deutsch-trainer","version":1,"entries":[{"type":"verb","de":"gehen","sk":"ísť pešo","en":"to go; to walk","preterite":"ging","perfect":"ist gegangen","auxiliary":"sein","level":"A1","tags":["Pohyb"],"exampleDe":"Ich gehe nach Hause.","exampleSk":"Idem domov.","exampleEn":"I am going home."}]}. Supported types: verb, noun, phrase, other. German nouns: save the base noun WITHOUT its article in de, put der/die/das in article and plural with article in plural (e.g. die Häuser). Verbs: use the er/sie/es forms in Präteritum and Perfekt; do not invent forms. Each entry must include type, de and sk; generate a reliable Slovak meaning in sk for database compatibility even if I am studying from English. Include the English meaning in en, the example in exampleEn and optional alternative meanings in alternativesEn. The German sentence can be in exampleDe, the Slovak one in exampleSk. Other optional fields: notes, level, lesson, lessons, tags, alternatives, auxiliary. For textbook entries, assign a consistent lesson field (e.g. Begegnungen A2+ – Lekcia 2), as the app uses it for lesson filters. Do not invent uncertain meanings; omit optional fields when unverified. Here is my vocabulary list:\n\n`;
 async function copyText(text){
   try{await navigator.clipboard.writeText(text);notify('Prompt je skopírovaný. Vlož ho do ChatGPT a doplň zoznam slov.');}
   catch{const el=$('jsonInput');el.value=text;el.focus();el.select();notify('Automatické kopírovanie nie je dostupné. Prompt je označený, skopíruj ho pomocou Ctrl+C.');}
@@ -1303,7 +1305,7 @@ function bind(){
   $('nextQuestionBtn').addEventListener('click',nextQuestion);
   $('practiceAgainBtn').addEventListener('click',()=>{const s=quiz?.style;resetPractice();if(s==='duo')startDuolingo();else startPractice();});
   $('practiceHomeBtn').addEventListener('click',()=>{resetPractice();switchPage('domov');});
-  $('copyPromptBtn').addEventListener('click',()=>copyText(CHATGPT_PROMPT));
+  $('copyPromptBtn').addEventListener('click',()=>copyText(DTI18N.getUiLanguage()==='en'?CHATGPT_PROMPT_EN:CHATGPT_PROMPT));
   $('jsonInput').addEventListener('input',()=>{importPending=null;$('importPreview').classList.add('hidden');});
   $('jsonFile').addEventListener('change',handleFile);
   $('previewImportBtn').addEventListener('click',previewImport);

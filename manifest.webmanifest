@@ -1,15 +1,25 @@
 {
-  "name": "Deutsch Trainer – moja nemčina",
+  "name": "Deutsch Trainer — German language learning",
   "short_name": "Deutsch Trainer",
-  "description": "Osobný slovník a precvičovanie nemčiny A1–B2.",
-  "lang": "sk",
+  "description": "German vocabulary, practice and progress, with Slovak and English interfaces.",
+  "lang": "en",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "theme_color": "#122d3d",
   "background_color": "#f7f8f5",
   "icons": [
-    {"src":"./icons/icon-192.png","sizes":"192x192","type":"image/png","purpose":"any maskable"},
-    {"src":"./icons/icon-512.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
   ]
 }
