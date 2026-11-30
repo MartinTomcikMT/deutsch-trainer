@@ -7,7 +7,8 @@ const DeutschSRS = (() => {
     const d=date instanceof Date?date:new Date(date);
     return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
   }
-  function state(entry,kind){return entry.reviewModes&&entry.reviewModes[kind]||null;}
+  function langKind(kind){if(globalThis.DTI18N?.getStudyLanguage()==='en'){if(kind==='de_to_sk')return 'de_to_en';if(kind==='sk_to_de')return 'en_to_de';}return kind;}
+  function state(entry,kind){return entry.reviewModes&&entry.reviewModes[langKind(kind)]||null;}
   function dueAt(entry,kind){return state(entry,kind)?.dueAt||null;}
   function isDue(entry,kind,now=new Date()) {
     const s=state(entry,kind);
@@ -25,7 +26,7 @@ const DeutschSRS = (() => {
     // Legacy responses were typed; retain them as valid recall history.
     const recallDays=[...(Array.isArray(prev.recallSuccessDays)?prev.recallSuccessDays:(prev.successDays||[]))];
     if(correct&&method!=='choices'&&!recallDays.includes(k))recallDays.push(k);
-    entry.reviewModes[kind]={
+    entry.reviewModes[langKind(kind)]={
       attempts:(prev.attempts||0)+1,
       correct:(prev.correct||0)+(correct?1:0),
       choiceCorrect:(prev.choiceCorrect||0)+(correct&&method==='choices'?1:0),
@@ -37,7 +38,7 @@ const DeutschSRS = (() => {
       lastReviewed:now.toISOString(),
       dueAt:new Date(now.getTime()+(correct?intervalDays*DAY:10*60000)).toISOString()
     };
-    return entry.reviewModes[kind];
+    return entry.reviewModes[langKind(kind)];
   }
   function mastered(entry){return Object.values(entry.reviewModes||{}).some(s=>s && s.streak>=3 && s.intervalDays>=7 && (s.successDays||[]).length>=2);}
   function duoMastered(entry){
@@ -75,7 +76,7 @@ const DeutschSRS = (() => {
   function cloze(entry){
     // Cloze requires a complete sentence AND its complete translation.
     if(entry.type!=='phrase')return null;
-    const str=entry.de,translation=entry.sk;
+    const str=entry.de,translation=globalThis.DTI18N?.getStudyLanguage()==='en'?(entry.en||''):entry.sk;
     if(!str||!translation || str.length>220 || !/[.!?]$/.test(str.trim()) || !/[.!?]$/.test(translation.trim()))return null;
     const matches=[...str.matchAll(/\b[A-Za-zÄÖÜäöüß]{4,}\b/g)].filter(m=>!['diese','dieser','dieses','einen','einem','einer','eines','seine','seinen','meine','meinen','meinem','deine','deinen','nicht','haben','wurde','werden','sowie','jedem','allem'].includes(m[0].toLowerCase()));
     if(!matches.length)return null;
@@ -84,7 +85,7 @@ const DeutschSRS = (() => {
   }
   function clozeSk(entry){
     if(entry.type!=='phrase')return null;
-    const original=entry.sk,fullDe=entry.de;
+    const original=globalThis.DTI18N?.getStudyLanguage()==='en'?(entry.en||''):entry.sk,fullDe=entry.de;
     if(!original||!fullDe || original.length>220 || !/[.!?]$/.test(original.trim()) || !/[.!?]$/.test(fullDe.trim()))return null;
     const matches=[...original.matchAll(/[\p{L}]{4,}/gu)];
     if(!matches.length)return null;
@@ -139,6 +140,7 @@ const DeutschSRS = (() => {
   // A vocabulary item is *introduced* only after it was answered in a quiz.
   // Viewing the introductory card does not create a success or an attempt.
   function hasStudied(entry){
+    if(globalThis.DTI18N?.getStudyLanguage()==='en')return Number(entry?.reviewModes?.de_to_en?.attempts||0)>0||Number(entry?.reviewModes?.en_to_de?.attempts||0)>0;
     return Number(entry?.review?.attempts||0)>0 || Object.values(entry?.reviewModes||{}).some(s=>Number(s?.attempts||0)>0);
   }
   function suitableCandidates(entry,opts={}){

@@ -1,57 +1,70 @@
-# Deutsch Trainer 1.9.41 – náročnejšie míľniky slovnej zásoby
+# Deutsch Trainer 2.0.0-beta.2 – oprava gramatických otázok
 
-**Kompletná lokálna PWA.** Zachováva všetky funkcie 1.9.3 vrátane 150 prioritných výrazov na lekciu, 15 otázok v levele, záverečného 50-otázkového testu, tolerancie umlautov a tlačidiel na vymazanie progresu/databázy. **Nepotrebuje Supabase ani Google prihlasovanie.**
+## Čo sa opravilo oproti beta.1
 
-## Novinka 1.9.41 — zlato 2 000, diamant 2 500
-
-V sekcii **Štatistiky → Achievements** pribudla samostatná karta **Osvojená slovná zásoba** s progressbarom a najbližším cieľom. Slovníkové odznaky sa počítajú zo **skutočne osvojených rôznych výrazov**, nie z množstva kliknutí alebo z počtu odpovedí.
-
-| Osvojených výrazov | Odznak |
-| ---: | --- |
-| 100 | 🌱 Prvý míľnik |
-| 250 | 🥉 Bronz |
-| 500 | 🥉 Bronz+ |
-| 1 000 | 🥈 Striebro |
-| 1 500 | 🥈 Striebro+ |
-| **2 000** | **🥇 Zlato** |
-| **2 500** | **💎 Diamant** |
-
-**Čo je osvojený výraz:** minimálne dva úspešné **samostatné** preklady z nemčiny do slovenčiny, minimálne jeden opačným smerom, a úspechy minimálne v dvoch rôznych dňoch. Výber z ponúknutých možností nie je písanie. Počítajú sa všetky záznamy v lokálnej databáze (aj rozširujúce), nie iba 150 prioritných na lekciu. Počítadlo **Osvojené** v štatistikách teraz používa to isté prísnejšie kritérium, takže po aktualizácii môže ukázať nižšie číslo; žiadna história sa nevymazala. Diamant s pevným cieľom 2 500 je možné získať len pri slovníku s aspoň 2 500 položkami.
-
-Pôvodný odznak „Rôzne výrazy“ (počet iba raz precvičených položiek) bol nahradený jediným jednoduchým míľnikom „Spoznal som 500 výrazov“, aby sa nemýlil s naozaj osvojenými slovami. Ostatné úspechy (odpovede, série, gramatika, denné úlohy, kategórie, skúšky) zostávajú.
-
-**Ochrana postupu:** žiadna zmena databázovej schémy; achievements sa vypočítajú zo zachovaných údajov. Stačí aktualizovať súbory, nie znovu importovať JSON. Pred aktualizáciou si aj tak exportuj kompletnú zálohu. Rozbehnuté kolo dokonči ešte v starej verzii.
-
-## Inštalácia 1.9.41
-
-Nahraj súbory aplikácie do koreňa repozitára, najmä `index.html`, `app.js`, `extras.js`, `styles.css`, `duo-game.js`, `spaced.js` a `sw.js`, a potom otvor `https://martintomcikmt.github.io/deutsch-trainer/?v=1.9.41`. V ZIP sú tiež oba pôvodné slovníkové JSON súbory; ak ich už máš importované, **znovu ich neimportuj**. Nevymazávaj site data / IndexedDB.
+- **Präteritum:** Namiesto nejednoznačného `er/sie/es ______ · sich anziehen` sa ako hlavný výraz zobrazuje iba infinitív `sich anziehen`. Pokyn vysvetľuje, že sa má napísať **kompletná odpoveď** `zog sich an` (bez podmetu).
+- **Perfekt:** Rovnako sa jasne vyžaduje **kompletná odpoveď** `hat sich angezogen` vrátane pomocného slovesa a zvratného zámena.
+- Rovnaká oprava platí pre slovenský aj anglický režim a pre Duolingo, záverečné skúšky i vlastný tréning. Vstupné pole pri týchto otázkach upozorňuje „Napíš celý slovesný tvar“.
+- **Žiadna zmena hodnotenia ani databázy.** Uznávané správne odpovede, história, levely, SRS, achievements i dáta slovníka ostávajú zachované. Neopravujeme spätne zaznamenané chybné odpovede, keďže bez údajov o presnom zadanom texte nemožno bezpečne určiť, či vznikli pre nejasný pokyn.
+- Na GitHube treba aktualizovať všetky aplikačné súbory vrátane `sw.js` kvôli správnej cache verzii. Pred aktualizáciou si stiahni kompletnú zálohu. **JSON znovu neimportuj.**
 
 ---
 
-## Funkcie prevzaté z 1.9.4
+# Deutsch Trainer 2.0.0-beta.2 — English / Slovak bilingual pilot
 
-1. **Skladanie viet funguje aj vo vyšších leveloch.** Opravená chyba, keď gramatické otázky odstránili `buildSentence` a `clozeChoice` z desať-otázkovej prvej fázy. Teraz je pre každý dostupný vhodný príklad rezervovaný priestor na skladanie celej vety, doplnenie slova z 3 možností, párovanie 5 dvojíc, nové preklady a gramatiku. Ak v aktuálne preberaných výrazoch nie je vhodná veta, použije sa preberaná alebo iná veta z tej istej importovanej lekcie. Úplne nová pomocná veta sa najprv zobrazí s prekladom.
-2. **Dlhodobé míľniky:** prvých 100, 250, 500, 1000 odpovedí; ďalej 2500, 5000, 10000 až 25000. Samostatne sa sledujú správne odpovede, skutočne osvojené výrazy, dokončené levely, bezchybné kolá a gramatika.
-3. **Denná séria a rekordy:** aktuálna séria, najdlhšia séria a história predchádzajúcich sérií. Po prestávke sa najdlhší rekord nestráca. Aktuálna séria zostáva aktívna do konca nasledujúceho dňa po poslednom tréningu.
-4. **Zvládnutie kategórií:** odznaky za všetky prioritné slovesá, frázy, podstatné mená a ostatné výrazy *v každej lekcii*, aj za ich zvládnutie v celom kurze. Zvládnutie znamená opakované úspešné **samostatné písanie oboma smermi počas aspoň dvoch rôznych dní**, nie iba kliknutie na správnu možnosť.
-5. **Špeciálne úspechy:** bezchybné 15/15 kolá, návraty po dvojdňovej pauze, náprava predchádzajúcich chýb a dokončenie denných výziev.
-6. **Tri denné úlohy:** 15 odpovedí, z toho 10 správne, a 5 rôznych výrazov. Od levelu 3 je voliteľný bonus 3 správne gramatické otázky. Denné úlohy sa automaticky obnovia o miestnej polnoci; prehľad je na domovskej obrazovke aj v Štatistikách.
+**Status: first working beta of the 2.0 language adaptation. Not a complete, fully translated 2.0 release.**
 
-## Poznámka o počítaní
+Built on the verified 1.9.41 release. The app remains a local-first PWA for GitHub Pages; Supabase and Google sign-in are planned for 3.0.
 
-Jedna otázka párovania päť dvojíc môže uložiť päť samostatných odpovedí. Míľniky a denné úlohy počítajú uložené odpovede vrátane jednotlivých párov. Skutočne osvojené položky sa počítajú zvlášť podľa pravidiel opakovania.
+## New in this beta
 
-Rekordy a denné výzvy sa vypočítavajú zo zachovanej histórie odpovedí, takže sa prenesú spolu so zálohou a nevyžadujú novú databázovú schému. Reset pokroku vynuluje aj tieto štatistiky. Pri zmene časovej zóny sa denná aktivita interpretuje podľa miestneho času súčasného zariadenia.
+- **Interface language:** Slovak or English. Saved locally in the browser.
+- **Translation language:** Slovak or English, independently of interface language.
+- **English learning content:** 150 manually prepared English translations covering **the full priority set of Lesson 1** of *Begegnungen A2+*. Lesson 1 has 30 Duolingo levels and its final exam. Later English lessons are intentionally locked until their complete 150-entry sets are translated. Shared English vocabulary may already be available in Custom Practice.
+- **New optional fields:** `en`, `exampleEn`, `alternativesEn`. The original `de`, `sk`, `article`, `plural`, `preterite`, `perfect`, `exampleDe`, and `exampleSk` remain supported. An existing JSON backup from version 1.9.41 is still readable.
+- **Progress isolation:** Slovak lessons retain existing progress under their original keys. English lessons are stored separately (`en:lesson-1`). English recall responses go into `de_to_en` and `en_to_de` review modes. German grammar practice is shared.
+- **Existing features retained:** 15-question levels, matching five pairs, missing words, sentence building, grammar (Perfekt / Präteritum / articles), final exams, daily tasks, achievements, backup, reset and spaced review.
+- **One-click import:** *Import & backups → Add English Lesson 1 (150)* merges English translations into the existing dictionary, without deleting recorded Slovak progress.
 
-## Poznámky k aktualizácii zo starších verzií 1.9.2 a 1.9.3
+## Included files
 
-1. **Najprv dokonči rozbehnuté kolo.** Potom v aplikácii otvor `Import a zálohy → Stiahnuť kompletnú zálohu`.
-2. Rozbaľ ZIP a nahraj obsah aplikácie do koreňa vetvy `main` repozitára `MartinTomcikMT/deutsch-trainer` (nahraď existujúce súbory; z nových je dôležitý aj `extras.js`).
-3. Otvor `https://martintomcikmt.github.io/deutsch-trainer/?v=1.9.41`, skontroluj štítok `v1.9.41`. Pri starej verzii použi tlačidlo obnovenia alebo Ctrl+Shift+R. **Nevymazávaj údaje stránky ani IndexedDB.**
-4. Nový JSON nemusíš znovu importovať, pokiaľ už máš slovník z 1.9.2/1.9.3. Ak začínaš od nuly, v ZIP máš prioritný a kompletný import; stačí jeden.
+- The full PWA: `index.html`, `styles.css`, `app.js`, `spaced.js`, `duo-game.js`, `extras.js`, `i18n.js`, `sw.js`, `manifest.webmanifest`, `icons/`, `.nojekyll`.
+- `A2plus-EN-pilot-L1.json` — only 150 bilingual entries of Lesson 1. Best for adding English translations to an existing Slovak dictionary. Also used by the one-click import button.
+- `A2plus-kompletny-slovnik-1-8-v2.json` — all 2,500 existing entries in Slovak; 150 additionally contain English translations. Use only if creating a new dictionary.
+- `A2plus-jadro-lekcie-1-8-v2.json` — 1,050 distinct priority entries; 150 additionally contain English translations.
+- `ukazkove-slovicka.json` — original demo vocabulary, not needed when you import the course.
 
-Načítanie starých slovíčok, odpovedí a dokončených levelov je zachované; žiadna migračná operácia ani zmena názvu IndexedDB nie je potrebná.
+**Do not import all the JSON files one after another.** If the full Slovak dictionary is already installed, use the built-in English Lesson 1 button, or import only `A2plus-EN-pilot-L1.json`.
 
-## Ďalšie verzie
+## Safe update from 1.9.41
 
-Pozri `ROADMAP_2.0-3.0.md`. Jazykové mutácie sú v 2.0, cloud a OAuth v 3.0, viac jazykov a samostatné kurzy v 4.0 a špecializovaná gramatika v 5.0.
+1. Finish any unfinished practice session in the currently deployed application.
+2. In **Import a zálohy**, download **Stiahnuť kompletnú zálohu**. Keep the JSON outside the browser.
+3. Unzip the release. Replace the application files in the **root** of GitHub repository `MartinTomcikMT/deutsch-trainer`. **Also upload the new `i18n.js` and `A2plus-EN-pilot-L1.json`**. Preserve `icons/`.
+4. Open `https://martintomcikmt.github.io/deutsch-trainer/?v=2.0.0-beta.2` and verify the version label.
+5. In **Import a zálohy / Import & backups**, select **Add English Lesson 1 (150)**. This **merges** English data into your current entries; it does not overwrite your stored review results.
+6. In the top navigation choose **Interface: English** and **Translations: EN** to test English → German and German → English; switch back to Slovak translations to keep studying in your original Slovak course.
+7. **Never clear site data / IndexedDB to update.** Do not use the reset controls unless you deliberately want to start again.
+
+## Known limitations in beta.1
+
+- English meanings are available for **150 out of 2,500** records, covering Lesson 1; lessons 2–8 need additional expert-reviewed English translations and example sentences. Do not release this beta as a complete English A2+ course.
+- Most primary navigation and controls have English UI text, but a number of detailed dynamic feedback messages, achievements and topic names still display Slovak. These are slated for subsequent 2.0 updates.
+- Uploaded import JSON still requires German `de` and Slovak `sk` as the baseline. Truly language-neutral course data, arbitrary target languages and private custom courses are planned for 4.0; this release only adds optional English fields to the existing schema.
+- English grammatical answers and German morphology share their grammar statistics with Slovak study, while English/Slovak translation recall and lesson unlocks are separate.
+- The first English translations are manually curated for the course rather than produced by a live translation service. They are a usable **pilot**, not a complete linguistic audit of the full textbook.
+- Google OAuth / Supabase will be addressed in version 3.0, not this beta.
+
+## Test evidence
+
+- JavaScript syntax checked on `app.js`, `i18n.js`, `spaced.js`, `duo-game.js`, `extras.js` and `sw.js`.
+- Offline Chromium DOM and logic tests passed: English UI, exactly 150 / 30 levels for Lesson 1, later English lessons locked, phrase/sentence/choice game construction, recognition of English answers, separation of English versus Slovak SRS counters, merge preserving original entry identity and Slovak progress.
+- **Live IndexedDB migrations, service-worker caching and full site navigation were not end-to-end tested** because this container's Chromium browser blocks navigation to localhost and file URLs. A backup and a first-person check after deployment are still required.
+
+## Next steps to 2.0 stable
+
+1. Translate and review priority **Lessons 2–8** to English (remaining 7 × 150 lesson assignments, accounting for shared vocabulary). Add accurate English example sentences and synonyms.
+2. Localize dynamic feedback, achievements, filter tags and admin actions fully in English.
+3. Add language-specific end-to-end tests, import/migration regression tests, and mobile interaction checks.
+4. Audit scoring and progress separation for both learning languages in all question formats.
+5. Publish stable **2.0** only when both language versions can complete all eight chapters.

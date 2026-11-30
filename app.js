@@ -1,13 +1,14 @@
-/* Deutsch Trainer 1.9.41 – balanced spaced review, grammar, exams, lifelong badges. */
+/* Deutsch Trainer 2.0.0-beta.2 – balanced spaced review, grammar, exams, lifelong badges. */
 'use strict';
 
 const DB_NAME = 'deutsch-trainer-v1';
 const DB_VERSION = 3;
 const DATA_FORMAT = 'deutsch-trainer';
-const APP_VERSION = '1.9.41';
+const APP_VERSION = '2.0.0-beta.2';
 const DATA_VERSION = 1;
-const entryFields = ['type','de','sk','article','plural','preterite','perfect','auxiliary','exampleDe','exampleSk','level','lesson','notes'];
+const entryFields = ['type','de','sk','en','exampleEn','article','plural','preterite','perfect','auxiliary','exampleDe','exampleSk','level','lesson','notes'];
 const typeLabels = {verb:'Sloveso',noun:'Podstatné meno',phrase:'Fráza / veta',other:'Slovíčko'};
+function typeLabel(t){return DTI18N.getUiLanguage()==='en'?({verb:'Verb',noun:'Noun',phrase:'Phrase / sentence',other:'Word'}[t]||t):typeLabels[t];}
 const allEntryTypes = Object.keys(typeLabels);
 const $ = id => document.getElementById(id);
 let db;
@@ -77,7 +78,13 @@ async function reloadData() {
   const metadata=await dbGetAll('meta');
   duoState=metadata.find(x=>x.id==='duo-progress-v2')||{id:'duo-progress-v2',lessons:{}};
   entries.sort((a,b) => String(b.createdAt||'').localeCompare(String(a.createdAt||'')));
-  renderStats(); renderAchievements(); renderLessonOptions(); renderLibraryTopics(); renderLibrary(); renderCategories(); renderQuizAvailability(); updateDuolingoPreview();
+  renderStats(); renderAchievements(); renderLessonOptions(); updateTranslationBanner(); renderLibraryTopics(); renderLibrary(); renderCategories(); renderQuizAvailability(); updateDuolingoPreview();
+}
+function updateTranslationBanner(){
+  const el=$('translationCoverageBanner');if(!el)return;
+  if(DTI18N.getStudyLanguage()==='sk'){el.textContent='';return;}
+  const count=entries.filter(e=>!!e.en).length;
+  el.textContent=DTI18N.getUiLanguage()==='en'?`English translation pilot: ${count} of ${entries.length} entries have English meanings. Lesson 1 core is available; other lessons require further translations. Slovak progress is kept separate.`:`Anglický pilot: ${count} z ${entries.length} položiek má anglický preklad. K dispozícii je jadro Lekcie 1; ďalšie lekcie vyžadujú doplnenie prekladov. Slovenský progres zostáva oddelený.`;
 }
 function newReview() { return {attempts:0,correct:0,wrong:0,streak:0,lastReviewed:null,dueAt:null}; }
 function val(v,max=350) {return typeof v === 'string' ? v.trim().slice(0,max) : '';}
@@ -95,17 +102,19 @@ function normalizeEntry(raw,keepProgress=false) {
     article=match[1].toLowerCase(); de=match[2];
   }
   const sk=val(raw.sk,350);
+  const en=val(raw.en,350);
   if(!de || !sk) throw new Error('Každý záznam musí obsahovať „de“ aj „sk“.');
   const now = new Date().toISOString();
-  const item={id:keepProgress && typeof raw.id==='string' && raw.id ? raw.id : uid(),type,de,sk,
+  const item={id:keepProgress && typeof raw.id==='string' && raw.id ? raw.id : uid(),type,de,sk,en,
     article: ['der','die','das'].includes(article)?article:'', plural:val(raw.plural),
     preterite:val(raw.preterite), perfect:val(raw.perfect),auxiliary:val(raw.auxiliary,20),
-    exampleDe:val(raw.exampleDe,750),exampleSk:val(raw.exampleSk,750),
+    exampleDe:val(raw.exampleDe,750),exampleSk:val(raw.exampleSk,750),exampleEn:val(raw.exampleEn,750),
     level:['A1','A2','B1','B2'].includes(raw.level)?raw.level:'A1',
     lesson:val(raw.lesson,100),
     lessons:[...new Set([val(raw.lesson,100),...(Array.isArray(raw.lessons)?raw.lessons.map(x=>val(x,100)):[])].filter(Boolean))].slice(0,30),
     notes:val(raw.notes,1500),tags:cleanTags(raw.tags),
     alternatives:Array.isArray(raw.alternatives)?raw.alternatives.map(t=>val(t,250)).filter(Boolean).slice(0,20):[],
+    alternativesEn:Array.isArray(raw.alternativesEn)?raw.alternativesEn.map(t=>val(t,250)).filter(Boolean).slice(0,20):[],
     createdAt:keepProgress && typeof raw.createdAt==='string' ? raw.createdAt : now,
     updatedAt:now,review:newReview(),reviewModes:{}
   };
@@ -118,7 +127,7 @@ function normalizeEntry(raw,keepProgress=false) {
   }
   if(keepProgress && raw.reviewModes && typeof raw.reviewModes==='object') {
     for(const [kind,state] of Object.entries(raw.reviewModes)){
-      if(!['de_to_sk','sk_to_de','cloze','cloze_sk','perfect','preterite','article','plural','case_article'].includes(kind))continue;
+      if(!['de_to_sk','sk_to_de','de_to_en','en_to_de','cloze','cloze_sk','perfect','preterite','article','plural','case_article'].includes(kind))continue;
       if(!state||typeof state!=='object')continue;
       item.reviewModes[kind]={attempts:Math.max(0,Number(state.attempts)||0),correct:Math.max(0,Number(state.correct)||0),
         wrong:Math.max(0,Number(state.wrong)||0),streak:Math.max(0,Number(state.streak)||0),
@@ -143,6 +152,8 @@ function mergeEntries(oldEntry,newEntry){
   const tags=[...new Set([...(oldEntry.tags||[]),...(newEntry.tags||[])])];
   if(tags.length!==(oldEntry.tags||[]).length){merged.tags=tags;changed=true;}
   const alts=[...new Set([...(oldEntry.alternatives||[]),...(newEntry.alternatives||[])])];
+  const enAlts=[...new Set([...(oldEntry.alternativesEn||[]),...(newEntry.alternativesEn||[])])];
+  if(enAlts.length!==(oldEntry.alternativesEn||[]).length){merged.alternativesEn=enAlts;changed=true;}
   if(alts.length!==(oldEntry.alternatives||[]).length){merged.alternatives=alts;changed=true;}
   // A familiar word can occur in several lessons. Link it to all of them without duplicating the record.
   const oldLessons=[oldEntry.lesson,...(oldEntry.lessons||[])].filter(Boolean);
@@ -198,7 +209,10 @@ function replaceOptions(el,options,defaultValue='all'){
   el.value=options.some(([v])=>v===previous)?previous:defaultValue;
   if(el.selectedIndex<0)el.selectedIndex=0;
 }
-function lessonMatches(e,choice){return choice==='all'||entryLessonKeys(e).includes(choice);}
+function lessonMatches(e,choice){return (choice==='all'||entryLessonKeys(e).includes(choice)) && (DTI18N.getStudyLanguage()!=='en'||!!e.en);}
+function translationOf(e){return DTI18N.getStudyLanguage()==='en'?(e.en||''):e.sk;}
+function exampleTranslationOf(e){return DTI18N.getStudyLanguage()==='en'?(e.exampleEn||''):e.exampleSk;}
+function progressKey(key){return DTI18N.getStudyLanguage()==='en'?'en:'+key:key;}
 function sectionMatches(e,section){return section==='all'||(e.tags||[]).some(t=>t===`Časť ${section}`||t.startsWith(`Časť ${section} `));}
 function isUsefulTopic(tag){
   return !(/^(?:Begegnungen A2\+|Lekcia \d+|Časť [ABCD]|Slovesá [–-]|Podstatné mená [–-]|Užitočné frázy a spojenia$|Modelové vety k lekcii$|Gramatické prehľady$)/i.test(tag));
@@ -211,7 +225,7 @@ const DUO_CORE_SIZE=150;
 const DUO_TYPE_QUOTAS={noun:50,verb:45,phrase:35,other:20};
 function duoLessonState(key){
   if(!duoState.lessons)duoState.lessons={};
-  return duoState.lessons[key]||{completed:[],best:{},history:[],coreIds:[]};
+  return duoState.lessons[progressKey(key)]||{completed:[],best:{},history:[],coreIds:[]};
 }
 async function saveDuoState(){duoState.updatedAt=new Date().toISOString();await dbPut('meta',duoState);}
 // Use the ACTUAL A2+ core tagged in the new source-based JSON, never a random
@@ -232,13 +246,15 @@ function duoCoreForLesson(key){
   // With the complete A2+ import, learn ALL tagged 150 core items.
   // Category quotas are only a fallback for older imports without a full curated core.
   const strictCore=authoritative.length>=DUO_CORE_SIZE;
+  // English course is not unlocked until all 150 priority translations are present.
+  if(DTI18N.getStudyLanguage()==='en'&&!strictCore)return [];
   const sorted=[...(strictCore?authoritative:pool)].sort((a,b)=>priority(a)-priority(b)||sectionRank(a)-sectionRank(b)||
     (levelRank[a.level]??3)-(levelRank[b.level]??3)||a.de.localeCompare(b.de,'de'));
   const groups={};
   for(const [type,max] of Object.entries(DUO_TYPE_QUOTAS)){
     const candidates=sorted.filter(e=>e.type===type);
     if(type==='phrase')candidates.sort((a,b)=>{
-      const full=e=>/[.!?]$/.test(e.de.trim())&&/[.!?]$/.test(e.sk.trim())&&e.de.split(/\s+/).length>=3;
+      const full=e=>/[.!?]$/.test(e.de.trim())&&/[.!?]$/.test(translationOf(e).trim())&&e.de.split(/\s+/).length>=3;
       return priority(a)-priority(b)||Number(full(b))-Number(full(a))||a.de.localeCompare(b.de,'de');
     });
     groups[type]=strictCore?candidates:candidates.slice(0,max);
@@ -382,8 +398,8 @@ function updatePracticeSummary(){
   const requested=requestedQuestionCount(tasks.length);
   $('quizAvailable').textContent=`Dostupných otázok po filtrovaní: ${tasks.length}`;
   $('practiceCount').disabled=$('practiceAll').checked;
-  const examples={de_to_sk:'der Beruf → [napíšeš po slovensky: povolanie]',
-    sk_to_de:'povolanie → [napíšeš po nemecky: der Beruf]',
+  const examples={de_to_sk:DTI18N.getStudyLanguage()==='en'?'der Beruf → [write in English: profession]':'der Beruf → [napíšeš po slovensky: povolanie]',
+    sk_to_de:DTI18N.getStudyLanguage()==='en'?'profession → [write in German: der Beruf]':'povolanie → [napíšeš po nemecky: der Beruf]',
     both:'der Beruf ↔ povolanie (náhodný smer)',
     preterite:'gehen → [napíšeš: ging]',perfect:'gehen → [napíšeš: ist gegangen]',
     article:'Beruf → [napíšeš: der]',plural:'der Beruf → [napíšeš: die Berufe]',
@@ -412,18 +428,18 @@ function displayName(e){return e.type==='noun' && e.article?`${e.article} ${e.de
 function renderLibrary(){
   const term=$('searchEntries').value.toLocaleLowerCase('de-DE').trim();
   const type=$('filterType').value, level=$('filterLevel').value, topic=$('filterTopic').value;
-  const list=entries.filter(e=>lessonMatches(e,$('filterLesson').value)&&(type==='all'||type===e.type)&&(topic==='all'||(e.tags||[]).includes(topic))&&(level==='all'||level===e.level)&&(!term||[displayName(e),e.sk,e.preterite,e.perfect,...(e.tags||[])].join(' ').toLocaleLowerCase('de-DE').includes(term)));
+  const list=entries.filter(e=>lessonMatches(e,$('filterLesson').value)&&(type==='all'||type===e.type)&&(topic==='all'||(e.tags||[]).includes(topic))&&(level==='all'||level===e.level)&&(!term||[displayName(e),e.sk,e.en,e.preterite,e.perfect,...(e.tags||[])].join(' ').toLocaleLowerCase('de-DE').includes(term)));
   const visible=list.slice(0,libraryVisible);
   $('loadMoreEntriesBtn').classList.toggle('hidden',list.length<=libraryVisible);
   $('loadMoreEntriesBtn').textContent=`Zobraziť ďalšie (${Math.min(LIBRARY_PAGE_SIZE,Math.max(0,list.length-libraryVisible))} z ${list.length-libraryVisible} zostávajúcich)`;
   $('libraryCount').textContent=`Zodpovedá ${list.length} z ${entries.length} záznamov · zobrazených ${visible.length}`;
-  $('entryList').innerHTML=list.length?visible.map(e=>`<article class="entry-card"><div class="entry-main"><div class="entry-top"><span class="type-label">${escapeHtml(typeLabels[e.type])}</span><span class="level-label">${escapeHtml(e.level)}</span>${entryLessonKeys(e).filter(k=>k!=='unassigned').slice(0,2).map(k=>`<span class="level-label">${escapeHtml(lessonLabel(k))}</span>`).join('')}${(e.tags||[]).filter(isUsefulTopic).slice(0,1).map(t=>`<span class="level-label">${escapeHtml(t)}</span>`).join('')}</div><div class="entry-name">${escapeHtml(displayName(e))}</div><div class="entry-translation">${escapeHtml(e.sk)}</div>${e.type==='verb'&&(e.preterite||e.perfect)?`<div class="entry-extra">Präteritum: ${escapeHtml(e.preterite||'—')} &nbsp; · &nbsp; Perfekt: ${escapeHtml(e.perfect||'—')}</div>`:''}${e.type==='noun'&&e.plural?`<div class="entry-extra">Množné číslo: ${escapeHtml(e.plural)}</div>`:''}${e.exampleDe?`<div class="entry-extra">${escapeHtml(e.exampleDe)}</div>`:''}</div><div class="entry-actions"><button class="icon-button" data-edit="${escapeHtml(e.id)}">Upraviť</button><button class="icon-button danger" data-delete="${escapeHtml(e.id)}">Zmazať</button></div></article>`).join('') : `<div class="empty-state"><div class="empty-illustration">▤</div><strong>Žiadne záznamy</strong><p>${entries.length?'Skús upraviť filtre alebo vyhľadávanie.':'Zatiaľ tu nič nie je. Pridaj prvé slovo alebo načítaj ukážky.'}</p></div>`;
+  $('entryList').innerHTML=list.length?visible.map(e=>`<article class="entry-card"><div class="entry-main"><div class="entry-top"><span class="type-label">${escapeHtml(typeLabel(e.type))}</span><span class="level-label">${escapeHtml(e.level)}</span>${entryLessonKeys(e).filter(k=>k!=='unassigned').slice(0,2).map(k=>`<span class="level-label">${escapeHtml(lessonLabel(k))}</span>`).join('')}${(e.tags||[]).filter(isUsefulTopic).slice(0,1).map(t=>`<span class="level-label">${escapeHtml(t)}</span>`).join('')}</div><div class="entry-name">${escapeHtml(displayName(e))}</div><div class="entry-translation">${escapeHtml(translationOf(e))}</div>${e.type==='verb'&&(e.preterite||e.perfect)?`<div class="entry-extra">Präteritum: ${escapeHtml(e.preterite||'—')} &nbsp; · &nbsp; Perfekt: ${escapeHtml(e.perfect||'—')}</div>`:''}${e.type==='noun'&&e.plural?`<div class="entry-extra">Množné číslo: ${escapeHtml(e.plural)}</div>`:''}${e.exampleDe?`<div class="entry-extra">${escapeHtml(e.exampleDe)}</div>`:''}</div><div class="entry-actions"><button class="icon-button" data-edit="${escapeHtml(e.id)}">Upraviť</button><button class="icon-button danger" data-delete="${escapeHtml(e.id)}">Zmazať</button></div></article>`).join('') : `<div class="empty-state"><div class="empty-illustration">▤</div><strong>Žiadne záznamy</strong><p>${entries.length?'Skús upraviť filtre alebo vyhľadávanie.':'Zatiaľ tu nič nie je. Pridaj prvé slovo alebo načítaj ukážky.'}</p></div>`;
 }
 function showDialog(id){
   const e=id?entries.find(x=>x.id===id):null;
   $('entryForm').reset();$('entryId').value=e?.id||'';
   $('dialogHeading').textContent=e?'Upraviť záznam':'Nový záznam';
-  const mapping={fieldType:'type',fieldDe:'de',fieldSk:'sk',fieldArticle:'article',fieldPlural:'plural',fieldPreterite:'preterite',fieldPerfect:'perfect',fieldAux:'auxiliary',fieldLevel:'level',fieldLesson:'lesson',fieldTags:'tags',fieldExampleDe:'exampleDe',fieldExampleSk:'exampleSk',fieldNotes:'notes'};
+  const mapping={fieldType:'type',fieldDe:'de',fieldSk:'sk',fieldEn:'en',fieldExampleEn:'exampleEn',fieldArticle:'article',fieldPlural:'plural',fieldPreterite:'preterite',fieldPerfect:'perfect',fieldAux:'auxiliary',fieldLevel:'level',fieldLesson:'lesson',fieldTags:'tags',fieldExampleDe:'exampleDe',fieldExampleSk:'exampleSk',fieldNotes:'notes'};
   Object.entries(mapping).forEach(([id,key])=>{if(e)$(id).value=key==='tags'?(e.tags||[]).join(', '):e[key]||((key==='level')?'A1':'');});
   if(!e){$('fieldType').value='verb';$('fieldLevel').value='A1';
     const key=$('practiceLesson').value;
@@ -436,7 +452,7 @@ function toggleFormFields(){const t=$('fieldType').value;$('nounFields').classLi
 async function handleEntrySave(event){
   event.preventDefault();
   const id=$('entryId').value;
-  const record={type:$('fieldType').value,de:$('fieldDe').value,sk:$('fieldSk').value,article:$('fieldArticle').value,plural:$('fieldPlural').value,
+  const record={type:$('fieldType').value,de:$('fieldDe').value,sk:$('fieldSk').value,en:$('fieldEn').value,exampleEn:$('fieldExampleEn').value,article:$('fieldArticle').value,plural:$('fieldPlural').value,
     preterite:$('fieldPreterite').value,perfect:$('fieldPerfect').value,auxiliary:$('fieldAux').value,level:$('fieldLevel').value,
     tags:$('fieldTags').value,lesson:$('fieldLesson').value,exampleDe:$('fieldExampleDe').value,exampleSk:$('fieldExampleSk').value,notes:$('fieldNotes').value};
   try {
@@ -444,7 +460,7 @@ async function handleEntrySave(event){
     const e=normalizeEntry(record);
     const duplicate=entries.find(x=>entryKey(x)===entryKey(e)&&x.id!==id);
     if(duplicate){notify('Takýto záznam už v slovníku existuje.',true);return;}
-    if(old){e.id=old.id;e.createdAt=old.createdAt;e.review=old.review;e.reviewModes=old.reviewModes||{};e.alternatives=old.alternatives||[];e.lessons=[...new Set([...(old.lessons||[]),old.lesson,e.lesson].filter(Boolean))];}
+    if(old){e.id=old.id;e.createdAt=old.createdAt;e.review=old.review;e.reviewModes=old.reviewModes||{};e.alternatives=old.alternatives||[];e.alternativesEn=old.alternativesEn||[];e.lessons=[...new Set([...(old.lessons||[]),old.lesson,e.lesson].filter(Boolean))];}
     await dbPut('entries',e);$('entryDialog').close();await reloadData();notify(old?'Záznam bol upravený.':'Záznam bol uložený.');
   }catch(error){notify(error.message||'Záznam sa nepodarilo uložiť.',true);}
 }
@@ -465,7 +481,7 @@ function correctAnswer(e,kind,task=null){
     case 'plural':return e.plural;
     case 'preterite':return e.preterite;
     case 'perfect':return e.perfect;
-    case 'de_to_sk':return e.sk;
+    case 'de_to_sk':return translationOf(e);
     default:return displayName(e);
   }
 }
@@ -503,24 +519,42 @@ function startPractice(){
 function currentTask(){return quiz.tasks[quiz.index];}
 function currentEntry(){return entries.find(e=>e.id===currentTask().entryId);}
 function promptFor(e,kind,task=null){
+  if(DTI18N.getStudyLanguage()==='en')return promptForEnglish(e,kind,task);
   switch(kind){
     case 'match5':return {label:'SPOJ 5 DVOJÍC',q:'Nájdi päť správnych prekladov',context:'Spoj nemecké výrazy s ich slovenským významom.'};
     case 'buildSentence':return {label:'POSKLADAJ VETU PO NEMECKY',q:task.fullSk,context:'Poskladaj nemecký preklad slovenskej vety z ponúknutých slov. Dve slová sú navyše.'};
     case 'clozeChoice':return {label:'DOPLŇ SLOVO Z MOŽNOSTÍ',q:task.question,context:`Celá veta po slovensky: ${task.fullSk}\nVyber chýbajúce nemecké slovo.`};
     case 'cloze': {
-      const fullSk=task?.fullSk||e.exampleSk||e.sk;
+      const fullSk=task?.fullSk||exampleTranslationOf(e)||translationOf(e);
       return {label:'DOPLŇ CHÝBAJÚCE NEMECKÉ SLOVO',q:task?.question||e.de,
         context:`Celá veta po slovensky: ${fullSk}\nDoplň jedno slovo do nemeckej vety (${task?.answer?.length||'?'} písmen).`};
     }
-    case 'cloze_sk':return {label:'DOPLŇ CHÝBAJÚCE SLOVENSKÉ SLOVO',q:task?.question||e.sk,
+    case 'cloze_sk':return {label:'DOPLŇ CHÝBAJÚCE SLOVENSKÉ SLOVO',q:task?.question||translationOf(e),
       context:`Celá veta po nemecky: ${task?.fullDe||e.de}\nDoplň jedno slovo do slovenskej vety.`};
     case 'case_article':return {label:'SKLOŇOVANIE URČITÉHO ČLENA',q:`${displayName(e)} · ${task.caseName}`,context:`Aký určitý člen má slovo „${e.de}“ v ${task.caseName==='Dativ'?'datíve (3. páde)':'akuzatíve (4. páde)'}? Napíš iba člen.`};
     case 'article':return {label:'SPRÁVNY ČLEN',q:`Aký člen má slovo „${e.de}“?`,context:'Napíš der, die alebo das.'};
     case 'plural':return {label:'MNOŽNÉ ČÍSLO',q:`Aké je množné číslo slova „${displayName(e)}“?`,context:'Napíš množné číslo aj s členom, napríklad die Bücher.'};
-    case 'preterite':return {label:'PRÄTERITUM',q:`er/sie/es ______ · ${e.de}`,context:`Doplň tvar Präteritum slovesa „${e.de}“ (${e.sk}).`};
-    case 'perfect':return {label:'PERFEKT',q:`er/sie/es ______ · ${e.de}`,context:`Napíš pomocné sloveso a Partizip II (${e.sk}). Príklad: ist gegangen.`};
+    case 'preterite':return {label:'PRÄTERITUM',q:e.de,context:`Napíš CELÝ tvar v Präterite pre er/sie/es (${translationOf(e)}). Pri zvratných a odlučiteľných slovesách napíš aj „sich“ a oddelenú predponu. Nepridávaj podmet er/sie/es.`};
+    case 'perfect':return {label:'PERFEKT',q:e.de,context:`Napíš CELÝ tvar v Perfekte pre er/sie/es (${translationOf(e)}): pomocné sloveso haben/sein, prípadné „sich“ a Partizip II. Príklad: ist gegangen. Nepridávaj podmet er/sie/es.`};
     case 'de_to_sk':return {label:'PREKLAD DO SLOVENČINY',q:displayName(e),context:e.type==='noun'?'Prelož nemecké podstatné meno do slovenčiny.':'Prelož nemecký výraz alebo vetu do slovenčiny.'};
     default:return {label:'PREKLAD DO NEMČINY',q:primaryTranslation(e,'de_to_sk'),context:e.type==='noun'?'Napíš nemecké slovo aj s členom.':'Napíš nemecký preklad.'};
+  }
+}
+function promptForEnglish(e,kind,task=null){
+  const tr=translationOf(e);
+  switch(kind){
+    case 'match5':return {label:'MATCH FIVE PAIRS',q:'Match the German expressions with their English meanings',context:'Tap one item from each column to make a pair.'};
+    case 'buildSentence':return {label:'BUILD A GERMAN SENTENCE',q:task.fullSk,context:'Build the German translation using the tiles. Two words do not belong.'};
+    case 'clozeChoice':return {label:'CHOOSE THE MISSING WORD',q:task.question,context:`English: ${task.fullSk}\nChoose the missing German word.`};
+    case 'cloze':return {label:'FILL IN THE MISSING GERMAN WORD',q:task?.question||e.de,context:`English: ${task?.fullSk||tr}\nWrite the missing German word.`};
+    case 'cloze_sk':return {label:'FILL IN THE MISSING ENGLISH WORD',q:task?.question||tr,context:'Complete the English sentence.'};
+    case 'case_article':return {label:'GERMAN ARTICLE DECLENSION',q:`${displayName(e)} · ${task.caseName}`,context:`Type the definite article in the ${task.caseName} case.`};
+    case 'article':return {label:'CORRECT ARTICLE',q:`Article for “${e.de}”?`,context:'Type der, die or das.'};
+    case 'plural':return {label:'PLURAL',q:`Plural of “${displayName(e)}”?`,context:'Include the article, e.g. die Bücher.'};
+    case 'preterite':return {label:'PRÄTERITUM',q:e.de,context:`Write the COMPLETE third-person singular Präteritum form (${tr}). Include the reflexive pronoun and separated prefix when needed. Do not include the subject er/sie/es.`};
+    case 'perfect':return {label:'PERFEKT',q:e.de,context:`Write the COMPLETE third-person singular Perfekt form (${tr}): auxiliary (hat/ist), reflexive pronoun if needed, and past participle. Example: ist gegangen. Do not include the subject er/sie/es.`};
+    case 'de_to_sk':return {label:'TRANSLATE INTO ENGLISH',q:displayName(e),context:'Translate the German word or phrase into English.'};
+    default:return {label:'TRANSLATE INTO GERMAN',q:primaryTranslation(e,'de_to_sk'),context:'Type the German translation, including the article for nouns.'};
   }
 }
 function renderQuestion(){
@@ -532,9 +566,14 @@ function renderQuestion(){
   $('practiceProgressLabel').textContent=`Otázka ${quiz.index+1} / ${all}${label}`;
   $('progressBar').style.width=`${(quiz.index)/all*100}%`;
   $('questionType').textContent=q.label;$('questionPrompt').textContent=q.q;
+  // Grammar prompts never show the infinitive next to a sentence blank: users
+  // must type the complete verb form (e.g. zog sich an / hat sich angezogen).
+  $('answerInput').placeholder=['preterite','perfect'].includes(task.kind)
+    ? (DTI18N.getStudyLanguage()==='en'?'Type the complete verb form…':'Napíš celý slovesný tvar…')
+    : (DTI18N.getUiLanguage()==='en'?'Type your answer…':'Napíš odpoveď...');
   quiz.activeInputMode=activeAnswerMode(e,task);
-  const instruction=quiz.activeInputMode==='choices'&&task.kind==='de_to_sk'?'Vyber správny slovenský preklad.':
-    quiz.activeInputMode==='choices'&&task.kind==='sk_to_de'?'Vyber správny nemecký preklad.':q.context;
+  const instruction=quiz.activeInputMode==='choices'&&task.kind==='de_to_sk'?(DTI18N.getStudyLanguage()==='en'?'Choose the correct English translation.':'Vyber správny slovenský preklad.'):
+    quiz.activeInputMode==='choices'&&task.kind==='sk_to_de'?(DTI18N.getStudyLanguage()==='en'?'Choose the correct German translation.':'Vyber správny nemecký preklad.'):q.context;
   $('questionContext').textContent=instruction;$('questionContext').className='question-context';
   quiz.choiceOptions=quiz.activeInputMode==='choices'?(task.kind==='clozeChoice'?task.choices:choiceCandidates(e,task.kind)):[];
   if(quiz.activeInputMode==='choices'&&quiz.choiceOptions.length!==3)quiz.activeInputMode='type';
@@ -562,13 +601,13 @@ function renderQuestion(){
       $('introExtra').classList.remove('hidden');
     }else{
       quiz.previewedIds.add(e.id);
-      $('introGerman').textContent=displayName(e);$('introSlovak').textContent=e.sk;
+      $('introGerman').textContent=displayName(e);$('introSlovak').textContent=translationOf(e);
       $('introExtra').textContent=e.type==='verb'?'Zapamätaj si význam. Perfekt a Präteritum si začneš precvičovať pri opakovaní v ďalších leveloch.':'';
       $('introExtra').classList.toggle('hidden',e.type!=='verb');
     }
     $('introExample').replaceChildren();
-    for(const t of [e.exampleDe,e.exampleSk])if(t){const x=document.createElement('p');x.textContent=t;$('introExample').append(x);}
-    $('introExample').classList.toggle('hidden',!e.exampleDe&&!e.exampleSk);
+    for(const t of [e.exampleDe,exampleTranslationOf(e)])if(t){const x=document.createElement('p');x.textContent=t;$('introExample').append(x);}
+    $('introExample').classList.toggle('hidden',!e.exampleDe&&!exampleTranslationOf(e));
     $('practiceProgressLabel').textContent=`Zoznám sa so slovom · otázka ${quiz.index+1} / ${all}`;
   } else if(quiz.activeInputMode==='type')setTimeout(()=>$('answerInput').focus(),50);
 }
@@ -653,7 +692,7 @@ function isGrammarNote(text){
 }
 function translationVariants(e,kind='de_to_sk',task=null){
   const base=correctAnswer(e,kind,task);
-  const translations=[base,...(['de_to_sk','sk_to_de'].includes(kind)?(e.alternatives||[]):[])];
+  const translations=[base,...(['de_to_sk','sk_to_de'].includes(kind)?(DTI18N.getStudyLanguage()==='en'?(e.alternativesEn||[]):(e.alternatives||[])):[])];
   const variants=[];
   for(const raw of translations){
     const value=String(raw||'').trim();if(!value)continue;
@@ -689,7 +728,7 @@ function choiceCandidates(entry,kind){
   const correctText=labelFor(entry);
   const correctKeys=new Set(acceptableAnswers(entry,kind));
   const currentPool=(['duo','exam'].includes(quiz.style)?studyPool():practiceSelectedEntries()).filter(x=>x.type===entry.type);
-  const largerPool=entries.filter(x=>x.type===entry.type);
+  const largerPool=entries.filter(x=>x.type===entry.type&&(DTI18N.getStudyLanguage()!=='en'||!!x.en));
   const found=new Map();
   const addPool=pool=>{
     for(const candidate of pool){
@@ -729,7 +768,7 @@ async function saveAttemptFor(e,kind,correct,method){
   const now=new Date();r.lastReviewed=now.toISOString();
   const mode=DeutschSRS.apply(e,kind,correct,now,method);
   r.dueAt=mode.dueAt;e.review=r;e.updatedAt=now.toISOString();
-  const attempt={id:uid(),entryId:e.id,kind,correct:!!correct,answerMethod:method,createdAt:now.toISOString(),sessionType:quiz.style||'custom'};
+  const attempt={id:uid(),entryId:e.id,kind:DTI18N.getStudyLanguage()==='en'?(kind==='de_to_sk'?'de_to_en':kind==='sk_to_de'?'en_to_de':kind):kind,studyLanguage:DTI18N.getStudyLanguage(),correct:!!correct,answerMethod:method,createdAt:now.toISOString(),sessionType:quiz.style||'custom'};
   await dbPut('entries',e);await dbPut('attempts',attempt);attempts.push(attempt);
 }
 async function recordAttempt(isCorrect){
@@ -762,7 +801,7 @@ function showAnswerResult(correct){
     userSpelling!==answer ? '<p>Odpoveď je uznaná. Pozri si správny nemecký zápis vyššie.</p>' : '';
   const variants=task.kind==='de_to_sk'?translationVariants(e,task.kind).filter(x=>x!==answer&&x!==correctAnswer(e,task.kind,task)):[];
   const variantHelp=variants.length?`<p>Uznávame aj: ${escapeHtml(variants.join(' / '))}</p>`:'';
-  el.innerHTML=`<span>${correct?'✓ Správne!':quiz.style==='duo'?'Zopakujeme si to ešte raz':'Správna odpoveď'}</span><strong>${escapeHtml(answer)}</strong>${variantHelp}${spellingTip}${e.exampleDe?`<p>${escapeHtml(e.exampleDe)}${e.exampleSk?' — '+escapeHtml(e.exampleSk):''}</p>`:''}${e.notes?`<p>${escapeHtml(e.notes)}</p>`:''}`;
+  el.innerHTML=`<span>${correct?'✓ Správne!':quiz.style==='duo'?'Zopakujeme si to ešte raz':'Správna odpoveď'}</span><strong>${escapeHtml(answer)}</strong>${variantHelp}${spellingTip}${e.exampleDe?`<p>${escapeHtml(e.exampleDe)}${exampleTranslationOf(e)?' — '+escapeHtml(exampleTranslationOf(e)):''}</p>`:''}${DTI18N.getStudyLanguage()==='sk'&&e.notes?`<p>${escapeHtml(e.notes)}</p>`:''}`;
   $('typedAnswerBox').classList.add('hidden');$('flashcardAnswerBox').classList.add('hidden');
   $('matchAnswerBox').classList.add('hidden');$('builderAnswerBox').classList.add('hidden');
   if(quiz.activeInputMode==='choices'){
@@ -799,7 +838,7 @@ function revealCard(){
   if(!quiz || quiz.resolved)return;
   const e=currentEntry(),task=currentTask();
   $('answerResult').className='answer-result';
-  $('answerResult').innerHTML=`<span>Správna odpoveď</span><strong>${escapeHtml(correctAnswer(e,task.kind,task))}</strong>${e.exampleDe?`<p>${escapeHtml(e.exampleDe)}${e.exampleSk?' — '+escapeHtml(e.exampleSk):''}</p>`:''}`;
+  $('answerResult').innerHTML=`<span>Správna odpoveď</span><strong>${escapeHtml(correctAnswer(e,task.kind,task))}</strong>${e.exampleDe?`<p>${escapeHtml(e.exampleDe)}${exampleTranslationOf(e)?' — '+escapeHtml(exampleTranslationOf(e)):''}</p>`:''}`;
   $('revealAnswerBtn').classList.add('hidden');$('gradeButtons').classList.remove('hidden');
 }
 async function gradeCard(correct){if(!quiz||quiz.resolved)return;await recordAttempt(correct);$('gradeButtons').classList.add('hidden');$('nextQuestionBtn').classList.remove('hidden');}
@@ -834,7 +873,7 @@ async function finalizeDuoRound(){
   d.completed=[...new Set([...(d.completed||[]),...(passed?[level]:[])])].sort((a,b)=>a-b);
   d.best={...(d.best||{})};d.best[level]=Math.max(d.best[level]||0,quiz.good);
   d.history=[...(d.history||[]),{level,score:quiz.good,total:DeutschGame.STEPS,passed,date:new Date().toISOString()}].slice(-150);
-  duoState.lessons[key]=d;
+  duoState.lessons[progressKey(key)]=d;
   try{await saveDuoState();renderAchievements();}catch(err){notify('Výsledok úrovne sa nepodarilo uložiť: '+err.message,true);}
   const status=duoLessonProgress(key);
   $('duoFinishInfo').classList.remove('hidden');
@@ -919,7 +958,7 @@ async function startDuolingo(){
   const focus=pool.slice((level-1)*DeutschGame.SIZE,level*DeutschGame.SIZE);
   if(!focus.length){notify('Pre túto lekciu chýba učivo. Najprv importuj slovíčka.',true);return;}
   const previous=duoLessonState(lesson);
-  if((previous.coreIds||[]).join('|')!==pool.map(x=>x.id).join('|')){duoState.lessons[lesson]={...previous,coreIds:pool.map(x=>x.id)};await saveDuoState();}
+  if((previous.coreIds||[]).join('|')!==pool.map(x=>x.id).join('|')){duoState.lessons[progressKey(lesson)]={...previous,coreIds:pool.map(x=>x.id)};await saveDuoState();}
   const review=getDuoReviewPool(lesson,level);
   const lessonEntries=entries.filter(e=>lessonMatches(e,lesson));
   const tasks=DeutschGame.buildOpening(focus,review,lessonEntries,level);
@@ -958,7 +997,7 @@ async function finalizeDuoExam(){
   d.finalExam={passed:!!before.passed||pass,best:Math.max(Number(before.best)||0,quiz.good),
     attempts:(Number(before.attempts)||0)+1,lastScore:quiz.good,lastGrammar:quiz.grammarGood,
     passedAt:before.passedAt||(pass?new Date().toISOString():null)};
-  duoState.lessons[quiz.lesson]=d;
+  duoState.lessons[progressKey(quiz.lesson)]=d;
   try{await saveDuoState();renderAchievements();}catch(err){notify('Záverečný test sa nepodarilo uložiť: '+err.message,true);}
   $('duoFinishInfo').classList.remove('hidden');
   $('duoFinishInfo').innerHTML=`<strong>${pass?'🏆 Záverečný test úspešný!':'Záverečný test zatiaľ nebol splnený'}</strong>
@@ -986,7 +1025,7 @@ function renderLearningStats(){
   $('statsChart').innerHTML=report.days.map(d=>`<div class="day-bar"><span>${d.count}</span><div class="bar-track"><div class="bar-fill" style="height:${Math.max(d.count?6:1,Math.round(d.count/top*100))}%"></div></div><small>${escapeHtml(d.day)}</small></div>`).join('');
   const wrong=new Map();for(const a of attempts)if(!a.correct)wrong.set(a.entryId,(wrong.get(a.entryId)||0)+1);
   const hard=[...entries].filter(e=>wrong.has(e.id)).sort((a,b)=>(wrong.get(b.id)||0)-(wrong.get(a.id)||0)).slice(0,8);
-  $('statsHardWords').innerHTML=hard.length?hard.map(e=>`<div class="hard-word"><span><strong>${escapeHtml(displayName(e))}</strong><small>${escapeHtml(e.sk)}</small></span><em>${wrong.get(e.id)}× chyba</em></div>`).join(''):'<p class="muted-small">Zatiaľ žiadne chyby. Začni prvým tréningom.</p>';
+  $('statsHardWords').innerHTML=hard.length?hard.map(e=>`<div class="hard-word"><span><strong>${escapeHtml(displayName(e))}</strong><small>${escapeHtml(translationOf(e))}</small></span><em>${wrong.get(e.id)}× chyba</em></div>`).join(''):'<p class="muted-small">Zatiaľ žiadne chyby. Začni prvým tréningom.</p>';
   updateDuolingoPreview();
   renderAchievements();
 }
@@ -1000,7 +1039,7 @@ async function refreshApp(){
   const url=new URL(window.location.href);url.searchParams.set('dt_reload',Date.now().toString());window.location.replace(url.href);
 }
 
-const CHATGPT_PROMPT=`Priprav mi import do webovej aplikácie Deutsch Trainer 1.9.41 z nasledujúcich nemeckých slovíčok a viet. Vráť IBA validný JSON, bez markdown bloku a bez vysvetlení. Štruktúra: {"format":"deutsch-trainer","version":1,"entries":[{"type":"verb","de":"gehen","sk":"ísť pešo","preterite":"ging","perfect":"ist gegangen","auxiliary":"sein","level":"A1","tags":["Pohyb"],"exampleDe":"Ich gehe nach Hause.","exampleSk":"Idem domov.","notes":""}]}. Povolené typy: verb, noun, phrase, other. Pri podstatných menách ulož základný tvar BEZ člena do "de" a člen zvlášť do "article" (der/die/das), množné číslo do "plural" (napr. "die Häuser"). Pri slovesách používaj Präteritum pre er/sie/es (napr. ging) a Perfekt pre er/sie/es (napr. ist gegangen). Nepíš vymyslené tvary, pri neistote nechaj voliteľné pole prázdne. Každá položka musí mať type, de, sk. Ak ide o učivo z lekcie, priraď každému záznamu rovnaké pole lesson, napríklad "Begegnungen A2+ – Lekcia 2"; toto pole je dôležité pre filtrovanie tréningu podľa lekcií. Ďalšie voliteľné polia: article, plural, preterite, perfect, auxiliary, exampleDe, exampleSk, notes, level, lesson, lessons, tags, alternatives. Text neprekladaj do angličtiny. Tu je môj zoznam:\n\n`;
+const CHATGPT_PROMPT=`Priprav mi import do webovej aplikácie Deutsch Trainer 2.0.0-beta.2 z nasledujúcich nemeckých slovíčok a viet. Vráť IBA validný JSON, bez markdown bloku a bez vysvetlení. Štruktúra: {"format":"deutsch-trainer","version":1,"entries":[{"type":"verb","de":"gehen","sk":"ísť pešo","en":"to go; to walk","preterite":"ging","perfect":"ist gegangen","auxiliary":"sein","level":"A1","tags":["Pohyb"],"exampleDe":"Ich gehe nach Hause.","exampleSk":"Idem domov.","exampleEn":"I am going home.","notes":""}]}. Povolené typy: verb, noun, phrase, other. Pri podstatných menách ulož základný tvar BEZ člena do "de" a člen zvlášť do "article" (der/die/das), množné číslo do "plural" (napr. "die Häuser"). Pri slovesách používaj Präteritum pre er/sie/es (napr. ging) a Perfekt pre er/sie/es (napr. ist gegangen). Nepíš vymyslené tvary, pri neistote nechaj voliteľné pole prázdne. Každá položka musí mať type, de, sk. Ak ide o učivo z lekcie, priraď každému záznamu rovnaké pole lesson, napríklad "Begegnungen A2+ – Lekcia 2"; toto pole je dôležité pre filtrovanie tréningu podľa lekcií. Ďalšie voliteľné polia: en (anglický význam), exampleEn (anglický príklad), alternativesEn, article, plural, preterite, perfect, auxiliary, exampleDe, exampleSk, notes, level, lesson, lessons, tags, alternatives. Pri kvalitne overených prekladoch doplň angličtinu do poľa en. Pri neistote nechaj anglické pole prázdne. Tu je môj zoznam:\n\n`;
 async function copyText(text){
   try{await navigator.clipboard.writeText(text);notify('Prompt je skopírovaný. Vlož ho do ChatGPT a doplň zoznam slov.');}
   catch{const el=$('jsonInput');el.value=text;el.focus();el.select();notify('Automatické kopírovanie nie je dostupné. Prompt je označený, skopíruj ho pomocou Ctrl+C.');}
@@ -1133,6 +1172,15 @@ function downloadJson(data,filename){
   const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json;charset=utf-8'});
   const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),3000);
 }
+async function loadEnglishPilot(){
+  if(!confirm(DTI18N.getUiLanguage()==='en'?'Add the 150 English translations for Lesson 1? Existing vocabulary and progress will be preserved.':'Pridať 150 anglických prekladov pre Lekciu 1? Existujúci slovník ani progres sa nevymažú.'))return;
+  try{
+    const response=await fetch('./A2plus-EN-pilot-L1.json',{cache:'no-store'});
+    if(!response.ok)throw new Error('English pilot file is missing.');
+    importPending=readJson(await response.text());
+    await confirmImport();
+  }catch(err){notify((DTI18N.getUiLanguage()==='en'?'Import failed: ':'Import zlyhal: ')+err.message,true);}
+}
 async function loadDemo(){
   try{
     const response=await fetch('./ukazkove-slovicka.json',{cache:'no-store'});
@@ -1160,6 +1208,7 @@ function bind(){
   $('studyLesson').addEventListener('change',updateDuolingoPreview);
   ['quickAddBtn','libraryAddBtn','homeAddBtn'].forEach(id=>$(id).addEventListener('click',()=>showDialog()));
   $('homeDemoBtn').addEventListener('click',loadDemo);
+  $('loadEnglishPilotBtn').addEventListener('click',loadEnglishPilot);
   $('allEntriesBtn').addEventListener('click',()=>switchPage('slovnik'));
   $('openImportBtn').addEventListener('click',()=>switchPage('import'));
   $('startQuickBtn').addEventListener('click',()=>{resetPractice();switchPage('trening');renderQuizAvailability();});

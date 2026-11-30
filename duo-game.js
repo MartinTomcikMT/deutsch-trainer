@@ -4,26 +4,33 @@ const DeutschGame = (()=>{
   const SIZE=5,STEPS=15,OPENING=10,PASS=12,EXAM_STEPS=50,EXAM_PASS=40;
   function shuffled(arr){const x=[...arr];for(let i=x.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[x[i],x[j]]=[x[j],x[i]];}return x;}
   function weakScore(e){
-    const s=e.review||{},total=Math.max(1,Number(s.attempts)||0);
+    const s=reviewStats(e),total=Math.max(1,Number(s.attempts)||0);
     const rate=(Number(s.wrong)||0)/total;
     const stale=s.lastReviewed?(Date.now()-new Date(s.lastReviewed).getTime())/86400000:0;
     const overdue=s.dueAt&&new Date(s.dueAt).getTime()<=Date.now()?1:0;
     return 5*rate+Math.min(1.5,Math.max(0,stale)/10)+overdue+(s.streak===0&&total>0?0.5:0);
   }
+  function reviewStats(e){
+    if(globalThis.DTI18N?.getStudyLanguage()!=='en')return e.review||{};
+    const states=[e.reviewModes?.de_to_en,e.reviewModes?.en_to_de].filter(Boolean);
+    const due=states.map(x=>x.dueAt).filter(Boolean).sort()[0]||null;
+    return {attempts:states.reduce((n,x)=>n+(x.attempts||0),0),correct:states.reduce((n,x)=>n+(x.correct||0),0),wrong:states.reduce((n,x)=>n+(x.wrong||0),0),streak:states.reduce((n,x)=>Math.max(n,x.streak||0),0),lastReviewed:states.map(x=>x.lastReviewed).filter(Boolean).sort().at(-1)||null,dueAt:due};
+  }
   const sortWeak=(a,b)=>weakScore(b)-weakScore(a);
+  const trans=e=>globalThis.DTI18N?.getStudyLanguage()==='en'?(e.en||''):e.sk;
   const translation=(e,reverse=false,method='type')=>({kind:reverse?'sk_to_de':'de_to_sk',entryId:e.id,modeHint:method});
   function selectReviews(review,count=12){
     const unique=[...new Map(review.map(e=>[e.id,e])).values()],selected=[],used=new Set();
     const take=(list,n)=>{for(const e of list){if(selected.length>=count||n<=0)break;if(!used.has(e.id)){selected.push(e);used.add(e.id);n--;}}};
-    const weak=shuffled(unique.filter(e=>Number(e.review?.wrong||0)>0)).sort(sortWeak);
-    const solid=shuffled(unique.filter(e=>Number(e.review?.correct||0)>=2&&Number(e.review?.streak||0)>=1));
-    const due=shuffled(unique.filter(e=>e.review?.dueAt&&new Date(e.review.dueAt).getTime()<=Date.now()));
+    const weak=shuffled(unique.filter(e=>Number(reviewStats(e).wrong||0)>0)).sort(sortWeak);
+    const solid=shuffled(unique.filter(e=>Number(reviewStats(e).correct||0)>=2&&Number(reviewStats(e).streak||0)>=1));
+    const due=shuffled(unique.filter(e=>reviewStats(e).dueAt&&new Date(e.review.dueAt).getTime()<=Date.now()));
     take(weak,Math.ceil(count*.4));take(solid,Math.ceil(count*.3));take(due,Math.ceil(count*.2));take(shuffled(unique),count);
     return selected;
   }
   function match5(pool){
     const unique=[...new Map(pool.map(e=>[e.id,e])).values()];
-    const primary=e=>e.type==='phrase'?String(e.sk).split(/(?<=[?])\s+(?=[\p{Lu}])/u)[0].split(/\s*;\s*/)[0].trim():String(e.sk).split(/\s*[,;]\s*/)[0].trim();
+    const primary=e=>e.type==='phrase'?String(trans(e)).split(/(?<=[?])\s+(?=[\p{Lu}])/u)[0].split(/\s*;\s*/)[0].trim():String(trans(e)).split(/\s*[,;]\s*/)[0].trim();
     const chosen=[],answers=new Set();
     for(const e of shuffled(unique)){const sk=primary(e),key=sk.toLocaleLowerCase('sk');if(!e.de||!sk||answers.has(key))continue;chosen.push(e);answers.add(key);if(chosen.length===5)break;}
     if(chosen.length<5)return null;
@@ -31,7 +38,7 @@ const DeutschGame = (()=>{
   }
   const tokenRx=/[A-Za-zÄÖÜäöüß]{3,}/g;
   function clozeChoice(e,pool){
-    if(e.type!=='phrase'||!e.de||!e.sk||e.de.length>170||!/[.!?]$/.test(e.de.trim())||!/[.!?]$/.test(e.sk.trim())||e.de.trim().split(/\s+/).length<3)return null;
+    if(e.type!=='phrase'||!e.de||!trans(e)||e.de.length>170||!/[.!?]$/.test(e.de.trim())||!/[.!?]$/.test(trans(e).trim())||e.de.trim().split(/\s+/).length<3)return null;
     const tokens=[...e.de.matchAll(tokenRx)].filter(m=>m[0].length>=4&&!['nicht','einen','einer','einem','diese','dieses','haben','sowie','unser','meine'].includes(m[0].toLowerCase()));
     if(!tokens.length)return null;
     const token=tokens[Math.floor(Math.random()*tokens.length)],answer=token[0];const others=[];
@@ -42,10 +49,10 @@ const DeutschGame = (()=>{
       others.push(word);if(others.length===2)break;
     }
     if(others.length!==2)return null;
-    return {kind:'clozeChoice',entryId:e.id,question:e.de.slice(0,token.index)+'_____'+e.de.slice(token.index+answer.length),answer,fullDe:e.de,fullSk:e.sk,choices:shuffled([{label:answer,correct:true},...others.map(label=>({label,correct:false}))])};
+    return {kind:'clozeChoice',entryId:e.id,question:e.de.slice(0,token.index)+'_____'+e.de.slice(token.index+answer.length),answer,fullDe:e.de,fullSk:trans(e),choices:shuffled([{label:answer,correct:true},...others.map(label=>({label,correct:false}))])};
   }
   function buildSentence(e,pool){
-    if(e.type!=='phrase'||!e.de||!e.sk||e.de.length>140||!/[.!?]$/.test(e.de.trim())||!/[.!?]$/.test(e.sk.trim()))return null;
+    if(e.type!=='phrase'||!e.de||!trans(e)||e.de.length>140||!/[.!?]$/.test(e.de.trim())||!/[.!?]$/.test(trans(e).trim()))return null;
     const toks=e.de.replace(/[.!?]+$/,'').split(/\s+/).filter(Boolean);
     if(toks.length<3||toks.length>11||new Set(toks.map(x=>x.toLowerCase())).size!==toks.length)return null;
     const distractors=[],elsewhere=pool.filter(x=>x.id!==e.id).flatMap(x=>String(x.de).replace(/[.!?]+$/,'').split(/\s+/));
@@ -55,7 +62,7 @@ const DeutschGame = (()=>{
     }
     if(distractors.length<2)return null;
     const bank=shuffled([...toks.map((word,i)=>({id:'c'+i,word,correct:true})),...distractors.map((word,i)=>({id:'d'+i,word,correct:false}))]);
-    return {kind:'buildSentence',entryId:e.id,answer:e.de,fullSk:e.sk,fullDe:e.de,correctTokens:toks,bank};
+    return {kind:'buildSentence',entryId:e.id,answer:e.de,fullSk:trans(e),fullDe:e.de,correctTokens:toks,bank};
   }
   const articles={der:{Akkusativ:'den',Dativ:'dem'},die:{Akkusativ:'die',Dativ:'der'},das:{Akkusativ:'das',Dativ:'dem'}};
   function caseArticle(e,caseName){
@@ -64,7 +71,7 @@ const DeutschGame = (()=>{
   }
   function grammarTasks(pool,count,level){
     if(level<3)return [];
-    const seen=pool.filter(e=>Number(e.review?.attempts||0)>0);
+    const seen=pool.filter(e=>DeutschSRS.hasStudied(e));
     const verbs=shuffled(seen.filter(e=>e.type==='verb'&&e.perfect&&e.preterite));
     const nouns=shuffled(seen.filter(e=>e.type==='noun'&&e.article));
     const used=new Set(),chosen=[];
@@ -95,8 +102,8 @@ const DeutschGame = (()=>{
     const picked=selectReviews(review,10);
     const already=[...new Map([...focus,...picked].map(e=>[e.id,e])).values()];
     const knownSentences=shuffled(already.filter(e=>e.type==='phrase'));
-    const seenInLesson=shuffled(source.filter(e=>e.type==='phrase'&&Number(e.review?.attempts||0)>0));
-    const futureSentences=shuffled(source.filter(e=>e.type==='phrase'));
+    const seenInLesson=shuffled(source.filter(e=>e.type==='phrase'&&DeutschSRS.hasStudied(e)));
+    const futureSentences=shuffled(source.filter(e=>e.type==='phrase'&&trans(e))); 
     const sentencePool=[...new Map([...knownSentences,...seenInLesson,...futureSentences].map(e=>[e.id,e])).values()];
     const findTask=make=>sentencePool.map(e=>make(e,source)).find(Boolean);
     const build=findTask(buildSentence);
@@ -121,8 +128,8 @@ const DeutschGame = (()=>{
   function buildRecap(focus,review,misses,level=1){
     const byId=new Map([...focus,...review].map(e=>[e.id,e]));
     const wrong=shuffled([...new Set(misses.filter(id=>byId.has(id)))].map(id=>byId.get(id))).sort(sortWeak);
-    const strong=shuffled(review.filter(e=>(e.review?.correct||0)>=2&&(e.review?.streak||0)>0));
-    const weak=shuffled(review.filter(e=>(e.review?.wrong||0)>0)).sort(sortWeak);
+    const strong=shuffled(review.filter(e=>(reviewStats(e).correct||0)>=2&&(reviewStats(e).streak||0)>0));
+    const weak=shuffled(review.filter(e=>(reviewStats(e).wrong||0)>0)).sort(sortWeak);
     const mixed=selectReviews(review,10);
     const choices=[];
     const add=e=>{if(e&&choices.length<5&&!choices.some(x=>x?.id===e.id))choices.push(e);};
