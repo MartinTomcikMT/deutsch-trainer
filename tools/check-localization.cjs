@@ -17,9 +17,9 @@ const html=fs.readFileSync(path.join(root,'index.html'),'utf8');
 const js=fs.readFileSync(path.join(root,'app.js'),'utf8');
 const worker=fs.readFileSync(path.join(root,'sw.js'),'utf8');
 for(const [label,condition] of [
-  ['HTML version',html.includes('v2.2.1')],
-  ['App version',js.includes("const APP_VERSION = '2.2.1'" )],
-  ['Offline cache version',worker.includes('deutsch-trainer-static-v2.2.1')],
+  ['HTML version',html.includes('v2.3')],
+  ['App version',js.includes("const APP_VERSION = '2.3'" )],
+  ['Offline cache version',worker.includes('deutsch-trainer-static-v2.3')],
   ['English import prompt',js.includes('CHATGPT_PROMPT_EN')],
   ['English user guide',fs.existsSync(path.join(root,'USER_GUIDE_EN.md'))]
 ]){if(!condition){console.error('FAIL: '+label);failed++;}}
