@@ -1,30 +1,9 @@
-# Deutsch Trainer 2.2.1 — English interface update
+# Deutsch Trainer 2.3 — Lessons 1–5 in English
 
-**Release type:** maintenance update for 2.2. It retains all lessons, the spaced repetition engine, Duolingo-style lessons, daily goals, achievements and the local database.
+This release adds 150 English translations in each of Lessons 4 and 5, preserving Lessons 1–3. The update includes 666 unique priority entries across Lessons 1–5 and keeps your existing Slovak dictionary and study history.
 
-## What's new
+**Install:** Download a full database backup first. Replace your GitHub Pages application files with this release. Open `?v=2.3`. In **Import & backups**, select **Import English Lessons 1–5** to merge the English translations into the local database. No reset is required.
 
-All six main pages now have English interface text: Dashboard, My Vocabulary, Duolingo Mode, Custom Practice, Statistics and Import & Backups. The update also covers advanced practice filters, lesson selection, exercise instructions, progress counters, results, badges, achievements, help text, confirmation dialogs, validation and error messages. It provides an English ChatGPT import prompt, accessible form labels, an English browser title and an English PWA manifest description.
+Switch **Interface: EN** for English navigation and **Translations: EN** for English-to-German exercises. The latter is not available in all later lessons until translations are imported.
 
-**Important distinction:** translating the interface does not translate every vocabulary entry. The current English content includes **407 unique expressions**, covering the **150 priority entries for each of Lessons 1–3**. English translations for Lessons 4–8 and the extended vocabulary are still incomplete.
-
-## Update from 2.2
-
-1. Finish any unfinished practice round.
-2. Open **Import & Backups** and download a **complete JSON backup**.
-3. Replace the application files in your GitHub Pages repository with the files in the release ZIP, including `index.html`, `i18n.js`, `app.js`, `extras.js`, `duo-game.js` and `sw.js`.
-4. Open `https://martintomcikmt.github.io/deutsch-trainer/?v=2.2.1`. Verify the displayed version is `v2.2.1`.
-5. Select **Interface: English**, and optionally **Translations: EN** for English-based German learning.
-6. If English Lessons 1–3 were already imported in 2.2, **do not reimport the JSON pack**. Your saved vocabulary and progress are retained.
-
-Do **not** clear site data, IndexedDB or the browser profile. Cloud accounts and cross-device sync are planned for 3.0, not this release.
-
-## Starting without existing data
-
-Import `A2plus-kompletny-slovnik-1-8-v2.json` to add the full 2,500-entry library, including the available English meanings. If you already have the original Slovak library, use the built-in **Import English Lessons 1–3** action instead; it fills missing fields without resetting study history.
-
-See `USER_GUIDE_EN.md` for a complete page-by-page English user guide. Developer localization checks are in `tools/check-localization.cjs`.
-
-## Validation
-
-JavaScript syntax and a set of interface-label and dynamic-message translation checks were run. Browser interaction testing was unavailable in the execution environment, so all runtime states have not yet been verified in a real browser.
+English translations cover all 150 priority entries in Lessons 1–5, not the complete 2,500-entry extended dictionary. Lessons 6–8 are planned for 2.4. Cloud accounts and login are planned for 3.0.

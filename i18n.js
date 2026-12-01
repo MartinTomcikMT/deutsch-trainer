@@ -1,11 +1,11 @@
-/* Deutsch Trainer 2.2.1 — UI language and translation language are independent. */
+/* Deutsch Trainer 2.3 — UI language and translation language are independent. */
 'use strict';
 const DTI18N = (() => {
   const KEY_UI='dt-v2-interface-language',KEY_STUDY='dt-v2-study-language';
   function read(k){try{return localStorage.getItem(k)==='en'?'en':'sk';}catch{return 'sk';}}
   let ui=read(KEY_UI),study=read(KEY_STUDY);
   const translations={
-    'TVÔJ ŠTUDIJNÝ PRIESTOR':'YOUR LEARNING SPACE','DNES':'TODAY','Odpovedanie':'Answer format','PREKLAD':'TRANSLATION','HOTOVO':'FINISHED','3 + bonus':'3 + bonus','VERSION 2.2.1 · A2+ a pokročilé učenie':'VERSION 2.2.1 · A2+ learning',
+    'TVÔJ ŠTUDIJNÝ PRIESTOR':'YOUR LEARNING SPACE','DNES':'TODAY','Odpovedanie':'Answer format','PREKLAD':'TRANSLATION','HOTOVO':'FINISHED','3 + bonus':'3 + bonus','VERSION 2.3 · A2+ a pokročilé učenie':'VERSION 2.3 · A2+ learning',
     'Rozhranie':'Interface', 'Preklady':'Translations','Slovenčina':'Slovak',
     'tvoja osobná nemčina':'your personal German trainer',
     'PRACOVNÝ PRIESTOR':'WORKSPACE','Prehľad':'Dashboard','Môj slovník':'My vocabulary',
@@ -248,7 +248,7 @@ const DTI18N = (() => {
     'Vyber možnosť z rozbaľovacieho zoznamu':'Select an option',
     'Aktuálne':'Current',
     'Táto lekcia je zamknutá alebo ešte nebola naimportovaná.':'This lesson is locked or has not been imported.',
-    'Táto lekcia zatiaľ nemá všetkých 150 anglických prekladov. Naimportuj anglický balík Lekcie 1 alebo prepni Preklady na SK.':'This lesson does not yet have all 150 English meanings. Import the English Lesson 1 pack or switch Translations to SK.',
+    'Táto lekcia zatiaľ nemá všetkých 150 anglických prekladov. Naimportuj anglický balík Lekcií 1–5 alebo prepni Preklady na SK.':'This lesson does not yet have all 150 English meanings. Import the English Lessons 1–5 pack or switch Translations to SK.',
     'Na postup potrebuješ 12 z 15 správnych odpovedí. Na ďalšiu lekciu treba aj záverečný test.':'You need 12 of 15 correct answers to advance. The next lesson also requires a final test.',
     'Nové slová v tejto úrovni:':'New words in this level:',
     'Na opakovanie:':'For review:',
@@ -391,15 +391,15 @@ const DTI18N = (() => {
     'Odomknuté':'Unlocked', '✓ Odomknuté':'✓ Unlocked',
     'Slovesá':'Verbs','Podstatné mená':'Nouns','Frázy a vety':'Phrases and sentences','Ostatné výrazy':'Other expressions',
   });
-  // 2.2.1 complete interface localization: messages, forms, charts and help.
+  // 2.3 complete interface localization: messages, forms, charts and help.
   Object.assign(translations, {
-  "Anglické učivo – Lekcie 1–3": "English course content — Lessons 1–3",
-  "Importovať angličtinu – Lekcie 1–3": "Import English — Lessons 1–3",
+  "Anglické učivo – Lekcie 1–5": "English course content — Lessons 1–5",
+  "Importovať angličtinu – Lekcie 1–5": "Import English — Lessons 1–5",
   "Pripravený balík so 150 prioritnými výrazmi v každej z prvých troch lekcií. Import zachová existujúce slovenské slovíčka aj výsledky.": "A ready-to-import pack with 150 priority expressions in each of the first three lessons. Import preserves your existing vocabulary and learning history.",
   "Anglické učivo:": "English course content:",
   "Duolingo sprístupní lekciu až po preložení všetkých 150 prioritných výrazov. Na postup je stále potrebný záverečný test predchádzajúcej lekcie.": "Duolingo unlocks a lesson only when all 150 priority entries have English translations. You must still pass the previous lesson’s final exam.",
   "Prvé tri prioritné lekcie sú pripravené. Opakovaný import nevymaže progres. Lekcie 4–8 pripravujeme.": "The first three priority lessons are ready. Reimporting will not erase progress. Lessons 4–8 are in preparation.",
-  "Doplň anglické významy všetkých 150 prioritných výrazov v Lekciách 1–3. Pôvodný slovenský slovník a progres zostanú zachované.": "Add English meanings for all 150 priority entries in Lessons 1–3. Your Slovak dictionary and progress will be preserved.",
+  "Doplň anglické významy všetkých 150 prioritných výrazov v Lekciách 1–3. Pôvodný slovenský slovník a progres zostanú zachované.": "Add English meanings for all 150 priority entries in Lessons 1–5. Your Slovak dictionary and progress will be preserved.",
   "Deutsch Trainer · Tvoja nemčina": "Deutsch Trainer · Your German",
   "Deutsch Trainer – osobný slovník a precvičovanie nemčiny.": "Deutsch Trainer — personal German vocabulary and practice.",
   "Deutsch Trainer, domov": "Deutsch Trainer, home",
@@ -562,7 +562,7 @@ const DTI18N = (() => {
   "Progres je vynulovaný. Slovník zostal zachovaný a začínaš od Levelu 1.": "Progress reset. Your vocabulary is preserved and you can restart at Level 1.",
   "Reset sa nepodarilo dokončiť: ": "Reset failed: ",
   "Záloha bola pripravená na stiahnutie. Ulož ju na bezpečné miesto.": "Backup is ready to download. Keep it in a safe place.",
-  "Importovať 407 rôznych prioritných záznamov so všetkými 150 anglickými významami pre Lekcie 1–3? Slovník aj progres zostanú zachované.": "Import 407 unique entries covering all 150 priority English meanings in Lessons 1–3? Your vocabulary and progress will be preserved.",
+  "Importovať 407 rôznych prioritných záznamov so všetkými 150 anglickými významami pre Lekcie 1–5? Slovník aj progres zostanú zachované.": "Import 666 unique entries covering all 150 priority English meanings in Lessons 1–5? Your vocabulary and progress will be preserved.",
   "Balík anglických lekcií sa nenašiel.": "English lesson pack not found.",
   "Ukážkový súbor sa nepodarilo načítať.": "Could not load sample entries.",
   "Súbor je príliš veľký (max. 8 MB).": "The file is too large (maximum 8 MB).",
@@ -646,7 +646,7 @@ const DTI18N = (() => {
   function translateDynamic(text){
     let t=text;
     for(const [rx,convert] of dynamicPatterns){const match=rx.exec(t);if(match)return convert(match);}
-    // 2.2.1 dynamic text generated by lessons, exercise results and the importer.
+    // 2.3 dynamic text generated by lessons, exercise results and the importer.
     let match;
     if((match=/^Anglické učivo: (\d+) \/ (\d+) záznamov slovníka$/.exec(t)))return `English course content: ${match[1]} / ${match[2]} vocabulary entries`;
     if((match=/^Časť ([A-D])(?:\s+(.*))?$/.exec(t)))return `Part ${match[1]}${match[2]?' '+match[2]:''}`;

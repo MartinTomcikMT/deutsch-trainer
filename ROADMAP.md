@@ -1,13 +1,12 @@
-# Deutsch Trainer – aktuálna vývojová roadmapa
+# Deutsch Trainer – roadmap
 
-- **2.2** – Anglické preklady 150 prioritných záznamov v Lekciách 1–3.
-- **2.2.1** – Kompletná anglická lokalizácia stránok aplikácie, formulárov, výsledkov, oznamov a užívateľskej dokumentácie; bez zmeny databázy.
-- **2.3–2.x** – Preklady prioritného učiva Lekcií 4–8, potom rozširujúca slovná zásoba, kontrola správnosti prekladov a stabilizácia.
-- **3.0** – Cloudová databáza, Google + ľubovoľný e-mail (OTP/magic link), používateľské účty, bezpečné oddelenie dát a synchronizácia.
-- **3.1** – Výber kurzu pri prvom spustení, prepínanie dostupných kurzov pomocou vlajky, samostatný progres kurzu.
-- **4.0** – Ďalšie zdrojové jazyky: slovenčina, čeština, angličtina, rumunčina, maďarčina, poľština; neskôr ďalšie cieľové jazyky; vlastné kurzy z JSON.
-- **4.5** – Plánovaný AI import učebných materiálov (PDF, DOCX a pod.) s kontrolou vytvorených otázok.
-- **5.0** – Samostatné gramatické tréningy Perfekt, Präteritum, pády, modalita a podobne.
-- **6.0+** – Výklad gramatiky, slovosled, tvorba viet a rozširovanie didaktických funkcií.
-
-Princíp verziovania: väčšie funkcie v 2.3, 2.4 atď.; opravy ako 2.2.1, 2.2.2.
+- **2.3** – English priority vocabulary for Lessons 1–5, import pack and language UI corrections.
+- **2.4** – English priority vocabulary for Lessons 6–8.
+- **2.5** – Track lexical and grammar skills separately.
+- **2.6** – Adaptive conjugation and sentence variations.
+- **2.7** – Extended English vocabulary and regression tests.
+- **3.0** – Supabase, OAuth via Google and email, optional Microsoft login, cloud sync.
+- **3.1** – Courses picker, flag switching and per-course achievements.
+- **4.0** – Czech, Romanian, Hungarian, Polish and other language combinations.
+- **4.5** – AI course creation from PDF and other study material.
+- **5.0+** – Specialized grammar exercises and explanations.

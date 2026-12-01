@@ -1,6 +1,6 @@
 /* Cache only application code, never user records. Bump version with code changes. */
-const CACHE_NAME='deutsch-trainer-static-v2.2.1';
-const ASSETS=['./','./index.html','./i18n.js?v=2.2.1','./extras.js?v=2.2.1','./styles.css?v=2.2.1','./spaced.js?v=2.2.1','./duo-game.js?v=2.2.1','./app.js?v=2.2.1','./manifest.webmanifest','./ukazkove-slovicka.json','./A2plus-EN-priority-L1-L3.json','./icons/icon-192.png','./icons/icon-512.png'];
+const CACHE_NAME='deutsch-trainer-static-v2.3';
+const ASSETS=['./','./index.html','./i18n.js?v=2.3','./extras.js?v=2.3','./styles.css?v=2.3','./spaced.js?v=2.3','./duo-game.js?v=2.3','./app.js?v=2.3','./manifest.webmanifest','./ukazkove-slovicka.json','./A2plus-EN-priority-L1-L5.json','./icons/icon-192.png','./icons/icon-512.png'];
 self.addEventListener('install',event=>{event.waitUntil(caches.open(CACHE_NAME).then(cache=>cache.addAll(ASSETS)).then(()=>self.skipWaiting()));});
 self.addEventListener('activate',event=>{event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('deutsch-trainer-static-')&&k!==CACHE_NAME).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));});
 self.addEventListener('fetch',event=>{

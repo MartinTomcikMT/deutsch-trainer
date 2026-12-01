@@ -1,11 +1,11 @@
-# Roadmap – stručný historický prehľad
+# Deutsch Trainer – hlavná roadmapa
 
-- **2.x** – Dokončiť slovenské a anglické rozhranie a anglické preklady všetkého existujúceho učiva.
-- **3.0** – Cloud, Google/OAuth a e-mailové prihlasovanie, synchronizácia.
-- **3.1** – Výber a prepínanie kurzov jedným kliknutím.
-- **4.0** – Ďalšie jazykové mutácie (SK, CZ, EN, RO, HU, PL).
-- **4.5** – Plánovaná AI tvorba kurzov z PDF a ďalších dokumentov.
-- **5.0** – Špecializované jazykové a gramatické cvičenia.
-- **6.0+** – Vysvetlenia gramatiky a stavby viet.
-
-Aktuálna podrobná verzia je v `ROADMAP.md` / `ROADMAP_EN.md`.
+- **2.3:** Anglické preklady prioritných Lekcií 1–5; lokálne rozhranie SK/EN a opravy lokalizácie.
+- **2.4:** Anglické preklady prioritných Lekcií 6–8.
+- **2.5–2.6:** Rozšírený model znalostí a adaptívne otázky na slovesné tvary, osoby a vety.
+- **2.7:** Rozširujúci anglický slovník a kontrola kvality.
+- **3.0:** Supabase cloud, Google a e-mailové prihlasovanie, synchronizácia.
+- **3.1:** Výber kurzov a prepínanie vlajkou, samostatný progres a achievements.
+- **4.0:** Čeština, poľština, rumunčina, maďarčina, výber zdrojového a cieľového jazyka.
+- **4.5:** Vlastné kurzy z PDF a ďalších materiálov.
+- **5.0+:** Špecializované a systematické gramatické cvičenia.

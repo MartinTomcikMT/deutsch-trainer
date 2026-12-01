@@ -1,40 +1,37 @@
-# Deutsch Trainer 2.2.1 – kompletná anglická lokalizácia rozhrania
+# Deutsch Trainer 2.3 – anglické Lekcie 1–5 + opravy lokalizácie
 
-**Typ vydania:** opravná aktualizácia verzie 2.2. Zachováva jej učivo a všetky funkcie. **Nepotrebuje novú databázu ani opakovaný import slovníka.**
+**Aktualizácia z 2.2.1.** Funguje lokálne, bez cloudovej databázy a bez prihlásenia.
 
-## Čo sa zmenilo
+## Novinky
+- Anglické preklady všetkých 150 prioritných záznamov Lekcií 4 a 5, popri plných prioritných Lekciách 1–3.
+- Súbor `A2plus-EN-priority-L1-L5.json` obsahuje 666 rôznych prioritných výrazov; niektoré sa opakujú medzi lekciami.
+- Opravy dynamických anglických hlásení pri otázkach, vyhodnoteniach, párovaní, skladaní viet, štatistikách a denných úlohách.
+- Kontrolný balík obsahuje pôvodných 2500 nemecko-slovenských položiek, pričom pôvodné ID, výrazy a slovensky uložené odpovede sa nemenia.
+- Zachované existujúce otázky na Perfekt a Präteritum; nové slovníkové významy nemenia gramatické tvary.
 
-- Doplnené anglické texty na všetkých šiestich hlavných stránkach: Prehľad, Môj slovník, Duolingo, Vlastný tréning, Štatistiky a Import a zálohy.
-- Doplnené formuláre, rozšírené možnosti tréningu, prepínače, výber lekcií, názvy kategórií, upozornenia, výsledky levelov, záverečné skúšky, achievements, denné úlohy a záznamy o sériách učenia.
-- Doplnené chybové správy, potvrdzovacie okná, titulok stránky, prístupné popisy (`aria-label`), pomocné texty a dynamicky sa meniace počítadlá.
-- Opravená lokalizácia pomocných textov pri gramatike, párovaní, skladaní viet, pri importe a pri vynulovaní dát.
-- Tlačidlo pre prípravu ChatGPT importu poskytne **anglický prompt**, ak je zvolené anglické rozhranie. Z dôvodu spätnej kompatibility vyžaduje formát slovníka naďalej aj pole `sk` (AI môže preklad vytvoriť).
-- Pridaná kompletná anglická používateľská dokumentácia `README_EN.md` a `USER_GUIDE_EN.md`, plus vývojová kontrola prekladov `tools/check-localization.cjs`.
-- Verzia, odkazy na skripty a offline cache majú rovnaké označenie `2.2.1`.
+## Aktualizácia bez straty progresu
+1. Dokonči rozpracovaný level, následne cez `Import a zálohy` stiahni **kompletnú zálohu**.
+2. Nahraj aplikačné súbory na GitHub Pages; nemení sa názov IndexedDB ani schéma.
+3. Otvor `?v=2.3`, skontroluj označenie `v2.3`, prípadne vykonaj tvrdé obnovenie stránky.
+4. Otvor `Import & backups` a klikni na **Import English Lessons 1–5**. Tento import je zlúčovací, nevymazáva historické dáta ani nezdvojuje výrazy.
+5. Prepni `Translations: EN` a otvor Lekcie 4 alebo 5. Na odomknutie ďalšej lekcie stále platí záverečný test predchádzajúcej.
 
-## Obsah kurzov – bez zmeny
+**Pozor:** samotné nahratie súborov neimportuje nové anglické významy do existujúcej lokálnej databázy. Nevymazávaj údaje stránky, ak nechceš stratiť progres.
 
-- Slovenská databáza: 2 500 výrazov podľa súčasného balíka.
-- Anglické preklady: **407 unikátnych položiek**.
-- Prioritné Lekcie 1, 2 a 3: **150/150 prekladov na lekciu**.
-- Prioritné Lekcie 4–8: anglické preklady zatiaľ nie sú úplné.
-- EN rozhranie **neznamená automaticky** preložený celý slovník. Preklad používateľského rozhrania a preklad učiva sú samostatné veci.
+## Pokrytie
+- Lekcia 1: 150/150
+- Lekcia 2: 150/150
+- Lekcia 3: 150/150
+- Lekcia 4: 150/150
+- Lekcia 5: 150/150
+- Lekcia 6: 24/150
+- Lekcia 7: 17/150
+- Lekcia 8: 25/150
 
-## Aktualizácia z 2.2
+Počet unikátnych preložených slovníkových záznamov: 666 / 2 500. Anglické lekcie 6–8 a rozširujúci slovník treba ešte doplniť.
 
-1. Dokonči rozpracované kolo.
-2. V **Import a zálohy** stiahni kompletnú zálohu JSON.
-3. Nahraj celý obsah ZIP do koreňa repozitára GitHub Pages (najmä `index.html`, `i18n.js`, `app.js`, `extras.js`, `duo-game.js`, `sw.js`).
-4. Otvor `https://martintomcikmt.github.io/deutsch-trainer/?v=2.2.1` a skontroluj štítok `v2.2.1`.
-5. Vyber **Interface: English**. Ak chceš učiť anglické preklady, vyber aj **Translations: EN**.
-6. **Neimportuj znovu JSON**, pokiaľ máš z 2.2 už importovaný anglický balík Lekcií 1–3. Nevymazávaj dáta stránky a nepoužívaj Reset.
-
-Aplikácia používa pôvodnú IndexedDB `deutsch-trainer-v1`, bez zmeny schémy. Progres slovenského aj anglického kurzu a achievements zostávajú v lokálnej databáze.
-
-## Testovanie a limity
-
-Kontrolovali sme syntax JavaScriptu, obsah ZIP, verzie cache, 323 samostatných textov/atribútov statického rozhrania a testovacie scenáre dynamických textov. **Živý test v prehliadači bol v tomto prostredí zablokovaný**, preto nemožno tvrdiť, že už bol odskúšaný každý interaktívny stav na používateľskom zariadení. Pri probléme použi kompletnú zálohu a uveď presnú stránku či text.
-
-Preklad neprepisuje používateľské záznamy, nemecké slová ani pôvodné slovenské učivo. Slovenská dokumentácia je v tomto súbore, anglické návody v `README_EN.md` a `USER_GUIDE_EN.md`.
-
-Ďalší plán: **2.3** – ďalšie lekcie a anglické preklady. **3.0** – cloud a viac možností prihlásenia. Prepínanie kurzov vlajkou sa pripraví po cloude, v **3.1**.
+## Kontrola
+- `node tools/check-localization.cjs`: regresné testy dostupných prekladov.
+- `tests/`: ukážkové prípady.
+- Interaktívne prehliadačové testovanie nebolo dostupné (prostredie blokovalo lokálne načítanie stránok), preto nie je možné garantovať každý stav rozhrania.
+- Aktuálne ešte nie je pripravené prihlásenie ani cloud; tie zostávajú v roadmape na 3.0.

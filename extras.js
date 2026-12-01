@@ -49,30 +49,31 @@ function achievementData(){
   return {records,buckets,byEntry,days,sequences,current,record,today,todayData,questDays,completedToday};
 }
 function renderDailyMissions(data=achievementData()){
+  const en=globalThis.DTI18N?.getUiLanguage()==='en';
   const plans=[
-    {icon:'🎯',title:'Denný tréning',value:data.todayData.count,target:15,unit:'odpovedí'},
-    {icon:'✅',title:'Presnosť',value:data.todayData.correct,target:10,unit:'správnych odpovedí'},
-    {icon:'🧠',title:'Pestré učenie',value:data.todayData.unique.size,target:5,unit:'rôznych výrazov'}
+    {icon:'🎯',title:en?'Daily practice':'Denný tréning',value:data.todayData.count,target:15,unit:en?'answers':'odpovedí'},
+    {icon:'✅',title:en?'Accuracy':'Presnosť',value:data.todayData.correct,target:10,unit:en?'correct answers':'správnych odpovedí'},
+    {icon:'🧠',title:en?'Varied learning':'Pestré učenie',value:data.todayData.unique.size,target:5,unit:en?'different expressions':'rôznych výrazov'}
   ];
   // Grammar bonus is not required for completing the three daily missions.
   const lessonUnlocked=typeof duoLessonProgress==='function'&&typeof duoLessonUnlocked==='function'&&
     Array.from({length:8},(_,i)=>'lesson-'+(i+1)).some(k=>duoLessonUnlocked(k)&&duoLessonProgress(k).current>=3);
-  if(lessonUnlocked)plans.push({icon:'🧩',title:'Gramatický bonus',value:data.todayData.grammar,target:3,unit:'správnych tvarov',bonus:true});
-  const body=`<div class="daily-mission-summary"><strong>${data.completedToday}/3 splnených denných úloh</strong><small>Nové úlohy každý deň o polnoci podľa miestneho času. Pokrok sa ukladá z odpovedí.</small></div><div class="daily-mission-list">`+
+  if(lessonUnlocked)plans.push({icon:'🧩',title:en?'Grammar bonus':'Gramatický bonus',value:data.todayData.grammar,target:3,unit:en?'correct forms':'správnych tvarov',bonus:true});
+  const body=`<div class="daily-mission-summary"><strong>${data.completedToday}/3 ${en?'daily goals completed':'splnených denných úloh'}</strong><small>${en?'New goals reset at local midnight. Progress is based on your answers.':'Nové úlohy každý deň o polnoci podľa miestneho času. Pokrok sa ukladá z odpovedí.'}</small></div><div class="daily-mission-list">`+
     plans.map(t=>`<div class="daily-mission${t.value>=t.target?' completed':''}"><span class="mission-icon">${t.icon}</span><div class="mission-main"><strong>${escapeHtml(t.title)}${t.bonus?' · bonus':''}</strong><small>${Math.min(t.value,t.target)} / ${t.target} ${escapeHtml(t.unit)}</small><div class="achievement-track"><span style="width:${Math.min(100,t.value/t.target*100)}%"></span></div></div><span class="mission-state">${t.value>=t.target?'✓':'○'}</span></div>`).join('')+'</div>';
   for(const id of ['dailyMissions','dailyMissionsHome']){
     const el=document.getElementById(id);if(el)el.innerHTML=body;
   }
-  const streakText=`${data.current} dní`;const recordText=`${data.record} dní`;
+  const streakText=`${data.current} ${en?(data.current===1?'day':'days'):'dní'}`;const recordText=`${data.record} ${en?(data.record===1?'day':'days'):'dní'}`;
   const cur=document.getElementById('achievementCurrentStreak'),best=document.getElementById('achievementBestStreak');
   if(cur)cur.textContent=streakText;
   if(best)best.textContent=recordText;
   const history=document.getElementById('achievementStreakHistory');
   if(history){
-    const pretty=key=>new Date(key+'T12:00:00').toLocaleDateString('sk-SK',{day:'numeric',month:'short',year:'numeric'});
+    const pretty=key=>new Date(key+'T12:00:00').toLocaleDateString(en?'en-GB':'sk-SK',{day:'numeric',month:'short',year:'numeric'});
     const finished=data.sequences.filter(s=>s.end!==data.today&&s!==data.sequences[data.sequences.length-1] || s.end!==data.today&&data.current===0).slice(-5).reverse();
-    history.innerHTML=finished.length?`Predchádzajúce série: ${finished.map(s=>`<b>${s.days} dní</b> (${pretty(s.start)} – ${pretty(s.end)})`).join(' · ')}`:
-      'Zatiaľ nemáš uzavretú sériu. Tvoj rekord zostane zachovaný aj po prestávke.';
+    history.innerHTML=finished.length?`${en?'Previous streaks':'Predchádzajúce série'}: ${finished.map(s=>`<b>${s.days} ${en?(s.days===1?'day':'days'):'dní'}</b> (${pretty(s.start)} – ${pretty(s.end)})`).join(' · ')}`:
+      (en?'You have no completed streaks yet. Your record will be saved after a break.':'Zatiaľ nemáš uzavretú sériu. Tvoj rekord zostane zachovaný aj po prestávke.');
   }
 }
 function renderAchievements(){

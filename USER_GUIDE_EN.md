@@ -18,7 +18,7 @@ Use the search field and filters to browse entries by lesson, type, topic and le
 
 Select a lesson and proceed through levels. Each normal round has 15 tasks and requires at least 12 correct answers to advance. Tasks include translations, matching pairs, sentence building, word completion and grammar. New words are previewed before being tested. Mastered words and previously missed ones return in later rounds.
 
-Each lesson's final exam contains 50 questions. You need at least 40 correct, including at least 6 grammar answers, to unlock the next lesson. An English-based lesson only becomes available when all 150 priority entries in that lesson have English meanings. Lessons 1–3 currently meet this data requirement.
+Each lesson's final exam contains 50 questions. You need at least 40 correct, including at least 6 grammar answers, to unlock the next lesson. An English-based lesson only becomes available when all 150 priority entries in that lesson have English meanings. Lessons 1–5 now meet this data requirement.
 
 ## 5. Custom Practice
 
@@ -30,7 +30,7 @@ Review your accuracy, new and mastered vocabulary, due items, daily activity, lo
 
 ## 7. Import & Backups
 
-Use this page to import a JSON vocabulary file, preview its contents, export a full backup, or reset progress and data. For existing users, select **Import English Lessons 1–3** to add the current English translations to the already imported Slovak library.
+Use this page to import a JSON vocabulary file, preview its contents, export a full backup, or reset progress and data. For existing users, select **Import English Lessons 1–5** to add the current English translations to the already imported Slovak library.
 
 A **progress-only reset** keeps your vocabulary but clears learning history and level progress. **Delete all data** clears the full local library and progress. Both require confirmation. Before either action, download a complete backup and save it outside the browser.
 
@@ -40,4 +40,4 @@ Finish a practice round, export a complete backup and upload the new release fil
 
 ## 9. Current limitations and future plans
 
-The interface is now available in Slovak and English. English vocabulary coverage is still partial (Lessons 1–3 priority entries); further lessons are planned for the 2.x series. Cloud accounts, email-based and social sign-in will arrive in 3.0. Course switching and more language options are planned afterwards. Uploaded PDF-to-course generation is a later planned feature and is not included in 2.2.1.
+The interface is now available in Slovak and English. English vocabulary coverage is still partial (Lessons 1–5 priority entries); further lessons are planned for the 2.x series. Cloud accounts, email-based and social sign-in will arrive in 3.0. Course switching and more language options are planned afterwards. Uploaded PDF-to-course generation is a later planned feature and is not included in 2.3.
