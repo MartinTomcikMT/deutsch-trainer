@@ -1,12 +1,24 @@
-# Deutsch Trainer – roadmap
+# Deutsch Trainer – roadmap po verzii 2.5
 
-- **2.3** – English priority vocabulary for Lessons 1–5, import pack and language UI corrections.
-- **2.4** – English priority vocabulary for Lessons 6–8.
-- **2.5** – Track lexical and grammar skills separately.
-- **2.6** – Adaptive conjugation and sentence variations.
-- **2.7** – Extended English vocabulary and regression tests.
-- **3.0** – Supabase, OAuth via Google and email, optional Microsoft login, cloud sync.
-- **3.1** – Courses picker, flag switching and per-course achievements.
-- **4.0** – Czech, Romanian, Hungarian, Polish and other language combinations.
-- **4.5** – AI course creation from PDF and other study material.
-- **5.0+** – Specialized grammar exercises and explanations.
+| Verzia | Obsah | Stav |
+|---|---|---|
+| 1.9.41 | Lokálne Duolingo, achievements, zlato 2 000, diamant 2 500 | Dokončené |
+| 2.1–2.2.1 | Slovenské/anglické rozhranie, anglické Lekcie 1–3, opravy | Dokončené |
+| 2.3–2.3.1 | Anglické Lekcie 4–5 a oprava predčasných viet | Dokončené |
+| 2.4 | Anglické prioritné Lekcie 6–8, všetkých 8 × 150 | Dokončené |
+| **2.5** | **Postupné učenie slov a fráz, oddelené zručnosti, vysvetlenia, bezpečná migrácia** | **Aktuálna verzia** |
+| 2.6 | Adaptívne časovanie slovies podľa osôb, nové kontrolované variácie viet | Plánované |
+| 2.7 | Rozširujúci anglický slovník (~1 450 položiek), jazyková redakcia, stabilizácia | Plánované |
+| 3.0 | Cloud, Supabase, používateľské účty, Google a ľubovoľný e-mail | Plánované |
+| 3.1 | Viac samostatných kurzov na účte, prepínanie vlajkou, globálne/kurzové achievements | Plánované |
+| 4.0 | SK, CZ, EN, HU, RO, PL a výber zdrojového/cieľového jazyka, vlastné JSON kurzy | Plánované |
+| 4.5 | AI tvorba jazykových kurzov z PDF a ďalších materiálov | Plánované |
+| 5.0 | Špecializované tréningy Perfekta, Präterita, pádov a časovania | Plánované |
+| 6.0+ | Slovosled a systematický výklad gramatiky, podporované úrovne od Pre-A1 | Plánované |
+
+### Technické zásady
+
+- Pokrok jednotlivých používateľov sa pri aktualizácii nemá resetovať.
+- Úspechy za dlhodobé osvojenie sú odlišné od počítadiel jednorazovo správnych odpovedí.
+- Systém učenia používa všeobecné typy zručností, nie iba pevne zakódované nemecké pravidlá.
+- Pri 3.x bude treba rozdeliť pokrok na globálny profil a jednotlivé kurzy.

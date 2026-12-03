@@ -18,7 +18,7 @@ Use the search field and filters to browse entries by lesson, type, topic and le
 
 Select a lesson and proceed through levels. Each normal round has 15 tasks and requires at least 12 correct answers to advance. Tasks include translations, matching pairs, sentence building, word completion and grammar. New words are previewed before being tested. Mastered words and previously missed ones return in later rounds.
 
-Each lesson's final exam contains 50 questions. You need at least 40 correct, including at least 6 grammar answers, to unlock the next lesson. An English-based lesson only becomes available when all 150 priority entries in that lesson have English meanings. Lessons 1–5 now meet this data requirement.
+Each lesson's final exam contains 50 questions. You need at least 40 correct, including at least 6 grammar answers, to unlock the next lesson. An English-based lesson only becomes available when all 150 priority entries in that lesson have English meanings. All eight lessons now meet this data requirement after importing the English Lessons 1–8 pack.
 
 ## 5. Custom Practice
 
@@ -40,4 +40,13 @@ Finish a practice round, export a complete backup and upload the new release fil
 
 ## 9. Current limitations and future plans
 
-The interface is now available in Slovak and English. English vocabulary coverage is still partial (Lessons 1–5 priority entries); further lessons are planned for the 2.x series. Cloud accounts, email-based and social sign-in will arrive in 3.0. Course switching and more language options are planned afterwards. Uploaded PDF-to-course generation is a later planned feature and is not included in 2.3.
+The interface is available in Slovak and English. English priority vocabulary is now complete for all eight lessons (1,050 unique entries); extended vocabulary is still being translated. Cloud accounts, email-based and social sign-in will arrive in 3.0. Course switching and more language options are planned afterwards. Uploaded PDF-to-course generation is a later planned feature and is not included in 2.5.
+
+
+## Learning path in version 2.5
+
+Newly started lessons introduce individual word meanings first (four introductory levels), then gradually introduce phrases. Grammar forms are taught after a word has been practised correctly, with a short explanation. Harder sentence-building tasks only use phrases whose meanings have already been reinforced. The new **Separate learning skills** panel shows distinct items answered correctly at least once in vocabulary, grammar and sentence tasks. These counts do not claim long-term mastery.
+
+If you started a lesson before 2.5, the original completed levels and saved word order are preserved by default. In the Duolingo lesson screen, choose **Use staged learning for remaining levels** to change the order of *unfinished* levels only, while retaining your completed levels and answer history. Create a full backup first.
+
+Learning grammar across all pronouns and generating new sentence variations are planned for 2.6, not yet available.

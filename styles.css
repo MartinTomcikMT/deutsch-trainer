@@ -203,3 +203,13 @@
 
 @media (max-width:1450px){.topbar{height:auto;min-height:84px;flex-wrap:wrap;padding-top:12px;padding-bottom:12px}.topbar-actions{gap:9px;flex-wrap:wrap;justify-content:flex-end}}
 @media (max-width:780px){.topbar{min-height:65px}.topbar-actions{justify-content:flex-start}.topbar .breadcrumb{display:none}}
+
+/* Deutsch Trainer 2.5: independent evidence for vocabulary, grammar and sentences */
+.skill-map{margin-top:14px;padding:15px 18px;border:1px solid #d5e5e0;border-radius:13px;background:#fff}
+.skill-map-heading{font-size:.82rem;font-weight:800;color:#247e78;margin-bottom:9px}
+.skill-map-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.skill-map-stat{display:flex;flex-direction:column;gap:3px;padding:9px 10px;border-radius:9px;background:#f3f8f6}
+.skill-map-stat span{font-size:.76rem;color:#48666c}.skill-map-stat strong{font-size:1.04rem;color:#183d46}
+.skill-map p{margin:9px 0 0;font-size:.74rem;line-height:1.5;color:#6b8188}
+.question-skill{display:inline-flex;margin:5px 0 13px;background:#e8f4f0;border-radius:7px;padding:5px 9px;color:#226d6a;font-weight:800;font-size:.7rem;letter-spacing:1px}
+@media (max-width:640px){.skill-map-grid{grid-template-columns:1fr}.skill-map-stat{flex-direction:row;align-items:center;justify-content:space-between}}

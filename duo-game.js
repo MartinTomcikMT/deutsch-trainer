@@ -1,4 +1,4 @@
-/* Deutsch Trainer 1.9.41 – guaranteed sentence mix, spaced balanced review, A2+ grammar and final exam. */
+/* Deutsch Trainer 2.5 – staged learning path, separated skill evidence, exam and review. */
 'use strict';
 const DeutschGame = (()=>{
   const SIZE=5,STEPS=15,OPENING=10,PASS=12,EXAM_STEPS=50,EXAM_PASS=40;
@@ -24,7 +24,7 @@ const DeutschGame = (()=>{
     const take=(list,n)=>{for(const e of list){if(selected.length>=count||n<=0)break;if(!used.has(e.id)){selected.push(e);used.add(e.id);n--;}}};
     const weak=shuffled(unique.filter(e=>Number(reviewStats(e).wrong||0)>0)).sort(sortWeak);
     const solid=shuffled(unique.filter(e=>Number(reviewStats(e).correct||0)>=2&&Number(reviewStats(e).streak||0)>=1));
-    const due=shuffled(unique.filter(e=>reviewStats(e).dueAt&&new Date(e.review.dueAt).getTime()<=Date.now()));
+    const due=shuffled(unique.filter(e=>reviewStats(e).dueAt&&new Date(reviewStats(e).dueAt).getTime()<=Date.now()));
     take(weak,Math.ceil(count*.4));take(solid,Math.ceil(count*.3));take(due,Math.ceil(count*.2));take(shuffled(unique),count);
     return selected;
   }
@@ -71,7 +71,8 @@ const DeutschGame = (()=>{
   }
   function grammarTasks(pool,count,level){
     if(level<3)return [];
-    const seen=pool.filter(e=>DeutschSRS.hasStudied(e));
+    const lang=globalThis.DTI18N?.getStudyLanguage()||'sk';
+    const seen=pool.filter(e=>DeutschLearning.grammarReady(e,lang));
     const verbs=shuffled(seen.filter(e=>e.type==='verb'&&e.perfect&&e.preterite));
     const nouns=shuffled(seen.filter(e=>e.type==='noun'&&e.article));
     const used=new Set(),chosen=[];
@@ -100,11 +101,14 @@ const DeutschGame = (()=>{
   function buildOpening(focus,review,source,level=1){
     if(!focus.length)return [];
     const picked=selectReviews(review,10);
-    const already=[...new Map([...focus,...picked].map(e=>[e.id,e])).values()];
-    const knownSentences=shuffled(already.filter(e=>e.type==='phrase'));
-    const seenInLesson=shuffled(source.filter(e=>e.type==='phrase'&&DeutschSRS.hasStudied(e)));
-    const futureSentences=shuffled(source.filter(e=>e.type==='phrase'&&trans(e))); 
-    const sentencePool=[...new Map([...knownSentences,...seenInLesson,...futureSentences].map(e=>[e.id,e])).values()];
+    // Staged practice: sentence-building and cloze tasks must never introduce a
+    // phrase the learner has not studied in the selected translation language.
+    // Unseen phrases used to be pulled from the entire lesson at Level 1.
+    // New phrases still appear when they are part of the five scheduled focus
+    // items; only their harder sentence tasks are delayed until a later round.
+    const lang=globalThis.DTI18N?.getStudyLanguage()||'sk';
+    const seenInLesson=shuffled(source.filter(e=>e.type==='phrase'&&trans(e)&&DeutschLearning.sentenceReady(e,lang)));
+    const sentencePool=[...new Map(seenInLesson.map(e=>[e.id,e])).values()];
     const findTask=make=>sentencePool.map(e=>make(e,source)).find(Boolean);
     const build=findTask(buildSentence);
     const cloze=findTask(clozeChoice);
@@ -113,7 +117,7 @@ const DeutschGame = (()=>{
     const tasks=[];
     // Introduce the five level words before adding any mixed exercises.
     for(const e of focus)tasks.push(translation(e,false,'choices'));
-    // A sentence and a fill-in-the-blank now have protected positions.
+    // Sentence tasks receive protected positions ONLY when a phrase was already introduced.
     if(build)tasks.push(build);
     if(cloze)tasks.push(cloze);
     if(pairs)tasks.push(pairs);

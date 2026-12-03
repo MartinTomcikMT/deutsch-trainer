@@ -1,13 +1,10 @@
-# Deutsch Trainer — Current Roadmap
+# Deutsch Trainer – development roadmap after 2.5
 
-- **2.2** — English translations for 150 priority entries in each of Lessons 1–5.
-- **2.3** — Complete English interface and user documentation localization; no database changes.
-- **2.3–2.x** — Complete the English vocabulary for Lessons 4–8 and the extended vocabulary, verify translations and stabilize the release.
-- **3.0** — Cloud database, Google and email-based sign-in, user profiles and synchronization.
-- **3.1** — First-run course chooser, one-click flag switching and per-course progress.
-- **4.0** — Courses for Slovak, Czech, English, Romanian, Hungarian and Polish speakers, with later support for additional target languages and imported JSON courses.
-- **4.5** — Planned AI course builder from PDF, DOCX and other study materials, with quality review before publishing.
-- **5.0** — Dedicated drills for Perfekt, Präteritum, cases, modals and more.
-- **6.0+** — Grammar lessons, word order, sentence building and advanced teaching tools.
-
-Versioning: major milestones use 2.3, 2.4, etc.; maintenance updates use 2.3, 2.2.2, etc.
+- **2.5 (current):** Progressive vocabulary-first curriculum, grammar prerequisites, delayed sentence building, independent skill tracking. Existing progress preserved, with opt-in reordering of unfinished levels.
+- **2.6:** Verb conjugation across persons and controlled novel sentence variations.
+- **2.7:** Translate and editorially review the remaining 1,450 extended English vocabulary entries.
+- **3.0:** Supabase cloud, individual accounts, Google and email authentication, synchronization.
+- **3.1:** Course selector and flag-based switching, per-course and global progress and achievements.
+- **4.0:** More languages: Slovak, Czech, English, Hungarian, Romanian, Polish, custom JSON courses.
+- **4.5:** AI-supported creation of language courses from uploaded PDF and other documents.
+- **5.0+:** Dedicated grammar practice, sentence construction and structured explanations.
