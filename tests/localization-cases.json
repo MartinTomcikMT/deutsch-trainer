@@ -4,12 +4,12 @@
     "Deutsch Trainer · Your German"
   ],
   [
-    "Anglické učivo – Lekcie 1–5",
-    "English course content — Lessons 1–5"
+    "Anglické učivo – Lekcie 1–8",
+    "English course content — Lessons 1–8"
   ],
   [
-    "VERSION 2.3 · A2+ a pokročilé učenie",
-    "VERSION 2.3 · A2+ learning"
+    "VERSION 2.5 · A2+ a pokročilé učenie",
+    "VERSION 2.5 · A2+ learning"
   ],
   [
     "Vybrať z 3 možností (pri prekladoch)",
@@ -64,8 +64,8 @@
     "Final exam not yet passed"
   ],
   [
-    "Importovať angličtinu – Lekcie 1–5",
-    "Import English — Lessons 1–5"
+    "Importovať angličtinu – Lekcie 1–8",
+    "Import English — Lessons 1–8"
   ],
   [
     "Dnešné úlohy",
@@ -86,5 +86,17 @@
   [
     "Zatiaľ nemáš uzavretú sériu. Tvoj rekord zostane zachovaný aj po prestávke.",
     "You have no completed streaks yet. Your record will be saved after a break."
+  ],
+  [
+    "Postupné učenie:",
+    "Staged learning:"
+  ],
+  [
+    "Zapnúť postupné učenie pre zostávajúce levely",
+    "Use staged learning for remaining levels"
+  ],
+  [
+    "1–10 · najprv význam slov, postupne gramatika a známe vety",
+    "1–10 · word meanings first, then grammar and familiar sentences"
   ]
 ]
